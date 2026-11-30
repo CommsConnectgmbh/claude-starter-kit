@@ -45,7 +45,7 @@ cd claude-starter-kit
 ./install.sh --yes
 ```
 
-This installs four skills + (optionally) the German legal/tax agents + a safe `settings.json` template. Fresh machine? Runs straight through, nothing to overwrite.
+This installs six skills + (optionally) the German legal/tax agents + a safe `settings.json` template. Fresh machine? Runs straight through, nothing to overwrite.
 
 | Skill | For what |
 |---|---|
@@ -54,6 +54,7 @@ This installs four skills + (optionally) the German legal/tax agents + a safe `s
 | `skillify` | Turn a successful `/scrape` into a reusable script — instant next time. |
 | `canary` | After a deploy, watch the live URL and alert only on real regressions (relative to a baseline, not absolute). |
 | `hygiene` | Strip invisible Unicode from text and metadata from images — before sending, before importing, before uploading. |
+| `app-security-check` | Check your own app's code against the ten holes AI-built apps most often ship with (XSS, IDOR, open `/admin`, keys in the browser, missing RLS, prompt injection, self-made admins, guessable codes, `.env` in git, unchecked uploads). Evidence per point, concrete fixes. |
 
 Try it: type `/council Should I ship my half-built feature to ten users now, or finish it first?` in Claude Code — this is what it looks like ([GIF above](#claude-starter-kit), [how it's made](assets/council-demo/)).
 

@@ -84,7 +84,9 @@ say "  council  — 5-perspective decision helper"
 say "  scrape   — read-only web data → clean JSON"
 say "  skillify — codify a successful scrape into a reusable script"
 say "  canary   — post-deploy monitoring (alerts on what changed vs a baseline)"
-for s in council scrape skillify canary hygiene; do install_skill "$s"; done
+say "  hygiene  — strip invisible Unicode from text and metadata from images"
+say "  app-security-check — check your own code against the ten holes AI-built apps ship with"
+for s in council scrape skillify canary hygiene app-security-check; do install_skill "$s"; done
 
 if [[ -z "$NO_AGENTS" ]]; then
   sec "German legal + tax research agents (--no-agents to skip)"
