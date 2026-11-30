@@ -47,7 +47,7 @@ cd claude-starter-kit
 ./install.sh --yes
 ```
 
-Das installiert vier Skills + (auf Wunsch) die deutschen Recht/Steuer-Agents + ein sicheres `settings.json`-Template. Frische Maschine? Läuft sofort durch, nichts zu überschreiben.
+Das installiert sechs Skills + (auf Wunsch) die deutschen Recht/Steuer-Agents + ein sicheres `settings.json`-Template. Frische Maschine? Läuft sofort durch, nichts zu überschreiben.
 
 | Skill | Wofür |
 |---|---|
@@ -56,6 +56,7 @@ Das installiert vier Skills + (auf Wunsch) die deutschen Recht/Steuer-Agents + e
 | `skillify` | Einen erfolgreichen `/scrape` als wiederverwendbares Skript ablegen — beim nächsten Mal instant. |
 | `canary` | Nach dem Deploy die Live-URL überwachen und nur bei echten Regressionen alarmieren (relativ zur Baseline, nicht absolut). |
 | `hygiene` | Unsichtbare Unicode-Zeichen aus Text und Metadaten aus Bildern entfernen — vor dem Versand, vor dem Import, vor dem Upload. |
+| `app-security-check` | Den Code der eigenen App gegen die zehn Lücken prüfen, die KI-gebaute Apps am häufigsten haben (XSS, IDOR, offenes `/admin`, Schlüssel im Browser, fehlende RLS, Prompt-Injection, selbst Admin werden, erratbare Codes, `.env` in Git, ungeprüfte Uploads). Beleg je Punkt, konkrete Korrekturen. |
 
 Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so sieht das aus ([GIF oben](#claude-starter-kit), [wie es entsteht](assets/council-demo/)).
 
