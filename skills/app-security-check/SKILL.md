@@ -163,5 +163,5 @@ that fails on the old code (e.g. a request with another user's ID returns 403/40
 The source review does not see the deployed headers, TLS, cookies, tracking before consent
 or the legal notice. For that, run a **passive** website check (only what any visitor can see)
 against the user's own domain, for example the open-source engine
-[`site-check`](https://github.com/CommsConnectgmbh/site-check) once it is available. Passive
+[`site-check`](https://github.com/CommsConnectgmbh/site-check) (`node src/cli.js yourdomain.com`). Passive
 means no login attempts, no ID guessing, and no hidden paths beyond well-known public files.
