@@ -1,0 +1,5 @@
+interface:
+  display_name: "Grill"
+  short_description: "Plan in Fragerunden mit je einer Empfehlung schärfen"
+policy:
+  allow_implicit_invocation: false

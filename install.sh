@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
 # install.sh — one command to install the core starter kit:
-#   skills: council, scrape, skillify, canary
+#   skills: see the Core skills list below
 #   agents: legal-de, tax-de   (German legal/tax research — opt-out)
 #   settings.json template     (only if you don't have one yet)
 #
 # Run from inside a clone of this repo:
 #   ./install.sh                 # interactive — diffs before overwriting
-#   ./install.sh --yes           # non-interactive — installs everything, auto-overwrites
+#   ./install.sh --yes           # non-interactive core install, auto-overwrites skills/agents
 #   ./install.sh --with-pro      # also run pro/skills/install-pro-skills.sh
 #   ./install.sh --no-agents     # skip the German legal/tax agents
 #   ./install.sh --with-launcher # also drop a double-clickable Desktop launcher (Mac)
@@ -43,26 +43,29 @@ ask()  { [[ "$ASSUME_YES" == "1" ]] && return 0; printf "%s?%s %s [y/N] " "$CYAN
 
 mkdir -p "$CLAUDE_DIR/skills" "$CLAUDE_DIR/agents"
 
-# install_skill <name> — copies skills/<name>/SKILL.md (+ sibling assets) into ~/.claude
+# install_skill <name> — copies a complete skill into ~/.claude
 install_skill() {
   local name="$1"
-  local src="$SRC_DIR/skills/$name/SKILL.md"
+  local src_dir="$SRC_DIR/skills/$name"
   local dst_dir="$CLAUDE_DIR/skills/$name"
-  local dst="$dst_dir/SKILL.md"
-  [[ -f "$src" ]] || { warn "Skill '$name' missing from repo — skipping."; return; }
-  if [[ -f "$dst" ]]; then
-    if diff -q "$dst" "$src" >/dev/null 2>&1; then ok "$name already up-to-date."; return; fi
-    say "  Diff for $name:"; diff -u "$dst" "$src" || true
+  local src dst changed=""
+  [[ -f "$src_dir/SKILL.md" ]] || { warn "Skill '$name' missing from repo — skipping."; return; }
+  if [[ -d "$dst_dir" ]]; then
+    while IFS= read -r -d '' src; do
+      dst="$dst_dir/${src#"$src_dir/"}"
+      if [[ -f "$dst" ]] && cmp -s "$dst" "$src"; then continue; fi
+      changed=1
+      if [[ -f "$dst" ]]; then
+        diff -u "$dst" "$src" || true
+      else
+        say "  Add ${src#"$SRC_DIR/"}"
+      fi
+    done < <(find "$src_dir" -type f -print0)
+    if [[ -z "$changed" ]]; then ok "$name already up-to-date."; return; fi
     ask "  Overwrite $name?" || { warn "Skipped $name."; return; }
   fi
   mkdir -p "$dst_dir"
-  cp "$src" "$dst"
-  for asset in "$SRC_DIR/skills/$name"/*; do
-    [[ -e "$asset" ]] || continue
-    [[ "$(basename "$asset")" == "SKILL.md" ]] && continue
-    # Verzeichnisse mitnehmen (z. B. scripts/), sonst fehlen Skills ihre Helfer.
-    cp -R "$asset" "$dst_dir/"
-  done
+  cp -R "$src_dir/." "$dst_dir/"
   ok "Installed skill: $name"
 }
 
@@ -86,7 +89,21 @@ say "  skillify — codify a successful scrape into a reusable script"
 say "  canary   — post-deploy monitoring (alerts on what changed vs a baseline)"
 say "  hygiene  — strip invisible Unicode from text and metadata from images"
 say "  app-security-check — check your own code against the ten holes AI-built apps ship with"
-for s in council scrape skillify canary hygiene app-security-check; do install_skill "$s"; done
+say "  verifizieren — verify completion with fresh evidence"
+say "  debuggen — reproduce a defect and verify its fix"
+say "  tdd — verify behavior with red and green test runs"
+say "  review-feedback — validate and resolve existing review findings"
+say "  unlazy — track and verify completion of larger tasks"
+say "  grill — refine decisions in interactive rounds"
+say "  web-design-guidelines — review UI code against bundled Vercel guidelines"
+say "  property-based-testing — write and review property-based tests"
+say "  design-regeln — review UI flows, states and interaction"
+say "  ki-floskeln-de — review German prose for recurring filler phrases"
+for s in council scrape skillify canary hygiene app-security-check \
+  verifizieren debuggen tdd review-feedback unlazy grill web-design-guidelines \
+  property-based-testing design-regeln ki-floskeln-de; do
+  install_skill "$s"
+done
 
 if [[ -z "$NO_AGENTS" ]]; then
   sec "German legal + tax research agents (--no-agents to skip)"

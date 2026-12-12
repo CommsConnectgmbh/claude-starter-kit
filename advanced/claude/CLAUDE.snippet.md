@@ -1,13 +1,17 @@
-# Model setup (template for ~/.claude/CLAUDE.md)
+# Routing and review
 
-- Claude is the brain: planning, architecture, difficult debugging, and reviewing Codex's work.
-  Subscription: Claude Pro; switch to Claude Max 5x if the allowance is insufficient.
-- Codex (ChatGPT Business) is the base: emails, customer data, writing, routine code, and independent review
-  (`codex exec "Review the diff …"`). The author and reviewer are never the same model.
-- Do not give Claude customer or personal data: Pro/Max is a consumer subscription without
-  a data processing agreement. The `privacy-guard.py --brain` hook blocks email, CRM, and
-  calendar tools as well as customer folders. Delegate customer-related tasks to Codex.
-- Research without personal data: `gemini-research "Task"` (Google AI Pro, with sources).
-- Long documents: `docling <file> --to md`, then `lokal-zusammenfassen` (Ollama, no cost, data stays local).
-- Count and calculate with scripts, never with a language model.
-- One topic per session; subagents return concise summaries only.
+- Start with Claude Sonnet 5.5. Turn each request into a self-contained handoff with the
+  intended outcome, constraints and acceptance checks.
+- Use Claude Fable 5.2 for architecture, difficult plans and independent acceptance review
+  when available. With Claude Pro alone, use the models included in your plan for the
+  separate planning and implementation stages. Arrange a second reviewer for acceptance.
+- Use `gemini-code` for public implementation with Gemini 4 Neon, or Carbon for large refactors.
+  Run it in a linked worktree with its required sandbox, hook and Git transport block.
+- Use Codex for writing, email, browser work, cross-checks and implementation when Gemini
+  is unavailable or the work is ineligible for Gemini. The author and reviewer must be different.
+- Use `gemini-research` for public research. Condense long documents locally with docling
+  and Ollama. Verify amounts and deadlines from the original and count with scripts.
+- Keep customer and personal data out of consumer plans, including Claude Pro/Max.
+  Use an approved business workspace covered by a data processing agreement or process
+  those data locally. Never send them to Gemini. Check the worktree and prompt before any
+  handoff. Install the `privacy-guard.py --brain` hook for additional checks.

@@ -1,4 +1,4 @@
-# ~/.codex/astra.config.toml, Aufruf: codex exec -p astra "..."
-# Nur für die Endfassung wichtiger Texte und für Freigaben: kostet ein Mehrfaches an Credits.
-model = "gpt-6-astra"
+# ~/.codex/astra.config.toml; use with codex exec -p astra.
+# Reserve for difficult decisions.
+model = "gpt-6.2-astra"
 model_reasoning_effort = "medium"
