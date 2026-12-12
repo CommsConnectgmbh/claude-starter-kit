@@ -1,0 +1,7 @@
+Upstream: https://github.com/Leonxlnx/unlazy
+Commit: 16671491f6679ad9378f52604d3bc2415b4120c7
+License: MIT (see LICENSE).
+
+The bundled upstream files are unchanged. This package includes the skill and
+its runtime resources. The starter-kit installer copies the files without
+registering the optional Claude Code Stop hook.

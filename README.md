@@ -45,7 +45,7 @@ cd claude-starter-kit
 ./install.sh --yes
 ```
 
-This installs six skills + (optionally) the German legal/tax agents + a safe `settings.json` template. Fresh machine? Runs straight through, nothing to overwrite.
+This installs all core skills listed below. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists.
 
 | Skill | For what |
 |---|---|
@@ -55,6 +55,16 @@ This installs six skills + (optionally) the German legal/tax agents + a safe `se
 | `canary` | After a deploy, watch the live URL and alert only on real regressions (relative to a baseline, not absolute). |
 | `hygiene` | Strip invisible Unicode from text and metadata from images — before sending, before importing, before uploading. |
 | `app-security-check` | Check your own app's code against the ten holes AI-built apps most often ship with (XSS, IDOR, open `/admin`, keys in the browser, missing RLS, prompt injection, self-made admins, guessable codes, `.env` in git, unchecked uploads). Evidence per point, concrete fixes. |
+| [verifizieren](skills/verifizieren/SKILL.md) | Verify completion with fresh evidence from the target environment. |
+| [debuggen](skills/debuggen/SKILL.md) | Reproduce a bug, measure its cause and verify the fix. |
+| [tdd](skills/tdd/SKILL.md) | Test one behavior at a time with observed failing and passing runs. |
+| [review-feedback](skills/review-feedback/SKILL.md) | Validate existing review findings against the code and act on confirmed findings. |
+| [unlazy](skills/unlazy/SKILL.md) | Define completion checks and re-verify the evidence for substantial tasks. The installer does not register its optional Stop hook. |
+| [grill](skills/grill/SKILL.md) | Work through a plan in interactive rounds with a recommendation for each decision. |
+| [web-design-guidelines](skills/web-design-guidelines/SKILL.md) | Review UI code against Vercel Labs' bundled Web Interface Guidelines. |
+| [property-based-testing](skills/property-based-testing/SKILL.md) | Design, review, and debug property-based tests. |
+| [design-regeln](skills/design-regeln/SKILL.md) | Review navigation, interface copy, and loading, empty, and error states. |
+| [ki-floskeln-de](skills/ki-floskeln-de/SKILL.md) | Spot recurring filler and generic phrasing in German prose. |
 
 Try it: type `/council Should I ship my half-built feature to ten users now, or finish it first?` in Claude Code — this is what it looks like ([GIF above](#claude-starter-kit), [how it's made](assets/council-demo/)).
 
@@ -90,7 +100,7 @@ Try it: type `/council Should I ship my half-built feature to ten users now, or 
 
 </details>
 
-> Only need individual ones? `cp skills/<name>/SKILL.md ~/.claude/skills/<name>/` is enough.
+> To install a single skill, copy its entire directory into `~/.claude/skills/` so its references, scripts, and license come with it.
 
 ---
 
@@ -123,7 +133,7 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 | [`docs/08-third-party-accounts.md`](docs/08-third-party-accounts.md) | **Which third-party accounts you need for what** — sign-up links, free-tier status, minimal vs extended |
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO with a measuring engine** — install the `claude-seo` plugin cleanly (`/seo audit <url>`), dodge the macOS Python-deps trap, and which fixes actually move rankings |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token efficiency — what actually helps, what's hype** — why `CLAUDE.md` is the real lever, and how to measure any "70× fewer tokens" tool against your own repo in ten minutes instead of believing the benchmark |
-| [`docs/11-advanced-setup.md`](docs/11-advanced-setup.md) | **Advanced setup: Codex as your base, Claude as the brain, handling data privacy**: cost comparison with sourced prices, which plans can receive customer data, step-by-step account setup, privacy hook, token savings backed by measurements |
+| [Advanced setup](docs/11-advanced-setup.md) | Optional model roles for Claude, Codex, Gemini and Ollama, pricing and data boundaries, protected Gemini coding in a worktree and a Claude Pro-only starting point. |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Real German legal & tax research agents** as a worked example of how a domain agent is built (source discipline, disclaimer, workflow) |
 | [`templates/memory/`](templates/memory/) | Example of what memory entries should look like |
 | [`templates/desktop-launchers/`](templates/desktop-launchers/) | **Double-click launchers** for Mac (`.command`) + Windows (`.bat`) — Claude straight in skip-permissions mode |
@@ -202,7 +212,7 @@ OAuth on first call, no API key in `.env`. Only add the ones that fit your stack
 
 ## Desktop launcher: double-click instead of terminal (optional)
 
-Don't feel like opening a terminal every time? The kit ships a double-click launcher for both worlds that starts Claude straight in skip-permissions mode (no prompt before each tool call — only sensible on your own, trusted machine).
+The desktop launchers start Claude Code with `--dangerously-skip-permissions`, bypassing tool permission prompts. Installation is opt-in. On macOS, use `--with-launcher` or accept the interactive prompt. Running `./install.sh --yes` by itself leaves the launcher uninstalled. On Windows, copy it manually.
 
 **Mac:**
 ```bash
@@ -235,7 +245,12 @@ Details: [claude-faktencheck](https://github.com/CommsConnectgmbh/claude-faktenc
 
 ## License
 
-MIT. Do whatever you want with it. Bug or improvement? Issue or PR.
+The starter kit is [MIT-licensed](LICENSE), with these CC BY-SA 4.0 exceptions:
+
+- [`property-based-testing`](skills/property-based-testing/LICENSE), adapted from Trail of Bits. [Source and changes](skills/property-based-testing/QUELLE.txt)
+- [`ki-floskeln-de`](skills/ki-floskeln-de/LICENSE), adapted from `humanizer-de` and Wikipedia contributor material. [Attribution and changes](skills/ki-floskeln-de/QUELLE.txt)
+
+Bundled MIT skills retain their own notices. [`unlazy` by Leonxlnx](skills/unlazy/QUELLE.txt), [`grill` adapted from Matt Pocock](skills/grill/QUELLE.txt), and [`web-design-guidelines` adapted from Vercel Labs](skills/web-design-guidelines/QUELLE.txt).
 
 ---
 

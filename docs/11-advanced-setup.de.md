@@ -1,27 +1,43 @@
 **Deutsch** · [English](11-advanced-setup.md)
 
-# Advanced Setup: Codex als Basis, Claude als Gehirn, Datenschutz sauber
+# Erweitertes Setup für Claude Code, Codex, Gemini und lokale Werkzeuge
 
-Du nutzt das Starter-Kit und willst als Gründer oder Solo-Selbstständiger deine laufenden Kosten und den Token-Verbrauch im Blick behalten. Dieser Leitfaden zeigt dir, wie du die Arbeit auf Codex, Claude, Gemini und lokale Werkzeuge verteilst und dabei mit Kundendaten umgehst.
+Modellkonfiguration vom **12. Dezember 2026**. Beginne mit einem Werkzeug und ergänze die anderen nach Bedarf. Das Starter-Kit funktioniert auch allein mit Claude Pro.
 
-**Die Idee:** Du setzt jedes Modell dort ein, wo es für die Aufgabe und die Kosten passt. Kundendaten gehen nur an Dienste, mit denen ein Auftragsverarbeitungsvertrag (AVV) besteht, oder bleiben auf deinem Rechner.
+## 1. Rollen verteilen
 
-Die Preisangaben haben den Stand **03.10.2026** und sind netto, sofern sie nicht ausdrücklich als brutto gekennzeichnet sind. Die Quellen stehen beim Kostenvergleich. Die Fußnote zeigt, welche Werte aus der eigenen Rechnung stammen und wie Beträge abgeleitet wurden.
+| Rolle | Modell oder Werkzeug | Aufgabe |
+|---|---|---|
+| Verteiler | Claude Sonnet 5.5 | Nimmt den Auftrag an, formuliert ihn für die Übergabe und leitet ihn weiter. |
+| Planung und Abnahme | Claude Fable 5.2 | Plant schwierige Änderungen, prüft die Umsetzung und gleicht die Belege mit dem Auftrag ab. |
+| Umsetzung | Gemini 4 Neon, bei großen Umbauten Gemini 4 Carbon | Bearbeitet öffentlichen Code über den abgesicherten Starter und führt lokale Prüfungen aus. |
+| Texte und Gegencheck | Codex mit `gpt-6.2-sol`, mittlerer Denkaufwand | Schreibt Texte und Mailentwürfe, arbeitet im Browser, prüft Ergebnisse und programmiert, wenn Gemini nicht verfügbar oder die Aufgabe ungeeignet ist. `gpt-6.2-astra` bleibt schwierigen Entscheidungen vorbehalten. `gpt-6-luna` dient der Automation. |
+| Recherche | `gemini-research` | `gemini-4-hydrogen-high` als Standard, `gemini-4-neon-high` für tiefe öffentliche Recherche. |
+| Lokale Vorarbeit | Ollama und docling | Wandelt Dokumente um und verdichtet sie lokal. Beträge und Termine am Original prüfen, Zeilen per Skript zählen. |
 
-## 1. Die Rollen
+Autor und Prüfer müssen verschieden sein. Fable kann Code von Gemini abnehmen. Lass Codex einen Plan gegenprüfen, den Fable geschrieben hat. Wenn Codex den Code schreibt, gib den Diff an einen unabhängigen Prüfer, der die Daten sehen darf. Zur Abnahme gehören die Prüfkriterien, relevante Testausgaben und Prüflücken. [OpenAI-Modellankündigung](https://openai.com/index/introducing-gpt-6-2-astra-sol/), [Anthropic-Modellankündigung](https://www.anthropic.com/claude-fable-and-mythos-5-2), [Antigravity-Modelle](https://antigravity.google/docs/models/).
 
-Codex ist deine Basis für die tägliche Arbeit. Claude übernimmt Planung und Prüfung, Gemini die Recherche und visuelle Aufgaben. Lange Inhalte kannst du lokal aufbereiten. Die Tabelle zeigt dir auch, welche Dienste in diesem Setup Kundendaten bekommen.
+**Allein mit Claude Pro** zerlegst du einen öffentlichen Auftrag mit Sonnet in einen Plan und eine Umsetzungsaufgabe. Setze sie in einer separaten Sitzung um. Gib den Diff einer zweiten Person oder einem anderen verfügbaren Modell zur Abnahme, das die Änderung nicht geschrieben hat. Fable benötigt im Pro-Tarif Nutzungsguthaben. Der Ablauf funktioniert mit den im Tarif enthaltenen Modellen. [Claude-Tarife und Preise](https://claude.com/pricing), [Fable-Nutzung je Tarif](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan).
 
-| Rolle | Dienst | Kosten (netto/Monat) | Bekommt Kundendaten? |
-|---|---|---|---|
-| **Basis:** Mails, Kunden, Texte, Routine-Code, Gegencheck | Codex über **ChatGPT Business** | ab 42 € (jährlich) bzw. 52 € (monatlich) für die Mindestzahl von 2 Standard-Plätzen; mit einem 100-US-$-Platz in der Praxis rund 130 € (siehe Abschnitt 2) | **Ja** (AVV, kein Training) |
-| **Gehirn:** Planung, Architektur, schwierige Fehler, Prüfen | **Claude Pro**, bei Bedarf **Max 5x** | 18 € (15 € jährlich) bzw. 90 € | **Nein** (Verbraucher-Abo ohne AVV) |
-| **Recherche und Visuelles:** Web, Doku, Video, Screenshots | **Google AI Pro** (Gemini, CLI `agy`) | 18,48 € (21,99 € brutto) | **Nein** (Verbraucher-Abo ohne AVV) |
-| **Lokal:** PDFs umwandeln, lange Inhalte verdichten | **Ollama** + **docling** auf dem eigenen Rechner | 0 € | **Ja** (Daten verlassen den Rechner nicht) |
+## 2. Preise und Kontingente vergleichen
 
-Für den Gegencheck gilt: Autor ≠ Prüfer. Was Codex schreibt, lässt du Claude prüfen; was Claude plant oder baut, prüft Codex. Dabei gelten weiterhin die Grenzen für Kundendaten aus der Tabelle.
+Die Tabelle nennt öffentlich belegte Listenpreise in US-Dollar. Prüfe vor dem Abschluss den regionalen Preis im Checkout und das Kontingent in der Nutzungsanzeige des Kontos.
 
-## 2. Was kostet das, verglichen mit „alles bei Claude“?
+| Tarif | Veröffentlichter Preis | Kontingent |
+|---|---|---|
+| ChatGPT Business Standard | 25 US-Dollar je Platz bei monatlicher Zahlung oder 20 US-Dollar pro Monat bei jährlicher Zahlung | Work und Codex teilen sich das Kontingent. Der Verbrauch hängt von der Aufgabe ab. Veröffentlichte Nachrichtenspannen sind Schätzungen für bestimmte Modelle. [Abrechnung](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business), [Nutzung](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex). |
+| ChatGPT Business Premium | 125 US-Dollar je Platz bei monatlicher Zahlung oder 100 US-Dollar pro Monat bei jährlicher Zahlung | Höheres Kontingent für Work und Codex, ohne Fünf-Stunden-Limit. [Abrechnung](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business). |
+| Claude Pro | 20 US-Dollar bei monatlicher Zahlung oder 200 US-Dollar bei jährlicher Zahlung | Enthält Claude Code. Fünf-Stunden- und Wochenlimits gelten modellübergreifend. Fable benötigt Nutzungsguthaben. [Preise](https://claude.com/pricing), [Pro-Nutzung](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan). |
+| Claude Max / Ultra | 100 / 200 US-Dollar monatlich | Max enthält das Fünffache der Pro-Nutzung. Für Ultra nennt Anthropic das Zehnfache des Pro-Wochenkontingents und für verifizierte Konten kein Fünf-Stunden-Limit. Fable ist bis zur Hälfte des jeweiligen Wochenkontingents enthalten. [Preise](https://claude.com/pricing). |
+| Claude Team | Standard 25 bzw. 20 US-Dollar je Platz und Monat bei monatlicher bzw. jährlicher Zahlung. Premium 125 bzw. 100 US-Dollar. | Premium enthält ein höheres Kontingent. [Preise](https://claude.com/pricing). |
+| Google AI Pro | Siehe regionalen Checkout | Der bezahlte Pro-Tarif enthält Hydrogen, Neon und Carbon. Google nennt Fünf-Stunden-Intervalle und ein Wochenlimit. Zusätzliches KI-Guthaben ist optional. [Google-One-Tarife](https://one.google.com/intl/de_de/about/google-ai-plans/), [Antigravity-Tarife](https://antigravity.google/pricing), [Modelle](https://antigravity.google/docs/models/). |
+
+Für reguläre neue ChatGPT-Business-Abos nennen die aktuellen Anmelde- und Abrechnungsseiten von OpenAI mindestens einen bezahlten Standard- oder Premium-Platz. [Anmeldung](https://help.openai.com/en/articles/8980713-sign-up-for-chatgpt-business).
+
+<details>
+<summary>Euro-Vergleich vom Oktober 2026</summary>
+
+Historische Angaben vom 3. Oktober 2026. Die aktuellen US-Dollar-Preise stehen oben. Aktuelle Euro-Preise findest du im regionalen Checkout.
 
 Die Kosten hängen vor allem davon ab, welche Codex-Plätze du wählst und wie viel du mit Claude arbeitest. **Zuerst zu den Codex-Plätzen:** ChatGPT Business braucht mindestens 2 Plätze. Es gibt zwei Arten:
 
@@ -48,124 +64,81 @@ Soll auch Claude Kundendaten sehen, kommt zum Vergleich Claude Team hinzu. Für 
 
 Quellen (Stand 03.10.2026): [claude.com/pricing](https://claude.com/pricing), [chatgpt.com/pricing](https://chatgpt.com/pricing), [one.google.com](https://one.google.com). Preise ändern sich. Prüfe sie vor dem Abschluss selbst.
 
-## 3. Datenschutz: welcher Tarif darf Kundendaten sehen?
+</details>
 
-Neben dem Preis zählt, welche Daten du mit einem Dienst verarbeiten willst. Die Tabelle stellt dafür die Trainingseinstellungen und den AVV der einzelnen Tarife gegenüber.
+## 3. Kunden- und Personendaten im zugelassenen Workspace halten
 
-| Tarif | Training mit deinen Daten | AVV (Art. 28 DSGVO) | Für Kundendaten |
-|---|---|---|---|
-| ChatGPT Business | nein (Standard) | ja, online abschließen: [Data Processing Addendum](https://openai.com/policies/data-processing-addendum/) | **ja** |
-| ChatGPT Plus / Pro | ja, abschaltbar | nein | nein |
-| Claude Pro / Max | ja, abschaltbar | nein | nein |
-| Claude Team | nein (Standard) | ja (kommerzielle Bedingungen) | ja |
-| Google AI Pro | ja („Gemini-Apps-Aktivität“), abschaltbar | nein | nein |
-| Ollama lokal | entfällt | entfällt | ja |
+Kunden- und Personendaten gehören in kein Verbraucher-Abo, auch nicht in Claude Pro oder Max. Verwende dafür einen zugelassenen Business-Workspace mit AVV oder verarbeite die Daten lokal.
 
-Für das Setup mit Claude Pro/Max und Google AI Pro heißt das: Du verarbeitest Kunden- und Personendaten nur mit Codex Business oder lokal. Claude Pro/Max und Gemini gibst du Aufgaben, die sich ohne Kundendaten vollständig beschreiben lassen. Schalte das Training trotzdem überall ab. Die Einstellungen dafür folgen in Abschnitt 4.
+| Dienst | Datenregel für dieses Setup |
+|---|---|
+| ChatGPT Business | Verwende einen zugelassenen Workspace mit Auftragsverarbeitungsvertrag (AVV). OpenAI nutzt Geschäftsdaten standardmäßig nicht zum Training. [Datenschutz für Unternehmen](https://openai.com/enterprise-privacy/), [AVV](https://openai.com/policies/data-processing-addendum/). |
+| Private ChatGPT-Tarife und Claude Pro/Max/Ultra | Nur öffentliche oder anderweitig unbedenkliche Aufgaben. Prüfe die Einstellungen zur Modellverbesserung. [OpenAI-Dateneinstellungen](https://help.openai.com/en/articles/7730893-data-controls-faq), [Claude-Datenschutzeinstellungen](https://privacy.claude.com/en/articles/10301952-updates-to-our-privacy-policy). |
+| Claude Team | Die Geschäftsbedingungen enthalten einen AVV. Prüfe die Freigabe der Organisation und das tatsächliche Konto, bevor du Kundendaten verarbeitest. [AVV](https://privacy.claude.com/en/articles/7996862-how-do-i-view-and-sign-your-data-processing-addendum-dpa), [Trainingsrichtlinie](https://privacy.claude.com/en/articles/7996885-how-do-you-use-personal-data-in-model-training). |
+| Gemini / Antigravity | Nur öffentliche Aufträge und Eingaben. Kunden- oder Personendaten gehen nie an Gemini, auch nicht in Prompts, Workspace-Dateien, Testdaten oder Logs. Prüfe die Telemetrie-Einstellungen im Produkt. [Antigravity-Einstellungen](https://antigravity.google/docs/settings/). |
+| Ollama auf deinem Rechner | Verwende ein heruntergeladenes lokales Modell und lokale Dokumentverarbeitung. [Ollama-Download und lokale Modelle](https://ollama.com/download). |
 
-## 4. Konten einrichten (Schritt für Schritt)
+## 4. Werkzeuge einrichten
 
-Wenn du deine Tarife gewählt hast, richtest du die Dienste nacheinander ein. Zu jedem Dienst findest du die Anmeldung, die benötigten Werkzeuge und die passenden Vorlagen aus dem Kit.
+### 4.1 Codex
 
-### 4.1 ChatGPT Business und Codex (die Basis)
+Installiere [Codex](https://developers.openai.com/codex/cli/) und melde dich an. Wähle für zugelassene Kundenarbeit den Business-Workspace. Ergänze die [Standardkonfiguration](../advanced/codex/config.toml.example) in `~/.codex/config.toml` und kopiere das [Astra-Profil](../advanced/codex/astra.config.toml) und das [Luna-Profil](../advanced/codex/luna.config.toml) nach `~/.codex/`. Ergänze die [Arbeitsanweisung](../advanced/codex/AGENTS.example.md) in `~/.codex/AGENTS.md`. Führe `codex exec "Antworte mit ok"` und `codex exec -p astra "Antworte mit ok"` aus. Prüfe das jeweils gemeldete Modell. [Modellzugang für Business und CLI-Voraussetzungen](https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits).
 
-Beginne mit deinem Business-Konto und dem AVV. Danach installierst du Codex, übernimmst die Profile und prüfst mit den Testbefehlen, welches Modell startet.
+### 4.2 Claude Code
 
-1. [chatgpt.com/pricing](https://chatgpt.com/pricing) → „Business und Enterprise“ → „Loslegen“. Mindestens 2 Plätze; Zahlung per Kredit- oder Debitkarte; monatlich oder jährlich.
-2. Zweite Person einladen (oder zweiten eigenen Zugang für Automationen).
-3. AVV abschließen: [openai.com/policies/data-processing-addendum](https://openai.com/policies/data-processing-addendum/) (braucht die Organization ID aus den Workspace-Einstellungen).
-4. Codex installieren:
-   - macOS/Linux: `curl -fsSL https://chatgpt.com/codex/install.sh | sh`
-   - Windows (PowerShell): `powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"`
-5. Anmelden: `codex login` → „Sign in with ChatGPT“ mit dem Business-Konto.
-6. Modelle und Profile: [`advanced/codex/config.toml.example`](../advanced/codex/config.toml.example), [`astra.config.toml`](../advanced/codex/astra.config.toml), [`luna.config.toml`](../advanced/codex/luna.config.toml) nach `~/.codex/` kopieren.
-7. Arbeitsanweisung: [`advanced/codex/AGENTS.example.md`](../advanced/codex/AGENTS.example.md) als `~/.codex/AGENTS.md`.
-8. Test: `codex exec "Antworte nur mit ok"` und `codex exec -p astra "Antworte nur mit ok"`; im Kopf der Ausgabe steht das Modell.
+Installiere [Claude Code](https://code.claude.com/docs/en/setup), melde dich mit Claude Pro an und schalte die Modellverbesserung unter Settings → Privacy aus, falls sie aktiv ist. Ergänze die [Anweisungen zur Arbeitsteilung](../advanced/claude/CLAUDE.snippet.md) in `~/.claude/CLAUDE.md`. Unter `/model` siehst du die verfügbaren Modelle. Richte bei verbundenen Werkzeugen den Datenschutz-Hook aus Abschnitt 5 ein.
 
-### 4.2 Claude Pro und Claude Code (das Gehirn)
+### 4.3 Mit Gemini recherchieren
 
-Als Nächstes richtest du Claude für Planung und Prüfung ein. Schalte das Training ab und übernimm die Regeln für die Arbeit ohne Kundendaten. Die Hook-Einstellungen folgen nach der Kontoeinrichtung.
+Installiere die [Antigravity CLI](https://antigravity.google/docs/cli/), starte `agy` und melde dich an. Mit `agy models` prüfst du die verfügbaren Modelle. Schalte in den CLI-Einstellungen **Enable Telemetry** aus. Lass das [Verzeichnis advanced](../advanced/README.de.md) zusammen und nimm den Unterordner `tools` in deinen PATH auf. Alternativ kannst du die Werkzeuge direkt über ihren Pfad starten.
 
-1. [claude.ai](https://claude.ai) → Konto anlegen → Upgrade auf **Pro** (später bei Bedarf **Max 5x**).
-2. Training abschalten: Profil unten links → Settings → Privacy → „Help improve our AI models“ aus.
-3. Claude Code installieren:
-   - macOS/Linux: `curl -fsSL https://claude.ai/install.sh | bash`
-   - Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
-4. Anmelden: `claude` starten (oder `/login`) und mit dem Pro-Konto bestätigen.
-5. Regeln: [`advanced/claude/CLAUDE.snippet.md`](../advanced/claude/CLAUDE.snippet.md) in `~/.claude/CLAUDE.md` übernehmen.
-6. Datenschutz-Hook im Modus „Gehirn“ einrichten (Abschnitt 5).
+```bash
+./advanced/tools/gemini-research "Finde die aktuelle stabile Python-Version und ihre Release Notes"
+./advanced/tools/gemini-research -m gemini-4-neon-high "Vergleiche die veröffentlichten Python-Releasepläne"
+```
 
-### 4.3 Google AI Pro und Antigravity-CLI (Recherche)
+Mit `-C` kopiert das Werkzeug kleine UTF-8-Dateien aus einem ausdrücklich ausgewählten öffentlichen Verzeichnis in einen temporären Workspace. Symlinks, Binärdateien und Dateien mit Treffern in der Datenschutzprüfung überspringt es. Prüfe das Quellverzeichnis selbst. Die Prüfungen erkennen nicht jeden Namen, jede Vertragskondition und jedes Secret. Enthält das Ergebnis einen erkannten Identifikator oder ein Secret, hält das Werkzeug es von stdout zurück. Vollständige Antworten und Diagnoseausgaben speichert es standardmäßig in privaten Dateien unter `~/.local/state/gemini-research`.
 
-Für Recherche und visuelle Aufgaben richtest du Google AI Pro und die Antigravity-CLI ein. Mit dem abschließenden Test rufst du das Recherche-Werkzeug auf.
+### 4.4 Gemini-Programmierung im verknüpften Worktree
 
-1. [one.google.com](https://one.google.com) → Google AI Pro abschließen.
-2. Training abschalten: [myactivity.google.com/product/gemini](https://myactivity.google.com/product/gemini) → „Aktiviert“ → „Deaktivieren“.
-3. CLI installieren:
-   - macOS/Linux: `curl -fsSL https://antigravity.google/cli/install.sh | bash`
-   - Windows (PowerShell): `irm https://antigravity.google/cli/install.ps1 | iex`
-4. Anmelden: `agy` einmal starten, Browser-Anmeldung mit dem Google-Konto.
-5. Recherche-Werkzeug: [`advanced/tools/gemini-research`](../advanced/tools/gemini-research) nach `~/.local/bin/` kopieren, ausführbar machen. Test: `gemini-research "Aktuelle stabile Python-Version mit Quelle" -w 40`.
+Der enthaltene Starter unterstützt **macOS und Linux**. Er benötigt Python ab 3.9, Git und eine Antigravity CLI mit Terminal-Sandbox und globalen Hooks. Halte das Starter-Kit außerhalb des Ziel-Worktrees. Verwende ein vertrauenswürdiges öffentliches Repository. Prüfe vor dem Start auch ignorierte Dateien, Arbeitsanweisungen und lokale Build-Skripte. Verwende eine Antigravity-Konfiguration ohne nicht vertrauenswürdige Hooks, Plug-ins oder zusätzliche Datei- und Netzwerkfreigaben.
 
-### 4.4 Ollama und docling (lokal, kostenlos)
+1. Führe `./advanced/tools/gemini-code --hook-config` aus. Ergänze die ausgegebene Gruppe in `~/.gemini/config/hooks.json` und behalte andere Einträge bei. Prüfe aus einem eigens dafür angelegten öffentlichen Worktree mit `/hooks` in Antigravity, ob die Gruppe aktiv ist. Verwende für den Starter dasselbe Python und denselben Pfad zum Kit. [Antigravity-Hook-Registrierung](https://antigravity.google/docs/hooks/?tab=cli).
+2. Lege im Ziel-Repository mit `git worktree add -b task/public-example ../example-worktree` einen verknüpften Worktree an. Wechsle zurück ins Starter-Kit und rufe den Starter mit `-C` und der Wurzel des Worktrees auf. Nutze `-m carbon` nur bei einem größeren Umbau.
+3. Lies als Prüfer den Diff und führe die Prüfungen aus. Lass dir zu gemeldeten Testergebnissen die tatsächliche Prüfausgabe geben.
 
-Zum Schluss kommen die lokalen Werkzeuge dazu. Mit docling wandelst du Dokumente in Markdown um; Ollama und der Verdichter bereiten lange Inhalte auf deinem Rechner auf.
+```bash
+./advanced/tools/gemini-code -C /path/to/example-worktree "Ergänze ein öffentliches Beispiel und führe seine lokalen Tests aus"
+```
 
-1. Ollama installieren: macOS `curl -fsSL https://ollama.com/install.sh | sh`, Windows `irm https://ollama.com/install.ps1 | iex` (oder Installer von [ollama.com](https://ollama.com)).
-2. Modell laden: `ollama pull gemma4:12b` (braucht rund 8 GB Arbeitsspeicher frei).
-3. docling für PDFs/DOCX/PPTX → Markdown: `uv tool install docling` (oder `pip install docling`), Aufruf `docling datei.pdf --to md`.
-4. Verdichter: [`advanced/tools/lokal-zusammenfassen`](../advanced/tools/lokal-zusammenfassen) nach `~/.local/bin/`, braucht `pip install openpyxl` für Excel. Test mit einer CSV: `lokal-zusammenfassen --nur-text test.csv`.
+Der Starter weist Haupt-Checkouts sowie sensible Aufträge oder Repository-Pfade ab. Er prüft den registrierten Hook mit erlaubten und gesperrten Aufrufen und aktiviert die Terminal-Sandbox. Der Hook beschränkt Werkzeugaufrufe auf lokale Workspace-Operationen und sperrt Sandbox-Umgehung, direkte Commits, Pushes, Deploys, Paketveröffentlichungen und andere Agenten. Der Starter filtert geerbte Zugangsdaten aus der Umgebung und sperrt alle Git-Transporte in Git-Kindprozessen, auch bei einem Push aus einem Build-Skript. Die Schutzmaßnahmen setzen vertrauenswürdigen lokalen Code und passende Einstellungen voraus. Der Hook kann nicht alles prüfen, was innerhalb eines Testskripts läuft. Die Git-Transportsperre gilt für Kindprozesse, die ihre Umgebung erben. [Terminal-Sandbox](https://antigravity.google/docs/sandbox/?tab=cli), [Berechtigungen im Headless-Modus](https://antigravity.google/docs/cli/headless/).
 
-## 5. Datenschutz technisch erzwingen
+Führe die Tests ohne Abo mit `python3 -B -m unittest discover -s advanced/tests` aus. Sie verwenden ein Ersatzprogramm für `agy` und ein echtes lokales Git-Remote für die Push-Sperre. Prüfe nach einem Antigravity-Upgrade in einem eigens dafür angelegten öffentlichen Worktree die Sperre eines harmlosen Git-Konfigurationsbefehls sowie eine öffentliche Dateibearbeitung und einen lokalen Test.
 
-Die Regeln aus den Anweisungsdateien ergänzt du durch einen technischen Check: [`advanced/hooks/privacy-guard.py`](../advanced/hooks/privacy-guard.py) prüft jeden Werkzeug-Aufruf, bevor er ausgeführt wird. Für Claude und Codex trägst du den Hook mit unterschiedlichen Einstellungen ein.
+### 4.5 Ollama und docling
 
-- In **Claude Code** mit `--brain`: sperrt Mail-, CRM- und Kalender-Werkzeuge und Kunden-Ordner, blockiert Mailadressen und IBANs in Übergaben an Gemini. Eintrag in `~/.claude/settings.json`:
+Installiere [Ollama](https://ollama.com/download) und lade ein lokales Modell mit `ollama pull gemma4:12b`. Installiere docling mit `uv tool install docling` oder `pip install docling`. Wandle ein Dokument mit `docling document.pdf --to md` um. Erstelle mit [lokal-zusammenfassen](../advanced/tools/lokal-zusammenfassen) eine kurze lokale Zusammenfassung. Installiere für Excel-Dateien `openpyxl` und teste `lokal-zusammenfassen --nur-text example.csv`.
+
+## 5. Datenschutzprüfungen in die Steuerungswerkzeuge einbinden
+
+Kopiere [privacy-guard.py](../advanced/hooks/privacy-guard.py) in das Hook-Verzeichnis des jeweiligen Werkzeugs. Der Hook prüft erkannte Gemini-Aufrufe auf Identifikatoren und Kundenpfade. Der Modus `--brain` sperrt für Claude zusätzlich Konnektoren mit Kundendaten und Kundenverzeichnisse. Ergänze den jeweiligen Eintrag bei deinen bestehenden Hooks.
+
+**Claude Code** in `~/.claude/settings.json`:
 
 ```json
 { "hooks": { "PreToolUse": [ { "matcher": "*", "hooks": [
   { "type": "command", "timeout": 15, "command": "python3 ~/.claude/hooks/privacy-guard.py --brain" } ] } ] } }
 ```
 
-- In **Codex** ohne `--brain` (Codex darf Kundendaten): blockiert nur Übergaben mit Personendaten an Gemini. Eintrag in `~/.codex/hooks.json`:
+**Codex** in `~/.codex/hooks.json`:
 
 ```json
 { "hooks": { "PreToolUse": [ { "matcher": "*", "hooks": [
   { "type": "command", "timeout": 15, "command": "python3 ~/.codex/hooks/privacy-guard.py" } ] } ] } }
 ```
 
-Der Hook hat eine Grenze: Namen und Konditionen im Fließtext erkennt er nicht. Dafür gelten die Regeln in `CLAUDE.md` und `AGENTS.md`.
+Beachte die Anleitung der jeweiligen CLI für vertrauenswürdige Hooks. Prüfe den Hook mit synthetischen Daten, bevor du dich darauf verlässt. Halte Aufträge und Workspaces für Gemini auch bei aktivem Hook öffentlich.
 
-## 6. Token sparen: was wir gemessen haben
+## 6. Kontext kurz halten
 
-Wenn das Setup läuft, kannst du den Verbrauch an zwei Stellen beeinflussen: bei der Modellwahl und bei den Inhalten, die du dem Modell mitgibst. Die folgenden Punkte beruhen auf unseren Messungen und Tests.
-
-- **Günstiges Standardmodell, teures nur gezielt:** In Codex kostet Astra ein Mehrfaches an Credits von Sol. Sol als Standard, Astra nur für Endfassungen.
-- **Denkaufwand „medium“** statt „high“ als Standard.
-- **Kurze Anweisungsdateien:** Jeder Modellaufruf schickt sie mit. Bei uns startete jeder Codex-Schritt mit rund 32.000 Token, bevor gearbeitet wurde.
-- **Jeder Schritt schickt den ganzen Verlauf erneut:** Erst Liste, dann gezielt öffnen; ein Thema pro Sitzung.
-- **PDFs nie als Bild einlesen:** erst `docling … --to md`, dann lesen oder lokal verdichten.
-- **Lokal verdichten:** Gemma 4 12B (ohne Denkmodus) fasste in unserem Test einen Vertrag und einen Mailverlauf fehlerfrei zusammen, in unter einer Minute pro Aufgabe auf einem Mac mini M4 Pro mit 24 GB.
-- **Zählen nie per Sprachmodell:** Drei lokale Modelle haben 84 Tabellenzeilen auf 64 bis 89 verzählt. `lokal-zusammenfassen` zählt Tabellen per Skript und gibt dem Modell nur die exakten Zahlen.
-
-## 7. So steuerst du das Setup
-
-Du kannst deine Aufgaben in Claude oder in Codex eingeben. Mit den gleichen Sätzen steuerst du, welches Werkzeug übernimmt. Die Zuordnung findest du auch in [`AGENTS.example.md`](../advanced/codex/AGENTS.example.md):
-
-| Du sagst | Wer übernimmt |
-|---|---|
-| „Recherchier …“ | Gemini über `gemini-research` |
-| „Fass das PDF zusammen“ | lokal: docling + `lokal-zusammenfassen` |
-| „Schreib dem Kunden …“ | Codex (Endfassung `-p astra`) |
-| „Plan das“, „Prüf meinen Code“ | Claude |
-| „Zähl …“ | Skript |
-
-## 8. Wann lohnt sich was?
-
-Für deine Auswahl sind vor allem drei Fragen entscheidend: Arbeitest du mit Kundendaten, nutzt du Codex den ganzen Tag und reicht dir das Claude-Kontingent? Daraus ergeben sich die folgenden Varianten.
-
-- **Solo, Kundendaten im Spiel, knappes Budget:** Codex-Basis klein (2 Standard-Plätze) mit Claude Pro; Astra nur sparsam.
-- **Codex als Arbeitstier für den ganzen Tag:** ein 100-US-$-Platz plus ein Standard-Platz, dazu Claude Pro: günstiger als Claude Max 20x, mit AVV für Kundendaten.
-- **Claude Pro reicht als Gehirn nicht:** Claude Max 5x statt Pro.
-- **Kleines Team, Claude soll auch Kundendaten sehen:** Claude Team statt Pro/Max.
-- **Keine Kundendaten, nur eigene Projekte:** Claude Max 20x allein ist bequem, aber teurer als die Codex-Basis.
+Verwende mittleren Denkaufwand für die tägliche Arbeit mit Codex. Astra bleibt schwierigen Entscheidungen vorbehalten. Lass Nachrichten zuerst auflisten und öffne nur die nötigen. Halte jede Sitzung bei einem Thema. Wandle lange Dokumente in Text um und verdichte ihn lokal. Ermittle Anzahlen und Summen per Skript und prüfe Termine und Beträge an der Quelle.

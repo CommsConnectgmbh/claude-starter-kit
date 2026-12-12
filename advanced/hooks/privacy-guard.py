@@ -7,7 +7,7 @@ ohne AVV (Claude Pro/Max, Google AI Pro) bekommen solche Daten nicht.
 
 Zwei Modi:
   privacy-guard.py            Für Codex (die Basis mit AVV). Blockiert nur Übergaben mit
-                              Personendaten an Gemini (MCP gemini, Shell gemini-research/agy).
+                              Personendaten an Gemini (MCP gemini, Shell gemini-research/gemini-code/agy).
   privacy-guard.py --brain    Für Claude Code auf Pro/Max (das Gehirn ohne AVV). Blockiert
                               zusätzlich alle Werkzeuge, die Kundendaten holen würden
                               (Mail-, CRM-, Kalender-MCPs, siehe CUSTOMER_TOOLS).
@@ -32,7 +32,7 @@ CUSTOMER_TOOLS = re.compile(
     re.I)
 # Übergaben an Modelle ohne AVV.
 NO_DPA_MCP = re.compile(r"^mcp__(?:(?!__).)*gemini", re.I)
-NO_DPA_CMD = re.compile(r"(^|[\s;&|(/\\`$\"'])(gemini-research|agy|gemini)(\.exe|\.cmd|\.py)?(\s|$|[\"'])", re.I)
+NO_DPA_CMD = re.compile(r"(^|[\s;&|(/\\`$\"'])(gemini-research|gemini-code|agy|gemini)(\.exe|\.cmd|\.py)?(\s|$|[\"'])", re.I)
 
 EMAIL = re.compile(r"\b([A-Za-z0-9._%+-]+)@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b")
 IBAN = re.compile(r"\b[A-Z]{2}[0-9]{2}(?: ?[0-9A-Z]{4}){3,}")

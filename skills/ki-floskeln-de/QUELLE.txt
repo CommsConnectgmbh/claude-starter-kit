@@ -1,0 +1,21 @@
+Source: humanizer-de by Martin Moeller (marmbiz).
+https://github.com/marmbiz/humanizer-de/blob/09f57620b034412d912f96a2de3963e141fbeb16/references/patterns.md
+Humanizer by Siqi Chen (blader): https://github.com/blader/humanizer
+MIT notices for original material from both projects are in LICENSE-MIT.
+
+The humanizer-de pattern catalogue adapts these Wikipedia project pages:
+- Anzeichen für KI-generierte Inhalte
+  https://de.wikipedia.org/wiki/Wikipedia:Anzeichen_f%C3%BCr_KI-generierte_Inhalte
+  Contributors and revisions:
+  https://de.wikipedia.org/w/index.php?title=Wikipedia:Anzeichen_f%C3%BCr_KI-generierte_Inhalte&action=history
+- Signs of AI writing
+  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+  Contributors and revisions:
+  https://en.wikipedia.org/w/index.php?title=Wikipedia:Signs_of_AI_writing&action=history
+
+The Wikipedia-derived material and this adaptation are licensed under
+CC BY-SA 4.0 (see LICENSE).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: Selected and reordered patterns for reviewing German prose, rewrote
+the explanations, added new examples, and removed project-specific guidance.

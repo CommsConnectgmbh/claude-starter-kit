@@ -1,0 +1,10 @@
+Property-Based Testing by Henrik Brodin / Trail of Bits.
+Source: https://github.com/trailofbits/skills/tree/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing
+License of the original and the adaptation: CC BY-SA 4.0 (see LICENSE).
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: The skill instructions were translated to German and reorganized
+around properties, generators, and tests that can pass without checking the
+intended behavior. Smart-contract-specific material was omitted and the
+library guide shortened. The generator guide adds a fast-check example.
+The reviewing, refactoring, and failure-interpretation guides are unchanged.

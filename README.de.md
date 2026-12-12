@@ -47,7 +47,7 @@ cd claude-starter-kit
 ./install.sh --yes
 ```
 
-Das installiert sechs Skills + (auf Wunsch) die deutschen Recht/Steuer-Agents + ein sicheres `settings.json`-Template. Frische Maschine? Läuft sofort durch, nichts zu überschreiben.
+Der Installer richtet alle unten aufgeführten Core-Skills ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert.
 
 | Skill | Wofür |
 |---|---|
@@ -57,6 +57,16 @@ Das installiert sechs Skills + (auf Wunsch) die deutschen Recht/Steuer-Agents + 
 | `canary` | Nach dem Deploy die Live-URL überwachen und nur bei echten Regressionen alarmieren (relativ zur Baseline, nicht absolut). |
 | `hygiene` | Unsichtbare Unicode-Zeichen aus Text und Metadaten aus Bildern entfernen — vor dem Versand, vor dem Import, vor dem Upload. |
 | `app-security-check` | Den Code der eigenen App gegen die zehn Lücken prüfen, die KI-gebaute Apps am häufigsten haben (XSS, IDOR, offenes `/admin`, Schlüssel im Browser, fehlende RLS, Prompt-Injection, selbst Admin werden, erratbare Codes, `.env` in Git, ungeprüfte Uploads). Beleg je Punkt, konkrete Korrekturen. |
+| [verifizieren](skills/verifizieren/SKILL.de.md) | Abgeschlossene Arbeit mit frischen Belegen aus der Zielumgebung prüfen. |
+| [debuggen](skills/debuggen/SKILL.de.md) | Einen Fehler nachstellen, die Ursache messen und die Korrektur prüfen. |
+| [tdd](skills/tdd/SKILL.de.md) | Jeweils ein Verhalten mit beobachteten roten und grünen Testläufen prüfen. |
+| [review-feedback](skills/review-feedback/SKILL.de.md) | Vorliegende Review-Befunde am Code prüfen und bestätigte Befunde bearbeiten. |
+| [unlazy](skills/unlazy/SKILL.md) | Abschlusskriterien für größere Aufgaben festlegen und ihre Belege erneut prüfen. Der Installer registriert den optionalen Stop-Hook nicht. |
+| [grill](skills/grill/SKILL.md) | Einen Plan in Fragerunden mit einer Empfehlung pro Entscheidung schärfen. |
+| [web-design-guidelines](skills/web-design-guidelines/SKILL.md) | UI-Code anhand der mitgelieferten Web Interface Guidelines von Vercel Labs prüfen. |
+| [property-based-testing](skills/property-based-testing/SKILL.md) | Eigenschaftstests entwerfen, prüfen und Fehler eingrenzen. |
+| [design-regeln](skills/design-regeln/SKILL.md) | Navigation, Oberflächentexte sowie Lade-, Leer- und Fehlerzustände prüfen. |
+| [ki-floskeln-de](skills/ki-floskeln-de/SKILL.md) | Wiederkehrende Floskeln und austauschbare Formulierungen in deutschen Texten finden. |
 
 Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so sieht das aus ([GIF oben](#claude-starter-kit), [wie es entsteht](assets/council-demo/)).
 
@@ -92,7 +102,7 @@ Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so s
 
 </details>
 
-> Brauchst du nur einzelne? `cp skills/<name>/SKILL.md ~/.claude/skills/<name>/` reicht.
+> Kopiere für einen einzelnen Skill den kompletten Skill-Ordner nach `~/.claude/skills/`. So kommen Referenzen, Skripte und Lizenz mit.
 
 ---
 
@@ -123,7 +133,7 @@ Hat dir das einen Nachmittag Doku-Wühlen gespart? Ein ⭐ hilft anderen im DACH
 | [`docs/08-third-party-accounts.md`](docs/08-third-party-accounts.md) | **Welche Drittanbieter-Accounts du wofür brauchst** — Sign-up-Links, Free-Tier-Status, was das Kit minimal vs erweitert braucht |
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO mit einer Mess-Engine** — das `claude-seo`-Plugin sauber installieren (`/seo audit <url>`), die Python-Deps-Falle auf macOS umgehen, und welche Fixes wirklich Rankings bewegen |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token-Effizienz — was wirklich hilft, was Hype ist** — warum `CLAUDE.md` der echte Hebel ist, und wie du jedes „70× weniger Tokens"-Tool in 10 Minuten am eigenen Repo misst statt es zu glauben |
-| [`docs/11-advanced-setup.de.md`](docs/11-advanced-setup.de.md) | **Advanced Setup: Codex als Basis, Claude als Gehirn, Datenschutz sauber**: Kostenvergleich mit belegten Preisen, welcher Tarif Kundendaten sehen darf, Konten Schritt für Schritt einrichten, Datenschutz-Hook, Token sparen mit Messwerten |
+| [Erweitertes Setup](docs/11-advanced-setup.de.md) | Optionale Modellrollen mit Claude, Codex, Gemini und Ollama, Preise und Datengrenzen, Gemini-Programmierung im abgesicherten Worktree und ein Einstieg mit Claude Pro allein. |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Echte deutsche Recht- und Steuer-Recherche-Agenten** als Praxis-Beispiel wie ein Domain-Agent aufgebaut wird (Quellenpflicht, Disclaimer, Workflow) |
 | [`templates/memory/`](templates/memory/) | Beispiel wie Memory-Einträge aussehen sollten |
 | [`templates/desktop-launchers/`](templates/desktop-launchers/) | **Doppelklick-Starter** für Mac (`.command`) + Windows (`.bat`) — Claude direkt im Skip-Permissions-Modus |
@@ -202,7 +212,7 @@ OAuth beim ersten Call, kein API-Key in `.env`. Nur die hinzufügen, die zum Sta
 
 ## Desktop-Launcher: Doppelklick statt Terminal (optional)
 
-Keine Lust, jedes Mal ein Terminal aufzumachen? Im Kit liegt für beide Welten ein Doppelklick-Starter, der Claude direkt im Skip-Permissions-Modus startet (kein Nachfragen vor jedem Tool-Call — nur auf eigener, vertrauter Maschine sinnvoll).
+Die Desktop-Starter öffnen Claude Code mit `--dangerously-skip-permissions` und überspringen die Rückfragen zur Werkzeugfreigabe. Die Installation ist freiwillig. Auf macOS brauchst du `--with-launcher` oder stimmst im interaktiven Installer zu. Bei `./install.sh --yes` allein wird der Starter nicht installiert. Unter Windows kopierst du ihn von Hand.
 
 **Mac:**
 ```bash
@@ -235,7 +245,12 @@ Details: [claude-faktencheck](https://github.com/CommsConnectgmbh/claude-faktenc
 
 ## Lizenz
 
-MIT. Mach damit was du willst. Bug oder Verbesserung? Issue oder PR.
+Für das Starter-Kit gilt die [MIT-Lizenz](LICENSE). Diese Skills stehen unter CC BY-SA 4.0:
+
+- [`property-based-testing`](skills/property-based-testing/LICENSE), bearbeitet nach Trail of Bits. [Herkunft und Änderungen](skills/property-based-testing/QUELLE.txt)
+- [`ki-floskeln-de`](skills/ki-floskeln-de/LICENSE), bearbeitet nach `humanizer-de` und Beiträgen aus Wikipedia. [Namensnennung und Änderungen](skills/ki-floskeln-de/QUELLE.txt)
+
+Die mitgelieferten MIT-Skills behalten ihre Lizenzhinweise. [`unlazy` von Leonxlnx](skills/unlazy/QUELLE.txt), [`grill` nach Matt Pocock](skills/grill/QUELLE.txt) und [`web-design-guidelines` nach Vercel Labs](skills/web-design-guidelines/QUELLE.txt).
 
 ---
 

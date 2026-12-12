@@ -23,3 +23,29 @@ jobs:
           persist-credentials: false
       - name: Shell-Syntax + lokale Markdown-Links
         run: bash scripts/check-paths.sh
+      - name: Gemini launcher and privacy tests
+        run: python3 -B -m unittest discover -s advanced/tests
+      - name: Verify the core skill installation
+        run: |
+          checkout="$PWD"
+          test_home="$(mktemp -d)"
+          trap 'rm -rf "$test_home"' EXIT
+          mkdir "$test_home/Desktop" "$test_home/bin"
+          # Exercise the macOS launcher branch on the Linux runner.
+          printf '#!/bin/sh\nprintf "Darwin\\n"\n' > "$test_home/bin/uname"
+          chmod +x "$test_home/bin/uname"
+          export HOME="$test_home"
+          export PATH="$test_home/bin:$PATH"
+          unset CLAUDE_DIR
+          cd "$test_home"
+          "$checkout/install.sh" --yes </dev/null
+          diff -r "$checkout/skills" "$HOME/.claude/skills"
+          cmp "$checkout/settings.example.json" "$HOME/.claude/settings.json"
+          test ! -e "$HOME/.claude/settings.local.json"
+          test -z "$(ls -A "$HOME/Desktop")"
+          # Repair an incomplete older installation with the same SKILL.md.
+          unlink "$HOME/.claude/skills/unlazy/LICENSE"
+          "$checkout/install.sh" --yes --with-launcher </dev/null
+          diff -r "$checkout/skills" "$HOME/.claude/skills"
+          cmp "$checkout/templates/desktop-launchers/start-claude.command" "$HOME/Desktop/start-claude.command"
+          test -x "$HOME/Desktop/start-claude.command"

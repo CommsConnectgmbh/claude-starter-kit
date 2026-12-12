@@ -1,0 +1,6 @@
+Based on Grilling by Matt Pocock.
+Source: https://github.com/mattpocock/skills/blob/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling/SKILL.md
+License: MIT (see LICENSE).
+
+Changes: German translation, new skill name, and a manual invocation workflow
+with a visible decision tree, numbered rounds, and a summary of decisions.
