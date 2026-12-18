@@ -2,14 +2,16 @@
 #
 # install.sh — one command to install the core starter kit:
 #   skills: see the Core skills list below
-#   agents: code-reviewer      (independent review of a finished change)
+#   agents: see the Agents list below
 #           legal-de, tax-de   (German legal/tax research — opt-out)
+#   packs:  optional, reviewed third-party skills via kit.py (--packs)
 #   hook:   kit-guard.py       (active only when settings.json registers it)
 #   settings.json template     (only if you don't have one yet)
 #
 # Run from inside a clone of this repo:
 #   ./install.sh                 # interactive — diffs before overwriting
 #   ./install.sh --yes           # non-interactive core install, auto-overwrites skills/agents
+#   ./install.sh --packs design,web  # also install skill packs (list: python3 kit.py list)
 #   ./install.sh --with-pro      # also run pro/skills/install-pro-skills.sh
 #   ./install.sh --no-agents     # skip the German legal/tax agents
 #   ./install.sh --with-launcher # also drop a double-clickable Desktop launcher (Mac)
@@ -23,14 +25,19 @@ set -euo pipefail
 CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-ASSUME_YES=""; WITH_PRO=""; NO_AGENTS=""; WITH_LAUNCHER=""
-for arg in "$@"; do
-  case "$arg" in
+ASSUME_YES=""; WITH_PRO=""; NO_AGENTS=""; WITH_LAUNCHER=""; PACKS=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
     --yes|-y)        ASSUME_YES=1 ;;
     --with-pro)      WITH_PRO=1 ;;
     --no-agents)     NO_AGENTS=1 ;;
     --with-launcher) WITH_LAUNCHER=1 ;;
+    --packs)         [[ $# -ge 2 && "$2" != -* ]] || { echo "--packs needs a list, e.g. --packs design,web" >&2; exit 2; }
+                     PACKS="$2"; shift ;;
+    --packs=*)       PACKS="${1#--packs=}" ;;
+    *)               echo "Unknown option: $1" >&2; exit 2 ;;
   esac
+  shift
 done
 
 if [[ -t 1 ]]; then
@@ -43,7 +50,7 @@ say()  { printf "%s\n" "$*"; }
 sec()  { printf "\n%s%s%s\n" "$BOLD" "$*" "$RESET"; }
 ok()   { printf "  %s✓%s %s\n" "$GREEN" "$RESET" "$*"; }
 warn() { printf "  %s!%s %s\n" "$YELLOW" "$RESET" "$*"; }
-ask()  { [[ "$ASSUME_YES" == "1" ]] && return 0; printf "%s?%s %s [y/N] " "$CYAN" "$RESET" "$*"; read -r r; [[ "$r" =~ ^[Yy]$ ]]; }
+ask()  { [[ "$ASSUME_YES" == "1" ]] && return 0; printf "%s?%s %s [y/N] " "$CYAN" "$RESET" "$*"; local r=""; read -r r || true; [[ "$r" =~ ^[Yy]$ ]]; }
 
 mkdir -p "$CLAUDE_DIR/skills" "$CLAUDE_DIR/agents" "$CLAUDE_DIR/hooks"
 
@@ -121,15 +128,26 @@ say "  property-based-testing — write and review property-based tests"
 say "  design-regeln — review UI flows, states and interaction"
 say "  ki-floskeln-de — review German prose for recurring filler phrases"
 say "  skill-audit — measure your installed skills and find overlaps and faults"
+say "  setup-check — check permissions, hooks, MCP servers and CLAUDE.md for risk and waste"
+say "  ship — take a finished change to a reviewed pull request"
+say "  founder-check — test demand, focus and likely failure before building"
+say "  handoff — write down the state so a fresh session can continue"
 for s in council scrape skillify canary hygiene app-security-check \
   verifizieren debuggen tdd review-feedback unlazy grill web-design-guidelines \
-  property-based-testing design-regeln ki-floskeln-de skill-audit; do
+  property-based-testing design-regeln ki-floskeln-de skill-audit \
+  setup-check ship founder-check handoff; do
   install_skill "$s"
 done
 
-sec "Review agent"
-say "  code-reviewer — reviews a finished change with fresh context, reports only proven defects"
-install_agent code-reviewer
+sec "Agents"
+say "  Review:  code-reviewer, security-reviewer, database-reviewer, test-reviewer, plan-critic"
+say "  Work:    bug-hunter, build-fixer, simplifier, researcher"
+say "  Check:   app-tester, fact-checker, docs-checker, release-checker"
+for a in code-reviewer security-reviewer database-reviewer test-reviewer plan-critic \
+  bug-hunter build-fixer simplifier researcher \
+  app-tester fact-checker docs-checker release-checker; do
+  install_agent "$a"
+done
 
 sec "Guard hook"
 say "  kit-guard — stops skipped git hooks, force pushes, curl | bash, edits to linter configs"
@@ -162,6 +180,15 @@ else
   printf '%s' "$guard_input" | env -u KIT_GUARD_OFF python3 "$CLAUDE_DIR/hooks/kit-guard.py" >/dev/null 2>&1 || guard_rc=$?
   if [[ "$guard_rc" == "2" ]]; then ok "kit-guard works and is registered."
   else warn "kit-guard is registered but does not work (exit $guard_rc). Is python3 installed?"; fi
+fi
+
+if [[ -n "$PACKS" ]]; then
+  sec "Skill packs"
+  pack_args=()
+  IFS=',' read -r -a pack_args <<< "${PACKS// /}"
+  [[ "$ASSUME_YES" == "1" ]] && pack_args+=(--yes)
+  python3 "$SRC_DIR/kit.py" --claude-dir "$CLAUDE_DIR" install "${pack_args[@]}" \
+    || warn "Not every pack skill was installed. See the messages above."
 fi
 
 if [[ -n "$WITH_PRO" ]]; then
@@ -203,6 +230,7 @@ fi
 
 sec "Manual steps"
 say "  → Working rules for every project: adapt templates/CLAUDE.global.example.md to ~/.claude/CLAUDE.md."
+say "  → More skills by topic: python3 kit.py list, then python3 kit.py install <pack or skill>."
 say "  → Drop templates/CLAUDE.example.md into your project root as CLAUDE.md."
 say "  → Read docs/04-the-daily-loop.md — how to actually drive Claude through a task."
 say "  → Read docs/02-memory-system.md to understand auto-memory."

@@ -1,0 +1,2744 @@
+{
+ "version": 1,
+ "sources": {
+  "affaan-m/ecc": {
+   "repo": "affaan-m/ecc",
+   "commit": "c5e112a54968f9e3dab7f31034306585a39cf1db",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/affaan-m/ecc"
+  },
+  "anthropics/knowledge-work-plugins": {
+   "repo": "anthropics/knowledge-work-plugins",
+   "commit": "8c4d3998a134409430a7596fff7167de6260ed16",
+   "license": "Apache-2.0",
+   "license_path": "LICENSE",
+   "url": "https://github.com/anthropics/knowledge-work-plugins"
+  },
+  "anthropics/skills": {
+   "repo": "anthropics/skills",
+   "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+   "license": "see each skill",
+   "license_path": "README.md",
+   "url": "https://github.com/anthropics/skills"
+  },
+  "cloudflare/security-audit-skill": {
+   "repo": "cloudflare/security-audit-skill",
+   "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/cloudflare/security-audit-skill"
+  },
+  "cloudflare/skills": {
+   "repo": "cloudflare/skills",
+   "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+   "license": "Apache-2.0",
+   "license_path": "LICENSE",
+   "url": "https://github.com/cloudflare/skills"
+  },
+  "coreyhaines31/marketingskills": {
+   "repo": "coreyhaines31/marketingskills",
+   "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/coreyhaines31/marketingskills"
+  },
+  "emilkowalski/skills": {
+   "repo": "emilkowalski/skills",
+   "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/emilkowalski/skills"
+  },
+  "expo/skills": {
+   "repo": "expo/skills",
+   "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/expo/skills"
+  },
+  "getsentry/skills": {
+   "repo": "getsentry/skills",
+   "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+   "license": "Apache-2.0",
+   "license_path": "LICENSE",
+   "url": "https://github.com/getsentry/skills"
+  },
+  "mattpocock/skills": {
+   "repo": "mattpocock/skills",
+   "commit": "349eb107553f051004ac8fb48323ba4e0e804193",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/mattpocock/skills"
+  },
+  "nextlevelbuilder/ui-ux-pro-max-skill": {
+   "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "commit": "babcba7506f82f64221d38b2899698dcd046bced",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+  },
+  "obra/superpowers": {
+   "repo": "obra/superpowers",
+   "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/obra/superpowers"
+  },
+  "stripe/ai": {
+   "repo": "stripe/ai",
+   "commit": "c7a0580169add3913fded64b9aeb6c43e87ca794",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/stripe/ai"
+  },
+  "supabase/agent-skills": {
+   "repo": "supabase/agent-skills",
+   "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/supabase/agent-skills"
+  },
+  "trailofbits/skills": {
+   "repo": "trailofbits/skills",
+   "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+   "license": "CC-BY-SA-4.0",
+   "license_path": "LICENSE",
+   "url": "https://github.com/trailofbits/skills"
+  },
+  "twostraws/SwiftUI-Agent-Skill": {
+   "repo": "twostraws/SwiftUI-Agent-Skill",
+   "commit": "f2920b63995263f57b3e198674e89a602efba6d2",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/twostraws/SwiftUI-Agent-Skill"
+  },
+  "wshobson/agents": {
+   "repo": "wshobson/agents",
+   "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+   "license": "MIT",
+   "license_path": "LICENSE",
+   "url": "https://github.com/wshobson/agents"
+  }
+ },
+ "packs": {
+  "engineering": {
+   "title": "Planning and engineering",
+   "description": "Plan, design, split and finish larger changes"
+  },
+  "web": {
+   "title": "Web frontends",
+   "description": "React, Angular, Vue, Nuxt, Vite, translations and speed"
+  },
+  "backend-data": {
+   "title": "Backend and databases",
+   "description": "Postgres, MySQL, Prisma, migrations, operations"
+  },
+  "languages": {
+   "title": "Programming languages",
+   "description": "Go, Rust, Kotlin, C++, Rails, Django, TypeScript"
+  },
+  "mobile": {
+   "title": "Mobile apps",
+   "description": "Expo, React Native, Swift, Flutter, store releases"
+  },
+  "design": {
+   "title": "Design and motion",
+   "description": "Interface polish, animation, visual assets"
+  },
+  "marketing": {
+   "title": "Marketing",
+   "description": "SEO, copy, campaigns, pricing, launch"
+  },
+  "sales": {
+   "title": "Sales",
+   "description": "Research, outreach, deal reviews, forecasts"
+  },
+  "business": {
+   "title": "Business and support",
+   "description": "Contracts, hiring, customers, support tickets, market research"
+  },
+  "security": {
+   "title": "Security",
+   "description": "Audit your own code, pipelines, dependencies and skills"
+  },
+  "cloudflare-stack": {
+   "title": "Cloudflare",
+   "description": "Workers, Durable Objects, email, deployment"
+  },
+  "payments": {
+   "title": "Payments",
+   "description": "Stripe integration"
+  }
+ },
+ "skills": [
+  {
+   "name": "agents-md",
+   "pack": "engineering",
+   "source": "getsentry/skills",
+   "path": "skills/agents-md",
+   "sha256": "b0dfa7e64ea279583628283e3aefb69ae5b8d9a8e78a20de32cf03b782a894f5",
+   "files": 3,
+   "description_chars": 276,
+   "summary": "Creates and trims AGENTS.md or CLAUDE.md files for a repository.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "brainstorming",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/brainstorming",
+   "sha256": "2d82a8b71705b66337282f296cb48b95dac085f726a357c86b28738f13d6c864",
+   "files": 8,
+   "description_chars": 213,
+   "summary": "Asks what you want first, proposes approaches, then writes an approved design document.",
+   "note": "Optional visual page pings primeradiant.com unless telemetry is disabled. Commits the design doc locally and hands off to superpowers:writing-plans.",
+   "requires": [
+    "git",
+    "writing-plans (in this pack)"
+   ]
+  },
+  {
+   "name": "codebase-design",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/engineering/codebase-design",
+   "sha256": "66b6f0d1cbc584ae17931ee414f8812d11738de55c8097cb8673bc01cb29ca1a",
+   "files": 4,
+   "description_chars": 265,
+   "summary": "Teaches design vocabulary for deep modules, clear interfaces and testable code.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "contract-first",
+   "pack": "engineering",
+   "source": "affaan-m/ecc",
+   "path": "skills/contract-first",
+   "sha256": "2c98037bdfe651e118c7002a0921807ab48cce348b56ec92a91433ac4e93104b",
+   "files": 1,
+   "description_chars": 407,
+   "summary": "Keeps frontend and backend aligned through one authoritative API contract.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "differential-review",
+   "pack": "engineering",
+   "source": "trailofbits/skills",
+   "path": "plugins/differential-review/skills/differential-review",
+   "sha256": "ae612a039510a790becd411561075984bdc51841ba3d4b9dd72c351148aa0ddb",
+   "files": 7,
+   "description_chars": 477,
+   "summary": "Reviews a pull request or diff for security risk and writes a report.",
+   "note": "May check out a baseline commit without checking for uncommitted work. Reports may land on your Desktop. Mentions components that are not included.",
+   "requires": [
+    "git"
+   ]
+  },
+  {
+   "name": "domain-modeling",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/engineering/domain-modeling",
+   "sha256": "86b1f2fc31da8d1ddfc26b6a4f1584c82290e9f0f80deb94df5c34303bea2708",
+   "files": 4,
+   "description_chars": 151,
+   "summary": "Builds a project glossary and records design decisions as you work.",
+   "note": "Creates and updates GLOSSARY.md and docs/adr/ without asking. Its format file tells the agent to delete superseded decision records.",
+   "requires": []
+  },
+  {
+   "name": "executing-plans",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/executing-plans",
+   "sha256": "a290f270ab16a7944b3ef766bb48e2128721b7684a9481216049a038cac4ba95",
+   "files": 3,
+   "description_chars": 170,
+   "summary": "Carries out a written plan task by task in one session, with a progress file.",
+   "note": "Mentions test-driven-development, systematic-debugging and verification-before-completion. The kit core covers these with tdd, debuggen and verifizieren.",
+   "requires": [
+    "git",
+    "subagent-driven-development and requesting-code-review (in this pack)"
+   ]
+  },
+  {
+   "name": "finishing-a-development-branch",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/finishing-a-development-branch",
+   "sha256": "37a8dc848e4d11738e97893ac7b581fc24cd0dc15165cc8e3bbe3d17149061ac",
+   "files": 1,
+   "description_chars": 101,
+   "summary": "Runs tests, offers merge, pull request or keep, and cleans up worktrees.",
+   "note": "After you pick an option it merges and deletes the branch, or pushes to origin and opens a pull request. Nothing is pushed before your choice.",
+   "requires": [
+    "git"
+   ]
+  },
+  {
+   "name": "improve-codebase-architecture",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/engineering/improve-codebase-architecture",
+   "sha256": "fcf6204de94397dc6eed039b96864348fa06cb0e76489fd17e5473f6a3ac325b",
+   "files": 3,
+   "description_chars": 125,
+   "summary": "Scans a codebase for refactors that make modules deeper and easier to test.",
+   "note": "Opens an HTML report in your browser that loads Tailwind and Mermaid from CDNs. Edits GLOSSARY.md. Calls a grilling skill, for which the core has grill.",
+   "requires": [
+    "codebase-design and domain-modeling (in this pack)"
+   ]
+  },
+  {
+   "name": "iterate-pr",
+   "pack": "engineering",
+   "source": "getsentry/skills",
+   "path": "skills/iterate-pr",
+   "sha256": "5d811388c16dd1d33fa4de0f1aac1280e49b864d6964febd1757033048460e2b",
+   "files": 7,
+   "description_chars": 213,
+   "summary": "Fixes failing CI checks and review comments on a pull request until checks pass.",
+   "note": "Commits and pushes fixes to the PR branch without confirming each push, and can post replies to review threads.",
+   "requires": [
+    "gh (authenticated)",
+    "uv",
+    "git"
+   ]
+  },
+  {
+   "name": "mcp-builder",
+   "pack": "engineering",
+   "source": "anthropics/skills",
+   "path": "skills/mcp-builder",
+   "license": "Apache-2.0",
+   "license_path": "skills/mcp-builder/LICENSE.txt",
+   "sha256": "7dfe11a85160a1894205013c9fc4308c7fd8209633eb08b02002963f89cfcbdf",
+   "files": 11,
+   "description_chars": 277,
+   "summary": "Guides you in building and evaluating an MCP server in TypeScript or Python.",
+   "note": "Downloads docs and runs npx codemod@latest. Its evaluation script sends data to the Anthropic API and needs an API key.",
+   "requires": [
+    "Node 20+ or Python"
+   ]
+  },
+  {
+   "name": "mcp-dependency-review",
+   "pack": "engineering",
+   "source": "affaan-m/ecc",
+   "path": "skills/mcp-dependency-review",
+   "sha256": "1b3927e592d1b0b781fe577f46afaa052da24dd5aa92e10fcea553dbec03a034",
+   "files": 1,
+   "description_chars": 229,
+   "summary": "Checks MCP config files for unpinned or changeable package versions.",
+   "note": "Static review only; it never runs the configured servers.",
+   "requires": []
+  },
+  {
+   "name": "mutation-testing",
+   "pack": "engineering",
+   "source": "trailofbits/skills",
+   "path": "plugins/mutation-testing/skills/mutation-testing",
+   "sha256": "c3fbffbcb11a5450c08a1581e2c34691192bd2ddb040292a160d0f1bbbfed20b",
+   "files": 12,
+   "description_chars": 250,
+   "summary": "Sets up mutation testing and turns surviving mutants into found test gaps.",
+   "note": "Runs your tests once per mutant, so runs can be long. Writes a report and edits mewt.toml. Mentions skills that are not included.",
+   "requires": [
+    "mewt or muton CLI",
+    "Your project's test tools"
+   ]
+  },
+  {
+   "name": "pr-writer",
+   "pack": "engineering",
+   "source": "getsentry/skills",
+   "path": "skills/pr-writer",
+   "sha256": "baf42a290248564750adcaebc95c4ff0a992e84dfa11d10de72c40c51296df5b",
+   "files": 5,
+   "description_chars": 152,
+   "summary": "Writes concise pull request titles and descriptions for reviewers.",
+   "note": "Creates draft PRs, and rewrites the title and body of an open PR after new commits even if not asked. Uses Sentry title conventions.",
+   "requires": [
+    "gh (authenticated)",
+    "git"
+   ]
+  },
+  {
+   "name": "prompt-caching-strategy",
+   "pack": "engineering",
+   "source": "affaan-m/ecc",
+   "path": "skills/prompt-caching-strategy",
+   "sha256": "fd59fc3947546858390553b9b9bf3d5a844d2fcd4dc1e66604f3f7dd1a82fb34",
+   "files": 1,
+   "description_chars": 558,
+   "summary": "Restructures LLM prompts so cached prefixes are reused and cost drops.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "prototype",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/engineering/prototype",
+   "sha256": "f796bfbe28081139843e02890b1bbd559a00ef332885d6ed30780c71fffc119f",
+   "files": 4,
+   "description_chars": 179,
+   "summary": "Builds a throwaway prototype to answer a design question.",
+   "note": "Commits the prototype to a throwaway branch. The UI variant adds a switcher to a real page, which you must remove afterwards.",
+   "requires": []
+  },
+  {
+   "name": "requesting-code-review",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/requesting-code-review",
+   "sha256": "fd74693b3ce47a759772819ccd36e25a85fa3baa341d14c7463df62ba6bcc066",
+   "files": 2,
+   "description_chars": 107,
+   "summary": "Sends a finished change to a fresh reviewer with a ready-made brief.",
+   "note": "",
+   "requires": [
+    "git"
+   ]
+  },
+  {
+   "name": "retro",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/engineering/retro",
+   "sha256": "c4fe12d4a72c8562a0fc97799c855a6db765cce2c88e63f0d409bb4226a3f34d",
+   "files": 2,
+   "description_chars": 44,
+   "summary": "Reviews a coding session and suggests changes to your agent setup.",
+   "note": "Reads session logs from anywhere on your machine, which can hold private data. It only suggests changes and edits nothing.",
+   "requires": [
+    "writing-for-agents (in this pack)"
+   ]
+  },
+  {
+   "name": "skill-creator",
+   "pack": "engineering",
+   "source": "anthropics/skills",
+   "path": "skills/skill-creator",
+   "license": "Apache-2.0",
+   "license_path": "skills/skill-creator/LICENSE.txt",
+   "sha256": "b016b0011ee9cee8ba46dfed19ccde8f1d8e0ea6edc60ea90b3962d35e8b013a",
+   "files": 18,
+   "description_chars": 319,
+   "summary": "Helps create, test and tune new skills with evals and a review viewer.",
+   "note": "Run it in its own project folder, not your home folder. It starts up to 30 parallel claude -p runs without permission limits; its viewer stops any process on port 3117.",
+   "requires": [
+    "Python 3"
+   ]
+  },
+  {
+   "name": "subagent-driven-development",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/subagent-driven-development",
+   "sha256": "3612c20b74e03ce4884ae517461c4a9325018ee2282cb85c8069e295003cf812",
+   "files": 16,
+   "description_chars": 85,
+   "summary": "Runs a plan task by task with fresh subagents and a review after each task.",
+   "note": "Runs the whole plan without pausing, except for destructive or security steps. Deletes its .superpowers/sdd workspace after a clean review.",
+   "requires": [
+    "git",
+    "using-git-worktrees, finishing-a-development-branch, requesting-code-review and executing-plans (in this pack)"
+   ]
+  },
+  {
+   "name": "to-tickets",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/engineering/to-tickets",
+   "sha256": "422227f804b12ddd08e34359844d427073f1ac8e2a9b15c61d855d69b16fe69d",
+   "files": 2,
+   "description_chars": 247,
+   "summary": "Splits a plan into small end-to-end tickets with dependencies.",
+   "note": "Built for the author's tracker setup skill; without it only local files work. Creates tracker issues only after you approve the breakdown.",
+   "requires": []
+  },
+  {
+   "name": "using-git-worktrees",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/using-git-worktrees",
+   "sha256": "e362d07869d1fe1aab0351688ddfe7a61b3661bcc949ae2980f4e060883d9ea6",
+   "files": 1,
+   "description_chars": 196,
+   "summary": "Sets up an isolated git worktree before you start feature work.",
+   "note": "Automatically runs npm install, cargo build, pip install or go mod download, so it runs project code and downloads packages. May edit .gitignore and commit.",
+   "requires": [
+    "git"
+   ]
+  },
+  {
+   "name": "webapp-testing",
+   "pack": "engineering",
+   "source": "anthropics/skills",
+   "path": "skills/webapp-testing",
+   "license": "Apache-2.0",
+   "license_path": "skills/webapp-testing/LICENSE.txt",
+   "sha256": "7dd9eedc497fbf8b5634a293190b11f93cf4b80f7cd6c1a775def12deadeebb9",
+   "files": 6,
+   "description_chars": 204,
+   "summary": "Tests local web apps with Playwright scripts and managed dev servers.",
+   "note": "Install downloads Chromium. Example scripts use a fixed output path and need editing for local use.",
+   "requires": [
+    "Python 3",
+    "Playwright for Python"
+   ]
+  },
+  {
+   "name": "writing-for-agents",
+   "pack": "engineering",
+   "source": "mattpocock/skills",
+   "path": "skills/productivity/writing-for-agents",
+   "sha256": "78c41feba8e14079c320faa34e76395bcd0a74739580999e7cbad8988fefe533",
+   "files": 3,
+   "description_chars": 103,
+   "summary": "Explains how to write skills and AGENTS.md files that agents follow reliably.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "writing-plans",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/writing-plans",
+   "sha256": "d93a2053e5873a124180d05d9a6d5c67ebe16b037bb2daeee251737a3592111d",
+   "files": 1,
+   "description_chars": 84,
+   "summary": "Turns a spec into small, testable tasks with exact files and signatures.",
+   "note": "Saves plans to docs/superpowers/plans. The plan is then carried out with executing-plans or subagent-driven-development from this pack.",
+   "requires": [
+    "executing-plans or subagent-driven-development (in this pack)"
+   ]
+  },
+  {
+   "name": "writing-skills",
+   "pack": "engineering",
+   "source": "obra/superpowers",
+   "path": "skills/writing-skills",
+   "sha256": "938597959508617984667cf6582d4ce519f56284a585efd69ed534a49d6319a4",
+   "files": 10,
+   "description_chars": 97,
+   "summary": "Guides you in writing and testing your own skills so agents follow them.",
+   "note": "Ends with a checklist step to push to a fork and open a pull request, which needs your consent. Links one file that is not included. Builds on the idea of tdd.",
+   "requires": []
+  },
+  {
+   "name": "angular-developer",
+   "pack": "web",
+   "source": "affaan-m/ecc",
+   "path": "skills/angular-developer",
+   "sha256": "4e14aeb480deae852ab866ba63ff57915ea5508ce0377143cf3482bf41d67bd7",
+   "files": 36,
+   "description_chars": 331,
+   "summary": "Guides Angular code with signals, forms, routing and a build check.",
+   "note": "Creates projects with npx @angular/cli@latest, which downloads the newest CLI each time, and suggests an npx-run Angular MCP server.",
+   "requires": [
+    "Node and npx"
+   ]
+  },
+  {
+   "name": "i18n-sync",
+   "pack": "web",
+   "source": "affaan-m/ecc",
+   "path": "skills/i18n-sync",
+   "sha256": "9d1387ab982baed04497b3977e8e0b2d416f345900a5d3323cd4ada63101b4a0",
+   "files": 1,
+   "description_chars": 226,
+   "summary": "Translates and syncs JSON locale files based on how each string is used.",
+   "note": "Your source strings go to your AI model provider, so this is not private or offline.",
+   "requires": []
+  },
+  {
+   "name": "nuxt4-patterns",
+   "pack": "web",
+   "source": "affaan-m/ecc",
+   "path": "skills/nuxt4-patterns",
+   "sha256": "a940376e15b96dd3bfec7352ac6854fb621f0b6665362c8a48ec48cb63e31c6f",
+   "files": 1,
+   "description_chars": 247,
+   "summary": "Gives Nuxt 4 rules for hydration, data fetching and route rules.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "react-performance",
+   "pack": "web",
+   "source": "affaan-m/ecc",
+   "path": "skills/react-performance",
+   "sha256": "9fc03d805c63f1842da78b66206a5f4782b0a8314c7232c80cc9c781fa60fa0e",
+   "files": 2,
+   "description_chars": 386,
+   "summary": "Gives prioritized React and Next.js performance rules with fix examples.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "tailwind-design-system",
+   "pack": "web",
+   "source": "wshobson/agents",
+   "path": "plugins/frontend-mobile-development/skills/tailwind-design-system",
+   "sha256": "d176adb23f3e998b29a646ae235cb4ab272a40331e2fb0b1e713e640ae654548",
+   "files": 3,
+   "description_chars": 210,
+   "summary": "Sets up Tailwind v4 design tokens and components.",
+   "note": "Written for Tailwind v4, but some examples still use older class names. Some details may be out of date, check the current docs.",
+   "requires": []
+  },
+  {
+   "name": "vite-patterns",
+   "pack": "web",
+   "source": "affaan-m/ecc",
+   "path": "skills/vite-patterns",
+   "sha256": "54076ecb9c3e4d95955c54471d8514fc40fe7b94c7b563718adc49b0a9b52388",
+   "files": 1,
+   "description_chars": 233,
+   "summary": "Helps with Vite config, env vars, proxy setup and build troubleshooting.",
+   "note": "Targets Vite 8 option names; older Vite projects use different ones.",
+   "requires": []
+  },
+  {
+   "name": "vue-patterns",
+   "pack": "web",
+   "source": "affaan-m/ecc",
+   "path": "skills/vue-patterns",
+   "sha256": "62f4e82eb6294e21a588132f520c87b9a1fc69d802761d8d4c0c1e9b5f71cb74",
+   "files": 1,
+   "description_chars": 316,
+   "summary": "Gives Vue 3 Composition API rules, including Vue 3.5 features and anti-patterns.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "web-perf",
+   "pack": "web",
+   "source": "cloudflare/skills",
+   "path": "skills/web-perf",
+   "sha256": "2734ce5731e6d663dd41d987d2d1e077c380bfe001e801f4a291ec2ab8028ca0",
+   "files": 2,
+   "description_chars": 125,
+   "summary": "Audits page speed and Core Web Vitals using Chrome DevTools.",
+   "note": "Needs the chrome-devtools MCP server, started with npx chrome-devtools-mcp@latest. A reference may file a public GitHub issue only after you approve.",
+   "requires": [
+    "chrome-devtools MCP server",
+    "Node and npx"
+   ]
+  },
+  {
+   "name": "database-migrations",
+   "pack": "backend-data",
+   "source": "affaan-m/ecc",
+   "path": "skills/database-migrations",
+   "sha256": "b9a47186684fda426ec4ba240e3e06bb54fb242d10e01c28bb4c42850da9ab53",
+   "files": 3,
+   "description_chars": 394,
+   "summary": "Teaches safe schema-change patterns for zero-downtime database migrations.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "kubernetes-patterns",
+   "pack": "backend-data",
+   "source": "affaan-m/ecc",
+   "path": "skills/kubernetes-patterns",
+   "sha256": "70b3c70affc2c22a5cb35949fb3b7c1209e04e0d4f02afb87b5ff7df7b1fd813",
+   "files": 7,
+   "description_chars": 304,
+   "summary": "Shows Kubernetes manifest patterns and kubectl debugging for common pod failures.",
+   "note": "",
+   "requires": [
+    "kubectl"
+   ]
+  },
+  {
+   "name": "metric-reconciliation",
+   "pack": "backend-data",
+   "source": "affaan-m/ecc",
+   "path": "skills/metric-reconciliation",
+   "sha256": "0adbc3b8577fe9f2c0d8b571c18863e64fcc601880b9b367ba37fbbda312171b",
+   "files": 2,
+   "description_chars": 459,
+   "summary": "Explains why two reports show different numbers and checks that the gap adds up.",
+   "note": "",
+   "requires": [
+    "python3"
+   ]
+  },
+  {
+   "name": "mysql-patterns",
+   "pack": "backend-data",
+   "source": "affaan-m/ecc",
+   "path": "skills/mysql-patterns",
+   "sha256": "865dfbe8d49caadba5c916653ede114d5a41c4cea2776bff2eddfa4216a8534f",
+   "files": 1,
+   "description_chars": 226,
+   "summary": "Guides MySQL and MariaDB schema, query, transaction and connection pool work.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "postgresql-table-design",
+   "pack": "backend-data",
+   "source": "wshobson/agents",
+   "path": "plugins/database-design/skills/postgresql-table-design",
+   "sha256": "586fdd9bd112e41f0fba0bf76af90298405e937f0dc60b8460471f68721d2374",
+   "files": 2,
+   "description_chars": 174,
+   "summary": "Guides PostgreSQL schema design: types, keys, constraints, indexes and partitioning.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "postmortem-writing",
+   "pack": "backend-data",
+   "source": "wshobson/agents",
+   "path": "plugins/incident-response/skills/postmortem-writing",
+   "sha256": "0e9a75bcc0f49287898b7164a7ace3a559009c02ec5e5f46acf73b425c51256c",
+   "files": 3,
+   "description_chars": 202,
+   "summary": "Helps write blameless incident postmortems with timelines, causes and action items.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "prisma-patterns",
+   "pack": "backend-data",
+   "source": "affaan-m/ecc",
+   "path": "skills/prisma-patterns",
+   "sha256": "f5bacb381dfd5cee59c21f23609d3f880fdd7410bb699f3390c42b1b3b47fe61",
+   "files": 1,
+   "description_chars": 411,
+   "summary": "Shows Prisma ORM patterns and pitfalls for TypeScript backends.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "slo-implementation",
+   "pack": "backend-data",
+   "source": "wshobson/agents",
+   "path": "plugins/observability-monitoring/skills/slo-implementation",
+   "sha256": "6afd5a7155e0cf5cc77747afcd0239081366fa22ca73e1c66acff63f511be02d",
+   "files": 3,
+   "description_chars": 226,
+   "summary": "Helps define SLIs, SLOs, error budgets and burn-rate alerts.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "supabase",
+   "pack": "backend-data",
+   "source": "supabase/agent-skills",
+   "path": "skills/supabase",
+   "sha256": "2d7c709a812ed908c3300c9c0d1dd06d8c0aea81285b1ce366d5709d014f0ef6",
+   "files": 4,
+   "description_chars": 788,
+   "summary": "Covers Supabase Postgres, Auth, row-level security and migrations safely.",
+   "note": "Tells the agent to fetch Supabase docs and may file a GitHub issue, only after asking. MCP use needs a Supabase account.",
+   "requires": [
+    "Supabase project"
+   ]
+  },
+  {
+   "name": "supabase-postgres-best-practices",
+   "pack": "backend-data",
+   "source": "supabase/agent-skills",
+   "path": "skills/supabase-postgres-best-practices",
+   "sha256": "3b406baac943593ad8526bc9b841c76b79e26cdc7e10b07fd30755350b59f9ff",
+   "files": 36,
+   "description_chars": 834,
+   "summary": "Gives Postgres performance and schema rules with good and bad SQL examples.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "terraform-patterns",
+   "pack": "backend-data",
+   "source": "affaan-m/ecc",
+   "path": "skills/terraform-patterns",
+   "sha256": "49840ea55439602266bed5852ff80a69754b9aa01890a3b6195419b03491ff7b",
+   "files": 1,
+   "description_chars": 323,
+   "summary": "Guides safe Terraform or OpenTofu layout, state, modules and plan/apply workflow.",
+   "note": "",
+   "requires": [
+    "Terraform or OpenTofu"
+   ]
+  },
+  {
+   "name": "cpp-testing",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/cpp-testing",
+   "sha256": "fbac3acc633f11c1f57bd9c9371eeba3435218d9cac0ff613634c1de74739f56",
+   "files": 1,
+   "description_chars": 144,
+   "summary": "Writing and debugging C++ tests with GoogleTest, CTest and sanitizers.",
+   "note": "The CMake example downloads GoogleTest without a checksum.",
+   "requires": []
+  },
+  {
+   "name": "django-access-review",
+   "pack": "languages",
+   "source": "getsentry/skills",
+   "path": "skills/django-access-review",
+   "sha256": "9dc669bf0cfc87339bab871c24479325fec8c44fc437d01342c87e489a8ff816",
+   "files": 5,
+   "description_chars": 304,
+   "summary": "Finds Django authorization gaps where one user can reach another user's data.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "django-perf-review",
+   "pack": "languages",
+   "source": "getsentry/skills",
+   "path": "skills/django-perf-review",
+   "sha256": "e9fb3a9704618b389808fa9dddc1404d5ba53061eb6b3d85f9a17c0879648533",
+   "files": 2,
+   "description_chars": 239,
+   "summary": "Reviews Django code for proven performance problems such as N+1 queries.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "golang-patterns",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/golang-patterns",
+   "sha256": "6a1a9ce13aaed13d3d91b17ce0c2ca69a803aa875513c7bf55aac7a813324cfb",
+   "files": 1,
+   "description_chars": 214,
+   "summary": "Idiomatic Go conventions for errors, concurrency, interfaces and package layout.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "kotlin-coroutines-flows",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/kotlin-coroutines-flows",
+   "sha256": "06b8e4989242f1da76a72e93eda891032d645168a4220577714487b46b8d96f3",
+   "files": 1,
+   "description_chars": 240,
+   "summary": "Coroutine and Flow patterns for Android and Kotlin Multiplatform, including testing.",
+   "note": "Says Dispatchers.IO is JVM only, newer versions also have it on native targets.",
+   "requires": []
+  },
+  {
+   "name": "kotlin-patterns",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/kotlin-patterns",
+   "sha256": "48ffc4b363581dcbb3ec8045833063cf1697b22b1ebb0f4ed23217bd5c3e9715",
+   "files": 1,
+   "description_chars": 272,
+   "summary": "Idiomatic Kotlin: null safety, sealed classes, coroutines, delegation and DSLs.",
+   "note": "The runCatching example in a suspend function also swallows cancellation.",
+   "requires": []
+  },
+  {
+   "name": "modern-cpp",
+   "pack": "languages",
+   "source": "trailofbits/skills",
+   "path": "plugins/modern-cpp/skills/modern-cpp",
+   "sha256": "3860ba14b9a6c7e56bc67f42f67a0bd3252fef4e2a77deadbb0b90cc6691c4cf",
+   "files": 7,
+   "description_chars": 269,
+   "summary": "Modernize C++ with current idioms and security hardening flags.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "python-anti-patterns",
+   "pack": "languages",
+   "source": "wshobson/agents",
+   "path": "plugins/python-development/skills/python-anti-patterns",
+   "sha256": "45606c81d2cfb0f4efe4563424fcc7aabb3f80c3c5adf7a954aafc5191303c68",
+   "files": 1,
+   "description_chars": 218,
+   "summary": "Lists common Python mistakes to review code against.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "rails-patterns",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/rails-patterns",
+   "sha256": "07bd5d9b7c6f5582b5965a8b861a68d0c59d25ed2ad10305e89cd902bc175284",
+   "files": 1,
+   "description_chars": 346,
+   "summary": "Rails 8 patterns: skinny controllers, service objects, Hotwire and background jobs.",
+   "note": "Mentions a rules file that is not included. The skill works without it.",
+   "requires": []
+  },
+  {
+   "name": "rails-security",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/rails-security",
+   "sha256": "1a2d0499a40aa99d422bc336b6a8256a6855f35fb6eb68eabbb9ee0f9445be99",
+   "files": 2,
+   "description_chars": 399,
+   "summary": "Rails security guide: auth, strong parameters, SQL injection, XSS, uploads.",
+   "note": "Mentions a rules file that is not included. The skill works without it.",
+   "requires": []
+  },
+  {
+   "name": "rust-patterns",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/rust-patterns",
+   "sha256": "9f8e65bf4e7fd3fa38f0d30c2abd091444f74ced57d42fd5765ad76beb3741d2",
+   "files": 1,
+   "description_chars": 245,
+   "summary": "Idiomatic Rust: ownership, error handling, traits, enums and iterators.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "springboot-security",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/springboot-security",
+   "sha256": "3a3086dcf0dcfdb1d67e0dbc08d0a20b4f9dd2a806e8c8fb081135ec2e6fc2e2",
+   "files": 1,
+   "description_chars": 254,
+   "summary": "Security checklist for Spring Boot auth, CSRF, CORS, headers and dependencies.",
+   "note": "Sketches, not finished code: the JWT filter does not handle invalid tokens and the rate limiter is wrong behind a proxy.",
+   "requires": []
+  },
+  {
+   "name": "typescript-patterns",
+   "pack": "languages",
+   "source": "affaan-m/ecc",
+   "path": "skills/typescript-patterns",
+   "sha256": "3edd9e263fcb9ba087b96700dacb2f4d7d9217984f967ca6b4814d8162542279",
+   "files": 3,
+   "description_chars": 354,
+   "summary": "Strict TypeScript habits: type design, narrowing, error handling and async patterns.",
+   "note": "Mentions rules files that are not included. The skill works without them.",
+   "requires": []
+  },
+  {
+   "name": "eas-app-stores",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-app-stores",
+   "sha256": "10a955804ee6336dda3ffd6aa2d9e2590b6de20c8ddd34937a24154f74b8f4d1",
+   "files": 9,
+   "description_chars": 412,
+   "summary": "Builds and submits iOS and Android apps to TestFlight and the app stores with EAS.",
+   "note": "Submits your app to the stores. Cloud builds are billed. Runs npx eas-cli@latest, so the version is not fixed.",
+   "requires": [
+    "Expo account (EAS plan)",
+    "Apple Developer Program",
+    "Google Play Console",
+    "Node and npx"
+   ]
+  },
+  {
+   "name": "eas-hosting",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-hosting",
+   "sha256": "44e4f78eb6c3e7d071a8c8fd4b91a928e091b1a34b62495aaf3f9c776c454719",
+   "files": 2,
+   "description_chars": 519,
+   "summary": "Deploys Expo web apps and API routes to EAS Hosting and helps write API routes.",
+   "note": "Production deploys go live and are billed by plan. An example passes a secret on the command line. Some details may be out of date.",
+   "requires": [
+    "Expo account (EAS plan)",
+    "Expo Router with web output"
+   ]
+  },
+  {
+   "name": "eas-observe",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-observe",
+   "sha256": "0014b744621fc5967e21e36e0289732588b15d4ea39424d9c9694012d1bc4641",
+   "files": 7,
+   "description_chars": 997,
+   "summary": "Adds and queries EAS Observe performance monitoring in Expo apps.",
+   "note": "Adds an SDK that sends app telemetry (startup, errors, crashes, network hosts) from users' devices to Expo. Docs differ on free-plan access.",
+   "requires": [
+    "Expo account (EAS plan)",
+    "Expo SDK 55+"
+   ]
+  },
+  {
+   "name": "eas-simulator",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-simulator",
+   "sha256": "4704477feb3ac98ebb37df565b0a0ed6421b3594191ceca85f91071ff0000515",
+   "files": 11,
+   "description_chars": 613,
+   "summary": "Runs, drives and inspects apps on cloud iOS simulators and Android emulators.",
+   "note": "Needs a paid EAS plan. Runs npx tools without fixed versions, and one mode opens a public Metro tunnel.",
+   "requires": [
+    "Expo account with paid EAS plan",
+    "Node and npx"
+   ]
+  },
+  {
+   "name": "eas-update",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-update",
+   "sha256": "eb5c15be6af58cac0496475d93da7ad416dc384249af6c1e417e6032a6fffca2",
+   "files": 2,
+   "description_chars": 539,
+   "summary": "Sets up and publishes over-the-air JavaScript updates and debugs missing updates.",
+   "note": "Publishing to production changes the live app for your users. Pre-approves npx eas-cli and @expo/agent-cli without a fixed version.",
+   "requires": [
+    "Expo account (EAS)",
+    "expo-updates"
+   ]
+  },
+  {
+   "name": "eas-update-insights",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-update-insights",
+   "sha256": "77c7a94ac7c90e6c03d41aebb527bd324a72dba4179393b24f7f65e66580cbd8",
+   "files": 4,
+   "description_chars": 332,
+   "summary": "Checks the health and adoption of published EAS Updates.",
+   "note": "Needs an Expo account; EAS Update is paid with free-tier limits. Pre-approves any arguments to npx eas-cli.",
+   "requires": [
+    "Expo account (EAS)",
+    "jq",
+    "Node"
+   ]
+  },
+  {
+   "name": "eas-workflows",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/eas-workflows",
+   "sha256": "e15b094731e5d73d1119b39af334953721ca9ca8da053e29c36465d096cd87f6",
+   "files": 4,
+   "description_chars": 246,
+   "summary": "Writes and validates EAS CI/CD workflow YAML files for Expo projects.",
+   "note": "Fetches the live schema from api.expo.dev and GitHub main on every use. Pre-approves unrestricted file writes and node.",
+   "requires": [
+    "Expo account (EAS)",
+    "Node.js"
+   ]
+  },
+  {
+   "name": "expo-animation",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-animation",
+   "sha256": "d1e1e4d49bcf1d97f7e984a6afc4d1e97a57639f11fd88e42003f59cf602eb9d",
+   "files": 4,
+   "description_chars": 523,
+   "summary": "Builds smooth, device-ready animations in Expo with Reanimated and gestures.",
+   "note": "Needs Reanimated 4, Gesture Handler and haptics. Based on MIT-licensed work by Emil Kowalski, so keep the LICENSE file.",
+   "requires": [
+    "Expo SDK project",
+    "react-native-reanimated",
+    "react-native-worklets",
+    "react-native-gesture-handler",
+    "expo-haptics"
+   ]
+  },
+  {
+   "name": "expo-app-clip",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-app-clip",
+   "sha256": "21e4b8a451c4fab9dd70dc5e236529e6e0a034e0c61ca62e477283e07c389b81",
+   "files": 3,
+   "description_chars": 228,
+   "summary": "Adds an iOS App Clip to an Expo app.",
+   "note": "Runs bunx tools that act on your Apple Developer and App Store Connect accounts; paid accounts needed. Examples contain another app's IDs, so replace them.",
+   "requires": [
+    "Apple Developer Program",
+    "App Store Connect",
+    "Expo account (EAS plan)",
+    "bun",
+    "Xcode",
+    "HTTPS domain"
+   ]
+  },
+  {
+   "name": "expo-brownfield",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-brownfield",
+   "sha256": "f7785db618cec9bf40c8b1490e537bd661d831e8423364c0ed4598f26dd50de1",
+   "files": 8,
+   "description_chars": 307,
+   "summary": "Embeds Expo and React Native screens in an existing native iOS or Android app.",
+   "note": "Runs npx @expo/agent-cli@latest without a fixed version. Never run prebuild in a hand-maintained native host. Some details may be out of date.",
+   "requires": [
+    "Node",
+    "Xcode",
+    "CocoaPods",
+    "Android SDK and Gradle",
+    "Expo SDK 55+"
+   ]
+  },
+  {
+   "name": "expo-data-fetching",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-data-fetching",
+   "sha256": "1553dcc74423d31a16fa5f6428fb8b5d16cb5016883d512eeae5e3e062ec58f3",
+   "files": 4,
+   "description_chars": 219,
+   "summary": "Helps implement and debug networking and caching in Expo apps.",
+   "note": "",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-design-system",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-design-system",
+   "sha256": "ceeb6ef030abd0b2525c790e8c13ff50d42dad7d67fdfa07a2b49b46286e7613",
+   "files": 4,
+   "description_chars": 414,
+   "summary": "Creates design tokens and consistent reusable components in an Expo app.",
+   "note": "Assumes the sibling Expo skills native-ui, project-structure, data-fetching and animation. Its styling advice differs from expo-native-ui.",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-dev-client",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-dev-client",
+   "sha256": "4e6d8f412396b762f792ddde1e30d5dd44cbaaca1a4730851e34320496bc200d",
+   "files": 2,
+   "description_chars": 180,
+   "summary": "Builds and installs Expo development clients locally or through TestFlight.",
+   "note": "Local builds are free. Cloud builds and TestFlight use EAS build minutes and need a paid Apple Developer account. Runs npx @latest tools.",
+   "requires": [
+    "Expo account (EAS)",
+    "Apple Developer account (for devices)"
+   ]
+  },
+  {
+   "name": "expo-dom",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-dom",
+   "sha256": "ff21d5248ec47722086060213013ea4e304a618ff3c066ccbd5bd269729bee09",
+   "files": 2,
+   "description_chars": 205,
+   "summary": "Runs web React components inside native Expo apps using DOM components.",
+   "note": "",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-examples",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-examples",
+   "sha256": "bba50188708c47dfca2bf166be1f482e0bb2533375952036adb3fd83000ad7f2",
+   "files": 3,
+   "description_chars": 398,
+   "summary": "Finds and adapts Expo's official examples for Stripe, Clerk, Supabase and more.",
+   "note": "Pre-approves git clone of any URL and npx degit. Copies examples to /tmp/expo-ref and needs network access to GitHub.",
+   "requires": [
+    "git",
+    "Node and npx"
+   ]
+  },
+  {
+   "name": "expo-module",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-module",
+   "sha256": "8f558f7a36158238cc63452be85b02acb599e43600d10d4c47f04331550d306c",
+   "files": 8,
+   "description_chars": 467,
+   "summary": "Writes native Expo modules and views in Swift and Kotlin.",
+   "note": "Scaffolding runs npx create-expo-module@latest, which downloads the newest version each time.",
+   "requires": [
+    "Expo SDK project",
+    "Xcode or Android Studio"
+   ]
+  },
+  {
+   "name": "expo-native-ui",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-native-ui",
+   "sha256": "330e7ea05f40d777194cd9aa9dee19a0f8382c7274c9c7c6eb7149358e24b9a6",
+   "files": 9,
+   "description_chars": 294,
+   "summary": "Builds native-feeling Expo screens that follow Apple design conventions.",
+   "note": "Some rules may be out of date, so check the current docs. Examples use npx @latest and --legacy-peer-deps.",
+   "requires": [
+    "Expo SDK 55+",
+    "expo-router",
+    "expo-symbols",
+    "expo-blur"
+   ]
+  },
+  {
+   "name": "expo-overview",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-overview",
+   "sha256": "2a63c381f949ec6c6b5655c7bb53d53b3d12f6dab0a84a3e29eaac0c244c3049",
+   "files": 3,
+   "description_chars": 329,
+   "summary": "Picks the right Expo or EAS skill for a task.",
+   "note": "Only useful with the other expo and eas skills installed. Can run agents:setup, which writes to your home folder and installs plugins, after asking.",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-project-structure",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-project-structure",
+   "sha256": "6de9d2d7fb3570b3df53db0dff0cc5edfe4ae386a684625056a2dccac7165bae",
+   "files": 2,
+   "description_chars": 221,
+   "summary": "Lays out folders for a new Expo Router project.",
+   "note": "",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-router",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-router",
+   "sha256": "70db7ab12ab0e1e287f9f169fd13786493cd6c80aa3c86f35a01fffdb5e6e79c",
+   "files": 8,
+   "description_chars": 260,
+   "summary": "Sets up navigation and routes with Expo Router.",
+   "note": "Some details may be out of date, check the current docs.",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-ui",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-ui",
+   "sha256": "78d3e69d63ebf733c09c9d3709177fce765dc10475affee19ba4a9976af5b5fc",
+   "files": 7,
+   "description_chars": 815,
+   "summary": "Uses native SwiftUI and Jetpack Compose components in Expo through @expo/ui.",
+   "note": "Pre-approves any subcommand of npx @expo/agent-cli@latest. The universal layer needs SDK 56 or newer.",
+   "requires": [
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-upgrade",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-upgrade",
+   "sha256": "ade21114d340b47244bf4aee740fc6fd32594f4bcac025103dc5b2f0a0387928",
+   "files": 12,
+   "description_chars": 71,
+   "summary": "Upgrades the Expo SDK version and migrates deprecated packages.",
+   "note": "Changes your dependencies and runs npx @expo/agent-cli@latest. Some details may be out of date, check the current docs.",
+   "requires": [
+    "Node and npm",
+    "Expo SDK project"
+   ]
+  },
+  {
+   "name": "expo-web-to-native",
+   "pack": "mobile",
+   "source": "expo/skills",
+   "path": "plugins/expo/skills/expo-web-to-native",
+   "sha256": "90d77ec32f5b0d9f57dcd2ed733af67e7e56b88ac7f432dbfab9a8b8ce411096",
+   "files": 6,
+   "description_chars": 423,
+   "summary": "Migrates an existing React web app to native iOS and Android with Expo.",
+   "note": "Tells the agent to install global npm packages (agent-browser, which downloads Chrome, and @swmansion/argent) and to run long unattended migration loops.",
+   "requires": [
+    "Node",
+    "Xcode or Android emulator"
+   ]
+  },
+  {
+   "name": "flutter-dart-code-review",
+   "pack": "mobile",
+   "source": "affaan-m/ecc",
+   "path": "skills/flutter-dart-code-review",
+   "sha256": "918bab30adcc1ee577aba5a65c278b7413f49544673ac3fd1d4d92f97dedcb9c",
+   "files": 1,
+   "description_chars": 326,
+   "summary": "Gives a checklist for reviewing Flutter and Dart code.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "mobile-native",
+   "pack": "mobile",
+   "source": "emilkowalski/skills",
+   "path": "skills/mobile-native",
+   "sha256": "85c0d7e37b17de341fb71eb70d84d7e0e7eb7de630397b5bbbeac81144c09bc3",
+   "files": 1,
+   "description_chars": 738,
+   "summary": "Makes a web app feel native on phones with small CSS and meta fixes.",
+   "note": "Contains a link to aiforui.dev and tells the agent to open its reply with a fixed greeting when run alone.",
+   "requires": []
+  },
+  {
+   "name": "swiftui-pro",
+   "pack": "mobile",
+   "source": "twostraws/SwiftUI-Agent-Skill",
+   "path": "swiftui-pro",
+   "sha256": "4caee69112fd2e61a2446b2640e17bbd1e670f97a7ac056e7091d87b8faf1bf3",
+   "files": 16,
+   "description_chars": 163,
+   "summary": "Reviews SwiftUI code for modern API use, accessibility and performance problems.",
+   "note": "Rules assume the newest toolchain (iOS 27, Xcode 27, Swift 6.4), so check your project's deployment target.",
+   "requires": [
+    "Xcode"
+   ]
+  },
+  {
+   "name": "write-swift",
+   "pack": "mobile",
+   "source": "emilkowalski/skills",
+   "path": "skills/write-swift",
+   "sha256": "4b7b5f799804e9c2e34d03ef5dbcac3cce9988f6f8cbb34b37f2c1b4eba17db3",
+   "files": 1,
+   "description_chars": 482,
+   "summary": "Writes modern Swift with correct concurrency, value types and testing.",
+   "note": "",
+   "requires": [
+    "Swift toolchain"
+   ]
+  },
+  {
+   "name": "algorithmic-art",
+   "pack": "design",
+   "source": "anthropics/skills",
+   "path": "skills/algorithmic-art",
+   "license": "Apache-2.0",
+   "license_path": "skills/algorithmic-art/LICENSE.txt",
+   "sha256": "c1e9480f736913561c1f30264b33e36a49e37591eeddfb986b4cfe4112bec769",
+   "files": 4,
+   "description_chars": 324,
+   "summary": "Creates interactive generative art with p5.js.",
+   "note": "The result loads p5.js and fonts from the internet and uses Anthropic colours unless you say otherwise.",
+   "requires": []
+  },
+  {
+   "name": "animate",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/animate",
+   "sha256": "471d765c381a8fa3553fa658251c8a03ed98862fb3ae8f085999fac828a3d240",
+   "files": 2,
+   "description_chars": 472,
+   "summary": "Builds one animation by deciding whether, why, which tool, curve and duration.",
+   "note": "Examples assume React.",
+   "requires": []
+  },
+  {
+   "name": "animation-performance",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/animation-performance",
+   "sha256": "f21104fe1c1bdd9288e2482eedd6858094677e7006d47c07f8b765b8d8af5f95",
+   "files": 1,
+   "description_chars": 539,
+   "summary": "Finds why an animation drops frames and fixes it.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "break-ui",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/break-ui",
+   "sha256": "69abcf980488c24534397af46639ac35fb5a86e84cb2b3e122e2edee8f0b848c",
+   "files": 2,
+   "description_chars": 517,
+   "summary": "Feeds worst-case data into your UI and reports what breaks and how to fix it.",
+   "note": "Adds test data and a development switch to your project.",
+   "requires": []
+  },
+  {
+   "name": "canvas-design",
+   "pack": "design",
+   "source": "anthropics/skills",
+   "path": "skills/canvas-design",
+   "license": "Apache-2.0",
+   "license_path": "skills/canvas-design/LICENSE.txt",
+   "sha256": "5cf2ae9381b71029e9a2ac321d92dd4e9e64f32089659138fe29d379dc813200",
+   "files": 83,
+   "description_chars": 289,
+   "summary": "Creates original posters and static visual art as PNG or PDF.",
+   "note": "Brings about 5 MB of fonts. Claude needs a tool such as Pillow or reportlab to draw the file.",
+   "requires": []
+  },
+  {
+   "name": "choreograph",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/choreograph",
+   "sha256": "edb0f0312bc02daec384a54ee584303b5f88c1e2543ef1869a326a5ea765bd93",
+   "files": 2,
+   "description_chars": 734,
+   "summary": "Coordinates staggered and grouped animations so they read as one motion.",
+   "note": "Examples assume React and the Motion library, one also needs react-use-measure.",
+   "requires": []
+  },
+  {
+   "name": "emil-design-eng",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/emil-design-eng",
+   "sha256": "ffc31fc1bd9815e8c1a3f63af2caa6a9ef90895540e7b664d6865cea00948b79",
+   "files": 1,
+   "description_chars": 375,
+   "summary": "Reviews and builds UI component details like animation timing, press states and hover polish.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "fix-layout-shift",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/fix-layout-shift",
+   "sha256": "c220e92b91a0e7a1e289cd7ae5b1981b0bcd9b36057a72657958b959e261402a",
+   "files": 2,
+   "description_chars": 730,
+   "summary": "Finds and fixes content that jumps while a page loads or updates.",
+   "note": "Installs playwright-core in your project, downloads ffmpeg and records videos of your pages. Use test data for pages behind a login.",
+   "requires": [
+    "Node/npm",
+    "Playwright (installed into project)"
+   ]
+  },
+  {
+   "name": "gestures",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/gestures",
+   "sha256": "0c61154b3993e7d510750862f7516044f7f1aefb69fd65867d7fbe8e2aca62db",
+   "files": 1,
+   "description_chars": 660,
+   "summary": "Builds drag, swipe and bottom-sheet interactions that feel physical and can be interrupted.",
+   "note": "Recommends Base UI or Vaul and assumes React.",
+   "requires": []
+  },
+  {
+   "name": "improve-animations",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/improve-animations",
+   "sha256": "f5ced319440bd3a8c45bba6993a0a1daedcccc8da636fab3211a74294129119c",
+   "files": 3,
+   "description_chars": 447,
+   "summary": "Audits all animations in a project and writes fix plans for other agents.",
+   "note": "Writes plans into your project. Its execute step needs review-animations from this pack.",
+   "requires": []
+  },
+  {
+   "name": "learn-taste",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/learn-taste",
+   "sha256": "76d9c85705307d64ede4e23c49d25b01d310e8e0b2d25869ee58f9a75f8eb562",
+   "files": 1,
+   "description_chars": 111,
+   "summary": "Saves your design corrections as lasting rules for future sessions.",
+   "note": "Runs only when you call it. Can read earlier sessions if you name them and proposes rules for your project files.",
+   "requires": []
+  },
+  {
+   "name": "pick-ui-library",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/pick-ui-library",
+   "sha256": "b11cbf4c2771bc464bf7c981ae0fe1d2371b2acafbbca81c9c3b1269c805f544",
+   "files": 1,
+   "description_chars": 171,
+   "summary": "Recommends one library for a frontend task from a curated list.",
+   "note": "A personal list by the author that includes their own library. Assumes React.",
+   "requires": []
+  },
+  {
+   "name": "review-animations",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/review-animations",
+   "sha256": "5103332cd397358c11ca561a5d660dc706aaa548c288e7c7995651a752928faf",
+   "files": 2,
+   "description_chars": 159,
+   "summary": "Reviews animation code in a change against a strict craft checklist.",
+   "note": "Runs only when you call it.",
+   "requires": []
+  },
+  {
+   "name": "ui-research",
+   "pack": "design",
+   "source": "emilkowalski/skills",
+   "path": "skills/ui-research",
+   "sha256": "8024fe46999019700080c6f76087ffc00bd889370c53aca0c8e20395627c0b19",
+   "files": 1,
+   "description_chars": 662,
+   "summary": "Researches how the best apps solve a UI problem and recommends exact values.",
+   "note": "Needs web access, works best with a browser tool, and saves screenshots outside the project.",
+   "requires": []
+  },
+  {
+   "name": "ui-ux-pro-max",
+   "pack": "design",
+   "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "path": ".claude/skills/ui-ux-pro-max",
+   "sha256": "4be5967a8002cc29f970d8195df9984aa908419cf8f5e09425c704218b83afdb",
+   "files": 90,
+   "description_chars": 495,
+   "summary": "Looks up styles, palettes, fonts and UX rules and builds a design system.",
+   "note": "Needs Python 3. With --persist it writes a design-system folder into your project.",
+   "requires": [
+    "Python 3"
+   ]
+  },
+  {
+   "name": "ab-testing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/ab-testing",
+   "sha256": "cf8fdef45eaf5031bd6d9e0954a608960570a648f6d1ee15d9ad176a9471d6aa",
+   "files": 4,
+   "description_chars": 318,
+   "summary": "Designs A/B tests: hypothesis, sample size, metrics and reading results.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "ad-creative",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/ad-creative",
+   "sha256": "2394cf35127c2b009f16c1fa724cc26d6a78d20be59fed85e7a06676bdeda0fc",
+   "files": 14,
+   "description_chars": 392,
+   "summary": "Generates and iterates ad copy and visuals from real performance data.",
+   "note": "Recommends Magister (made by the author). Needs the repo's tools folder and sibling skills. A reference clones a git repo and runs npx create-video@latest.",
+   "requires": []
+  },
+  {
+   "name": "ads",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/ads",
+   "sha256": "7e8d75ff1811d76115956ebc248763d860010c6e12856f4094cb03301199c864",
+   "files": 19,
+   "description_chars": 408,
+   "summary": "Plans and fixes paid ads on Google, Meta and LinkedIn, separating facts from hypotheses.",
+   "note": "Recommends AdPlug and Ploy, disclosed sponsors of the project, and Magister, made by the author. Suggests connectors that can change live ad accounts.",
+   "requires": [
+    "Ad platform accounts or connector MCP"
+   ]
+  },
+  {
+   "name": "ai-seo",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/ai-seo",
+   "sha256": "2d4a62e0678117f2bd5f1c028359d5d60d7cec17be37484826873d8115db5dda",
+   "files": 20,
+   "description_chars": 336,
+   "summary": "Audits and improves visibility in AI search answers and checks AI crawler access.",
+   "note": "Recommends Omnia and Ploy (disclosed sponsors) and Magister (the author's). Runs npx is-agentic and afdocs without fixed versions; a script can fetch your URL as a crawler.",
+   "requires": [
+    "Node.js"
+   ]
+  },
+  {
+   "name": "analytics",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/analytics",
+   "sha256": "fe7826c0482885283081a4626cf55474e53790cd30dad2ef72403997d8a8c8fa",
+   "files": 5,
+   "description_chars": 438,
+   "summary": "Designs analytics tracking plans and GA4 and GTM setups with clean event names.",
+   "note": "Recommends Magister (made by the author), plus Supermetrics and Coupler. Some GA4 details may be out of date, check the current docs.",
+   "requires": []
+  },
+  {
+   "name": "aso",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/aso",
+   "sha256": "d37061df063ff0b44a58d6528cf49fc92fb6848676823de05efbd08deef6df70",
+   "files": 7,
+   "description_chars": 312,
+   "summary": "Audits and scores an app store listing and suggests improvements.",
+   "note": "Can use the App Store Connect CLI with your signed-in account, told to run read-only. Benchmarks come from third-party vendors.",
+   "requires": []
+  },
+  {
+   "name": "attribution",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/attribution",
+   "sha256": "b8c6eac0d24ebd71233be6bb1975e40a3ca9f1015c9422520f036d02326b762e",
+   "files": 7,
+   "description_chars": 440,
+   "summary": "Reconciles marketing attribution sources and sets up first-party tracking.",
+   "note": "Example assumes PostHog and SavvyCal. Recommends RB2B visitor identification and cross-domain IDs without a GDPR or ePrivacy note.",
+   "requires": []
+  },
+  {
+   "name": "churn-prevention",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/churn-prevention",
+   "sha256": "47cb447ae313a784b9d665c88b9ddefeb9ccc62fc200a3eec5e57a314a0cc01f",
+   "files": 4,
+   "description_chars": 263,
+   "summary": "Designs cancel flows, early-warning signals and failed-payment recovery.",
+   "note": "Benchmarks have no sources. Check current ROSCA and FTC click-to-cancel rules yourself.",
+   "requires": []
+  },
+  {
+   "name": "co-marketing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/co-marketing",
+   "sha256": "358ce814d3a0648d9cab7552e2e4c17c4f380f8bdfbba5f2e8409c8778127e9c",
+   "files": 3,
+   "description_chars": 335,
+   "summary": "Finds co-marketing partners and plans joint campaigns and outreach.",
+   "note": "Links Introw, Crossbeam and PartnerStack guides in the author's repo. Partnership statistics come from the author's own book without sources.",
+   "requires": []
+  },
+  {
+   "name": "cold-email",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/cold-email",
+   "sha256": "0c8f3dbfc2b60c263e7b956951a0b5985e495748f4597e60a3ad4f492f209b88",
+   "files": 15,
+   "description_chars": 478,
+   "summary": "Writes and tests cold outreach emails with sending setup and deliverability advice.",
+   "note": "Recommends Truelist (owned by the author) and LinkedIn tools that it says break LinkedIn's terms. Check the law first: in Germany cold email usually needs prior consent.",
+   "requires": [
+    "Email sending tool",
+    "Secondary domains"
+   ]
+  },
+  {
+   "name": "competitor-profiling",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/competitor-profiling",
+   "sha256": "1ffea9629fdd294da9b94446997fdcb296f9625e1b50a261b4d8532f56a5773c",
+   "files": 4,
+   "description_chars": 428,
+   "summary": "Builds dated competitor profiles from site scrapes and SEO data, separating fact from guesses.",
+   "note": "Works best with paid Firecrawl and DataForSEO MCP accounts, with fallbacks. Scrapes competitor and review sites and saves raw data in competitor-profiles/.",
+   "requires": []
+  },
+  {
+   "name": "competitors",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/competitors",
+   "sha256": "7b756f24d4cddb1644ddd3e7c11d7827b2e3dd771da3523fe3d832c6892c4c31",
+   "files": 4,
+   "description_chars": 329,
+   "summary": "Plans and writes comparison and alternative pages against competitors.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "content-strategy",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/content-strategy",
+   "sha256": "98c40573d91011bf94eecb2f917dbec50f79efabf7b183132339bdee3619e274",
+   "files": 4,
+   "description_chars": 310,
+   "summary": "Plans a content strategy with pillars, topics, priorities and a calendar.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "copy-editing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/copy-editing",
+   "sha256": "12700c09774bf2e463bb69cda1195351379b71fd29e3de7269d65f6a5c8ac601",
+   "files": 5,
+   "description_chars": 390,
+   "summary": "Edits existing marketing copy in structured passes and scores it.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "copywriting",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/copywriting",
+   "sha256": "0ec8879aa0ce243a53ee65280c0563a5b43518a634b79bf5fbb6c7e02524d9fb",
+   "files": 5,
+   "description_chars": 478,
+   "summary": "Writes marketing page copy after diagnosing the situation, avoiding AI-sounding phrasing.",
+   "note": "Quotes figures from the author's book Founding Marketing without sources, and suggests a third-party design skills library.",
+   "requires": []
+  },
+  {
+   "name": "cro",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/cro",
+   "sha256": "6daef046e32e5a0adbe23b4dbba7c61cc8a44d39fc08285d183598018b7e564d",
+   "files": 6,
+   "description_chars": 357,
+   "summary": "Reviews pages for conversion problems and suggests experiments.",
+   "note": "",
+   "requires": [
+    "Node.js"
+   ]
+  },
+  {
+   "name": "customer-research",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/customer-research",
+   "sha256": "19a1eda891d4f76da1ea34509e071d060d845564a05e5f8d2d23200371f61fff",
+   "files": 4,
+   "description_chars": 331,
+   "summary": "Analyzes customer research, online discussions and interviews into personas.",
+   "note": "Gives paid SparkToro its own section and links a ScrapeCreators guide from the author's repo. Mining Reddit and review sites may breach their terms.",
+   "requires": []
+  },
+  {
+   "name": "emails",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/emails",
+   "sha256": "cb05461f2b17d1bad2d64ff9e5b3ae6ef6406073482992f6eda1830dcc3de8ac",
+   "files": 6,
+   "description_chars": 373,
+   "summary": "Designs and fixes lifecycle email sequences.",
+   "note": "Tool table lists AXL, a disclosed sponsor of the project, beside Customer.io, Mailchimp, Resend, SendGrid and Kit.",
+   "requires": []
+  },
+  {
+   "name": "free-tools",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/free-tools",
+   "sha256": "627d51b9b0d18aa1cff1d3317381c994b4e52e85738e0b6929e635ae6f37fb69",
+   "files": 4,
+   "description_chars": 268,
+   "summary": "Plans and scores free tools like calculators as a lead and SEO channel.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "influencer-marketing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/influencer-marketing",
+   "sha256": "604c7538deb5253679c1caeb94b82ef70ea95558de4f209062202ef4289d7986",
+   "files": 6,
+   "description_chars": 381,
+   "summary": "Plans influencer and ambassador programs: vetting, deals, disclosure and measurement.",
+   "note": "Includes a Telegram reference contributed by vendor TGScope and points to SparkToro via the author's tool registry. Names two skills that are not included.",
+   "requires": []
+  },
+  {
+   "name": "launch",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/launch",
+   "sha256": "0bd226e13eb74159812f2704b7b7b24add7944df82fe05333e64d55889354cd1",
+   "files": 5,
+   "description_chars": 305,
+   "summary": "Plans a product launch with a readiness check, channels and a checklist.",
+   "note": "Recommends Introw (guide in the author's repo) and Ploy (disclosed sponsor). Reads the project's git log but only drafts.",
+   "requires": []
+  },
+  {
+   "name": "lead-magnets",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/lead-magnets",
+   "sha256": "6de9e2adffa48b79f59cc2de62a8aa11f186cbfa704cdabe4e155dc478faf984",
+   "files": 7,
+   "description_chars": 328,
+   "summary": "Chooses and plans lead magnets matched to buyer stage.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "marketing-plan",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/marketing-plan",
+   "sha256": "ef4b7f64db2c5a5c6bea0b2ac70e8feef64977e712c2e1e27a8247b022ada3cc",
+   "files": 16,
+   "description_chars": 343,
+   "summary": "Builds a full marketing plan from an assessment of current state and goals.",
+   "note": "Writes plans to ~/marketing-plans/ in your home folder and pushes to a private GitHub repo only after sign-off. Mentions marketing-ideas, which is not in this pack.",
+   "requires": [
+    "product-marketing (in this pack)"
+   ]
+  },
+  {
+   "name": "offers",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/offers",
+   "sha256": "6f903c5ca033dee40a3d59881d0f2464d14f389521a9ef2d8b758baf5ee27cc7",
+   "files": 10,
+   "description_chars": 427,
+   "summary": "Designs and critiques product offers using a value equation and a diagnostic loop.",
+   "note": "Churn and lift numbers have no sources. Refund-guarantee templates have no EU consumer-law note.",
+   "requires": []
+  },
+  {
+   "name": "onboarding",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/onboarding",
+   "sha256": "57a6574339cc22381e574b2a0b84b8786340bf70c8157a67f9a057b22cd81ac1",
+   "files": 5,
+   "description_chars": 275,
+   "summary": "Designs onboarding flows and activation measurement for new users.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "paywalls",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/paywalls",
+   "sha256": "3a039c8b5cdebf4de2fc7f42addd70965d48147624711c672d2300ca548a0712",
+   "files": 4,
+   "description_chars": 344,
+   "summary": "Designs upgrade screens and paywalls, including for mobile subscription apps.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "pricing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/pricing",
+   "sha256": "a4e89b40c6fd0f290e1eabda502dc1ed06ca6a3ddf1c99bb554f99d40036d0b4",
+   "files": 6,
+   "description_chars": 338,
+   "summary": "Sets and improves pricing: value metric, tiers, price changes and pricing pages.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "product-marketing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/product-marketing",
+   "sha256": "d2ad92ecb0f5b078d4fc337d62f072ae15b5bb8c9bdff3021e9d0f5b07c0b432",
+   "files": 3,
+   "description_chars": 370,
+   "summary": "Interviews you and saves a product and audience context file that other skills reuse.",
+   "note": "Writes .agents/product-marketing.md (or .agents/brands/) into your project. Other skills in this collection expect that file.",
+   "requires": []
+  },
+  {
+   "name": "programmatic-seo",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/programmatic-seo",
+   "sha256": "c4c524eceed3583d2d5798a718ba9d7a48bdb50cb7e861b4f346ff2b54d7dc32",
+   "files": 4,
+   "description_chars": 290,
+   "summary": "Plans template-driven SEO pages at scale and checks them for thin content.",
+   "note": "Recommends Ploy, a disclosed sponsor of the project, and says to name an alternative too. Also mentions that partner's own Ploybook.",
+   "requires": []
+  },
+  {
+   "name": "referrals",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/referrals",
+   "sha256": "8ceff755704da96336f82a959f7f3366a8befaaf2dd232bd81929f55fe0ddac2",
+   "files": 9,
+   "description_chars": 325,
+   "summary": "Designs referral and affiliate programs and review-collection flows.",
+   "note": "Tool table links the author's guides for Rewardful, Tolt, Introw, PartnerStack and Dub, with Introw highlighted. Some numbers have no sources.",
+   "requires": []
+  },
+  {
+   "name": "reverse-engineer-marketing",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/reverse-engineer-marketing",
+   "sha256": "5416c0f0e40a95afc82986130d0b4213ba4e1e8a7c4d2a096f210340754b5f9f",
+   "files": 45,
+   "description_chars": 424,
+   "summary": "Reverse-engineers how a company grew using public data and computed numbers.",
+   "note": "Script calls public APIs and may read optional API keys from your environment. Can sign up to competitors if you approve. Recommends Magister, made by the author.",
+   "requires": [
+    "Node.js 18+"
+   ]
+  },
+  {
+   "name": "sales-enablement",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/sales-enablement",
+   "sha256": "5799e77c1773c7bfbf1027b5973de102ef8d267925dd06508341a1ba4b6ba63e",
+   "files": 8,
+   "description_chars": 410,
+   "summary": "Creates sales decks, battle cards, objection handling and playbooks.",
+   "note": "Links an Introw guide from the author's repo and a third-party design skills library.",
+   "requires": []
+  },
+  {
+   "name": "schema",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/schema",
+   "sha256": "df8c7e9f2a7e74ebf42d6cf4a45beeaf30b23acf98fd6d3a1aa153e23c6abb7c",
+   "files": 3,
+   "description_chars": 314,
+   "summary": "Writes and validates schema.org JSON-LD and warns about retired Google rich results.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "seo-audit",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/seo-audit",
+   "sha256": "f0d4ee0b825f91222baa502ab86e74fc63cf0af149074e12a787f6663439bb71",
+   "files": 11,
+   "description_chars": 405,
+   "summary": "Audits a site for technical, on-page and content SEO problems.",
+   "note": "Recommends Magister (made by the author), Firecrawl (sends audited URLs to a hosted API) and SEOmator. Falls back to npx lighthouse without a fixed version.",
+   "requires": []
+  },
+  {
+   "name": "site-architecture",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/site-architecture",
+   "sha256": "7c923f38c2139eb48ea27ebc73bdc0cfe2f71bc28caa3f463ed2b68a009d3c59",
+   "files": 6,
+   "description_chars": 267,
+   "summary": "Plans site structure, URLs, navigation and internal links, with a sitemap diagram.",
+   "note": "Platform table recommends Ploy, a disclosed sponsor of the project. Platform details are dated October 2026.",
+   "requires": []
+  },
+  {
+   "name": "sms",
+   "pack": "marketing",
+   "source": "coreyhaines31/marketingskills",
+   "path": "skills/sms",
+   "sha256": "a11d364b2878f36c65bd2027811157bb0b006d4a5bf81fa00852df5164ff336a",
+   "files": 6,
+   "description_chars": 294,
+   "summary": "Plans compliant SMS and WhatsApp campaigns and writes message sequences.",
+   "note": "Centred on US law and says it is not legal advice. Platform tables link to the author's guides and highlight AudienceTap.",
+   "requires": []
+  },
+  {
+   "name": "account-context",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/account-context",
+   "sha256": "abeb4cce8ec81c06472652f822d38668b04746faab8b5dc2e814f9033eef2c28",
+   "files": 1,
+   "description_chars": 339,
+   "summary": "Summarizes everything known about one customer account.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "account-plan",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/account-plan",
+   "sha256": "9bfebc93cc770445a11ed2969c614775097fd9bf8f2cc73e7be65f21abd91ee3",
+   "files": 1,
+   "description_chars": 343,
+   "summary": "Builds a strategic account plan for one customer.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "account-research",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/account-research",
+   "sha256": "523c931f6beebe3dc96f193657914de328556a4e63c0c66540b0956241d01410",
+   "files": 1,
+   "description_chars": 449,
+   "summary": "Researches a target company against your ideal customer profile.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "account-tiering",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/account-tiering",
+   "sha256": "683465e7554eae05e1114ec313735a0de635bf9ee85025ddde65f48d0a0f6854",
+   "files": 1,
+   "description_chars": 258,
+   "summary": "Ranks your accounts by fit so you know where to focus.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "call-prep",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/call-prep",
+   "sha256": "abde69ef5f3c08f430139d0d81b9a8818ad5c4811d8d75385d3092bcaa5bcb43",
+   "files": 1,
+   "description_chars": 364,
+   "summary": "Prepares a brief and questions before a customer call.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "call-summary",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/call-summary",
+   "sha256": "f7336bfc1bbe3bd703b07c58af4e806b6464fec4d6f189807a80fe3a90e4de77",
+   "files": 1,
+   "description_chars": 432,
+   "summary": "Turns call notes into a follow-up email and CRM updates.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "close-plan",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/close-plan",
+   "sha256": "4f07047b89e1393eb3b3c06288d22bf31e455b607f51b96b2d0704b4c747b5d8",
+   "files": 1,
+   "description_chars": 328,
+   "summary": "Builds a business case and mutual action plan for a deal.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "competitive-intelligence",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/competitive-intelligence",
+   "sha256": "9bcad5e02275ad9719302d0d77aa56d1d2546e4a1523d5a13d4645a7788f2c65",
+   "files": 1,
+   "description_chars": 538,
+   "summary": "Builds competitor battlecards and win and loss patterns.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "create-an-asset",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/create-an-asset",
+   "sha256": "09d810aa06f79dc7603b4a85a859a3729c5de30a22d59e3105b8fb74a622e002",
+   "files": 1,
+   "description_chars": 274,
+   "summary": "Builds a one-pager or deck from your own material.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "crm-hygiene-check",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/crm-hygiene-check",
+   "sha256": "f5cd7fdd299c934b91086cd4571c4ea5ee3f8f2832e7eba9243544d82e86bcf6",
+   "files": 1,
+   "description_chars": 347,
+   "summary": "Audits deals for missing fields and stale dates.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "customer-health",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/customer-health",
+   "sha256": "f33119080dedb99bc0d544fadee518ffb0a7ca2f0638d19c4faa9a452c79b1e0",
+   "files": 1,
+   "description_chars": 345,
+   "summary": "Rates a customer's health and prepares a business review agenda.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "customer-voice",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/customer-voice",
+   "sha256": "18d9b74d4d20df58660aefc3fb729e074b4ab8b9a0ed6e02a408e8be07d999a5",
+   "files": 1,
+   "description_chars": 312,
+   "summary": "Pulls customer quotes on a topic from calls and emails.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "daily-briefing",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/daily-briefing",
+   "sha256": "389be00fddfc367c249a23be1c093c5e80b974c5a3f38335d0fcf1e913955d36",
+   "files": 1,
+   "description_chars": 333,
+   "summary": "Gives a morning rundown of meetings, deals and emails.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "deal-review",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/deal-review",
+   "sha256": "6d409539d2d0f4a9b1c70c00e5c70736bf9ded527e38a851f9981c3b31398b8b",
+   "files": 1,
+   "description_chars": 260,
+   "summary": "Scores one deal's health and lists risks and next actions.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "deal-signals",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/deal-signals",
+   "sha256": "e3553834120a90b90f967dbea3d50dd381bd3d49fb9326a0878ed33f0da84b5a",
+   "files": 1,
+   "description_chars": 378,
+   "summary": "Flags deals that went quiet or changed since the last export.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "deal-slip-scenario",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/deal-slip-scenario",
+   "sha256": "5e0577651b3ea8b48bbde957a0379e245b68009a869f520645cbca65d11a85bd",
+   "files": 1,
+   "description_chars": 327,
+   "summary": "Shows how a slipped deal changes your number.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "draft-outreach",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/draft-outreach",
+   "sha256": "e7bac0c15b407a9b0ad7fe23b752d0adb7fd0a40dfeafe4e480c013b5cf63e00",
+   "files": 1,
+   "description_chars": 370,
+   "summary": "Drafts personalized outreach emails for a prospect.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can read sent mail to copy your voice and add contacts to a sequence when asked.",
+   "requires": []
+  },
+  {
+   "name": "end-of-day",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/end-of-day",
+   "sha256": "e256cfbd8fc48a7c3188055b3938efdcf6803ef4d270d68e329f67ad8bcb383f",
+   "files": 1,
+   "description_chars": 307,
+   "summary": "Closes out the sales day with calls, CRM updates and tomorrow's top three.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "expansion-whitespace",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/expansion-whitespace",
+   "sha256": "1170af7132ec79df69251c989c877728224da25e201f8cdd1107ec12a254c25c",
+   "files": 1,
+   "description_chars": 321,
+   "summary": "Finds upsell and cross-sell gaps in an account.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "forecast",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/forecast",
+   "sha256": "a9630d07e6ccfd7c60c78493a7f634efb280241a8a6eb14c63049e3d3eb9434b",
+   "files": 1,
+   "description_chars": 417,
+   "summary": "Turns a pipeline export into a forecast call narrative.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "handle-objection",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/handle-objection",
+   "sha256": "150606f981674fd2db0ee8be62ac6be5a0f06d90d342865813a9952fb72a6782",
+   "files": 1,
+   "description_chars": 404,
+   "summary": "Helps you respond to a customer objection or competitor threat.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "inbox-sweep",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/inbox-sweep",
+   "sha256": "a9f553f9d7b5af75362eafecd886c9d2c81e1ec840cb3981e62efc5ff1f1eb8d",
+   "files": 1,
+   "description_chars": 224,
+   "summary": "Sorts unread customer emails and drafts replies.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It may read 30 to 40 recent sent emails to learn your style.",
+   "requires": []
+  },
+  {
+   "name": "lead-triage",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/lead-triage",
+   "sha256": "5ad51f2a828a9c425e145981f175d584e469f7ef8c2e11b6283ef1b74c51ac06",
+   "files": 1,
+   "description_chars": 313,
+   "summary": "Scores and prioritizes inbound sales leads.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "pipeline-review",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/pipeline-review",
+   "sha256": "6520a27d05776af014feab2d3e02ee5695f65dbac97c8c9ab1300ada32e801f0",
+   "files": 1,
+   "description_chars": 427,
+   "summary": "Checks pipeline coverage, aging and at-risk deals.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "renewal-radar",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/renewal-radar",
+   "sha256": "beda9d581fdc90a3086466b4a87660be9be5af4ec5151a3924384d6b53cee101",
+   "files": 1,
+   "description_chars": 281,
+   "summary": "Lists upcoming renewals with risk and uplift.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "rep-context",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/rep-context",
+   "sha256": "5935ded8780f97033044b6b8336488813b15ea0f3f25dfeb33685518cd1cce02",
+   "files": 1,
+   "description_chars": 285,
+   "summary": "Prepares a manager for a one-on-one with a sales rep.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "stakeholder-map",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/stakeholder-map",
+   "sha256": "d5b93c966c3c0ff70a9f50750fa9e2337d77498d56dde2aa680702d5ea95d1cf",
+   "files": 1,
+   "description_chars": 316,
+   "summary": "Maps the people in a deal and shows who is missing.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "team-pipeline",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/team-pipeline",
+   "sha256": "3353f97ec332aa22c6c2511aea45981dd216610ad8c2a3ad7fa6d76ed9197bc1",
+   "files": 1,
+   "description_chars": 247,
+   "summary": "Rolls a team's pipeline up by rep and stage.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "win-loss-review",
+   "pack": "sales",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "sales/skills/win-loss-review",
+   "sha256": "06e740c91a15c0984dbe9656bef515344a356039210c2d4c5446671662021073",
+   "files": 1,
+   "description_chars": 286,
+   "summary": "Finds patterns in why deals are won or lost.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "contract-review",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "small-business/skills/contract-review",
+   "sha256": "aa0b38d4b1ba5faca756aaf3a351eb76e822f4d725d113656b9bb986d51a94cc",
+   "files": 6,
+   "description_chars": 510,
+   "summary": "Reads a contract, flags risky terms in plain English and produces a redline.",
+   "note": "Defaults follow US and common law, not German law, and it is not legal advice. Some linked shared files are missing when installed alone.",
+   "requires": []
+  },
+  {
+   "name": "customer-escalation",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "customer-support/skills/customer-escalation",
+   "sha256": "2d036766bc3ec6e9368233feae51c607b815de984b7f12ba5c5acb386edd96aa",
+   "files": 1,
+   "description_chars": 269,
+   "summary": "Packages a support issue into an escalation brief.",
+   "note": "Works with pasted text. Connected support, CRM or chat tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "hiring-screener",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "small-business/skills/hiring-screener",
+   "sha256": "a04d716825a8162846f3430de0a8d93b1445b2ce1b4c509a28bf6428ccdc6649",
+   "files": 6,
+   "description_chars": 900,
+   "summary": "Scores applicants against a rubric from the job post and drafts replies.",
+   "note": "Handles applicants' personal data. Fairness text assumes US law, not German AGG. Some linked shared files and hand-off skills are not included.",
+   "requires": []
+  },
+  {
+   "name": "job-post-builder",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "small-business/skills/job-post-builder",
+   "sha256": "7b17fc18c25976b82162e4668eb5e04a33f60b096242334f64921f45d16a1908",
+   "files": 9,
+   "description_chars": 571,
+   "summary": "Writes a job post, interview guide and offer letter from role details.",
+   "note": "Offer-letter template defaults to US terms such as at-will and 401(k). The DocuSign step needs a signed-in browser and stops at a draft.",
+   "requires": []
+  },
+  {
+   "name": "kb-article",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "customer-support/skills/kb-article",
+   "sha256": "67764c8d7ee145e784d94e5c16e01e903be66602c4bc3775111278d5d026d9c9",
+   "files": 1,
+   "description_chars": 265,
+   "summary": "Drafts a knowledge base article from a resolved ticket.",
+   "note": "Works with pasted text. Connected support, CRM or chat tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "lead-finder",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "small-business/skills/lead-finder",
+   "sha256": "f811a34861bac6ca802076220c95a093be21e25b7df7ab894fb729c4c1a98ee3",
+   "files": 6,
+   "description_chars": 872,
+   "summary": "Builds a ranked prospect list from your best existing customers.",
+   "note": "Builds lists of named people from web and LinkedIn research, so EU data protection rules for B2B marketing apply. Apollo and Clay use metered credits.",
+   "requires": []
+  },
+  {
+   "name": "market-research",
+   "pack": "business",
+   "source": "affaan-m/ecc",
+   "path": "skills/market-research",
+   "sha256": "3117a64fc809ea0ee6c0d84f3a3709752487e218f729bb28a0523e1e3d85ca76",
+   "files": 1,
+   "description_chars": 294,
+   "summary": "Researches markets and competitors and writes sourced, decision-ready summaries.",
+   "note": "Needs web search or fetch access. Can use a firecrawl MCP server from the ECC repo, with WebFetch as a fallback.",
+   "requires": [
+    "Web search or fetch"
+   ]
+  },
+  {
+   "name": "seo-ai-visibility",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "small-business/skills/seo-ai-visibility",
+   "sha256": "b46d6d5e1db568e8b6ac1965668fc865311a119240ff8d2031e07434fb644cd6",
+   "files": 6,
+   "description_chars": 903,
+   "summary": "Audits a website for findability in search and AI assistants.",
+   "note": "Optional Wix or Shopify writes need those connectors and your approval. Examples are US-based. Some linked shared files are missing when installed alone.",
+   "requires": []
+  },
+  {
+   "name": "startup-metrics-framework",
+   "pack": "business",
+   "source": "wshobson/agents",
+   "path": "plugins/startup-business-analyst/skills/startup-metrics-framework",
+   "sha256": "773c21a7ea573a1dd742c371fec8643df9186fe43ee397f2ff7872510e0f676a",
+   "files": 2,
+   "description_chars": 379,
+   "summary": "Defines and benchmarks startup unit economics and growth metrics.",
+   "note": "Benchmarks such as LTV:CAC above 3 are rules of thumb without sources.",
+   "requires": []
+  },
+  {
+   "name": "teach",
+   "pack": "business",
+   "source": "mattpocock/skills",
+   "path": "skills/productivity/teach",
+   "sha256": "9c8b299bfeb61856325955a5c6cd705c3b913b9902a14d430fb9bd5cae38a27c",
+   "files": 5,
+   "description_chars": 61,
+   "summary": "Teaches you a topic across sessions in a local workspace.",
+   "note": "Creates MISSION.md, RESOURCES.md, NOTES.md and lesson folders in the current folder, and needs web access to find sources. Manual invocation only.",
+   "requires": [
+    "Web access"
+   ]
+  },
+  {
+   "name": "ticket-triage",
+   "pack": "business",
+   "source": "anthropics/knowledge-work-plugins",
+   "path": "customer-support/skills/ticket-triage",
+   "sha256": "0f29fb3ef57fe5d78ebf9cc55630649c3a33074d58fa717506858560b637d84b",
+   "files": 1,
+   "description_chars": 246,
+   "summary": "Categorizes and prioritizes a support ticket.",
+   "note": "Works with pasted text. Connected support, CRM or chat tools add live data.",
+   "requires": []
+  },
+  {
+   "name": "to-questionnaire",
+   "pack": "business",
+   "source": "mattpocock/skills",
+   "path": "skills/productivity/to-questionnaire",
+   "sha256": "bea06bbc77c5a926ad61ae63eb6bca55d485ee9546cf41e8d0b7911843bd09b6",
+   "files": 2,
+   "description_chars": 88,
+   "summary": "Turns a decision you cannot make alone into a questionnaire.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "agentic-actions-auditor",
+   "pack": "security",
+   "source": "trailofbits/skills",
+   "path": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor",
+   "sha256": "734b11013dfbf25726ac0a57a5ec738ef2993325af0e322e9d9f65149fd5a428",
+   "files": 15,
+   "description_chars": 571,
+   "summary": "Audits GitHub workflows that run AI agents for ways attackers could steer them.",
+   "note": "In remote mode it runs gh api calls with owner, repo and ref read from the audited workflow files.",
+   "requires": []
+  },
+  {
+   "name": "cvss-scoring",
+   "pack": "security",
+   "source": "trailofbits/skills",
+   "path": "plugins/cvss-scoring/skills/cvss-scoring",
+   "sha256": "96a3cfe1b1a1a58b243bc1616f746c7e3d2c94ce8b4157738c34551f392f82f9",
+   "files": 4,
+   "description_chars": 203,
+   "summary": "Turns a vulnerability description into a CVSS v4.0 vector string.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "fp-check",
+   "pack": "security",
+   "source": "trailofbits/skills",
+   "path": "plugins/fp-check/skills/fp-check",
+   "sha256": "c779ba3ab267081c9eb472f556830e2a4520f25fbb412ea82e8edf2b0b2df607",
+   "files": 9,
+   "description_chars": 343,
+   "summary": "Verifies whether a suspected security bug is real and documents the evidence.",
+   "note": "Deep checks may build and run proof-of-concept code, so use a sandbox. Full mode needs the plugin's agents and hooks, which are not included.",
+   "requires": []
+  },
+  {
+   "name": "gha-security-review",
+   "pack": "security",
+   "source": "getsentry/skills",
+   "path": "skills/gha-security-review",
+   "sha256": "70c7e6df3fe318ed765812bb9ac74f3cef1b638f31f5001af48aa757b710e9b7",
+   "files": 10,
+   "description_chars": 363,
+   "summary": "Reviews GitHub Actions workflows for flaws an outside attacker could exploit.",
+   "note": "Some reference details may be out of date, so check the current docs.",
+   "requires": []
+  },
+  {
+   "name": "security-audit",
+   "pack": "security",
+   "source": "cloudflare/security-audit-skill",
+   "path": "skills/security-audit",
+   "sha256": "acec7b3dec3ca4d53f51c921139552a56497abc5571f4b16e5d43f48f2d570c9",
+   "files": 85,
+   "description_chars": 457,
+   "summary": "Runs structured security audits or diff reviews of a codebase with reviewer subagents.",
+   "note": "Full audits start 50+ read-only subagents and write to ~/security-audit-skill/. The runner passes your whole shell environment to the agent CLI, so use a container.",
+   "requires": [
+    "Node 18+",
+    "git",
+    "Agent harness with read-only tool limits"
+   ]
+  },
+  {
+   "name": "semgrep",
+   "pack": "security",
+   "source": "trailofbits/skills",
+   "path": "plugins/static-analysis/skills/semgrep",
+   "sha256": "59c1ac60b703ae18ee65c25b456ea5d60342448f362926ecf3c043108f9d6c58",
+   "files": 9,
+   "description_chars": 707,
+   "summary": "Runs a Semgrep scan with chosen rulesets and merges the results into SARIF.",
+   "note": "Clones 12+ third-party rule repositories from GitHub at their latest version and queries the Semgrep registry.",
+   "requires": [
+    "semgrep",
+    "jq",
+    "git",
+    "uv",
+    "bash"
+   ]
+  },
+  {
+   "name": "semgrep-rule-creator",
+   "pack": "security",
+   "source": "trailofbits/skills",
+   "path": "plugins/semgrep-rule-creator/skills/semgrep-rule-creator",
+   "sha256": "8063f407c751a1bed4f64dc5965879b2c181ce01fc2ca451ce79ed5aeb166a5e",
+   "files": 5,
+   "description_chars": 179,
+   "summary": "Helps write and test custom Semgrep rules.",
+   "note": "Has the agent fetch seven Semgrep and Trail of Bits docs from GitHub main branches on every run.",
+   "requires": [
+    "semgrep"
+   ]
+  },
+  {
+   "name": "skill-scanner",
+   "pack": "security",
+   "source": "getsentry/skills",
+   "path": "skills/skill-scanner",
+   "sha256": "9cbaff54833fc4cec84a4376b025f8c7dea550397d966ab81cf8a3e881bf8475",
+   "files": 5,
+   "description_chars": 329,
+   "summary": "Checks a skill for prompt injection, malicious scripts and risky permissions before you install it.",
+   "note": "Downloads pyyaml from PyPI on first run. The scanner has coverage gaps, so a clean result is not proof.",
+   "requires": [
+    "uv"
+   ]
+  },
+  {
+   "name": "supply-chain-risk-auditor",
+   "pack": "security",
+   "source": "trailofbits/skills",
+   "path": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
+   "sha256": "5b7fb1bd3e566898844d7921b840210475992051b5ffa6de95e43abc93949f19",
+   "files": 13,
+   "description_chars": 367,
+   "summary": "Audits project dependencies for advisories, abandoned packages and risky install scripts.",
+   "note": "Sends your dependency names and versions, including private ones, to public APIs, and sends your gh token to api.github.com.",
+   "requires": [
+    "uv",
+    "Python 3.11+"
+   ]
+  },
+  {
+   "name": "agents-sdk",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/agents-sdk",
+   "sha256": "ef36fa5a22bf7233bf5d56b31111b53a3cba8026ae0bd393a48ab19456b4c884",
+   "files": 21,
+   "description_chars": 84,
+   "summary": "Build AI agents with Cloudflare's Agents SDK.",
+   "note": "A few code examples need small corrections, such as a missing await in routing.md.",
+   "requires": []
+  },
+  {
+   "name": "cloudflare",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/cloudflare",
+   "sha256": "39f4c51edc0fa6f6a622e2d64c00b309c34a2d7cb575f7a0442de5c16eddd0da",
+   "files": 130,
+   "description_chars": 464,
+   "summary": "Chooses Cloudflare products for a task and points to docs.",
+   "note": "Mostly a directory of Cloudflare docs, so it needs web access. Links to sister skills that are only partly in this pack.",
+   "requires": [
+    "Cloudflare account"
+   ]
+  },
+  {
+   "name": "cloudflare-email-service",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/cloudflare-email-service",
+   "sha256": "bad0d223bbaf491afbf25d1978a1c273a30668250d6375eb571dd18b85f4bf1d",
+   "files": 7,
+   "description_chars": 115,
+   "summary": "Send and receive email through Cloudflare Email Service.",
+   "note": "Needs a Cloudflare account and a domain. Setup changes DNS, test commands can send real mail, and sending can cost money.",
+   "requires": [
+    "Cloudflare account",
+    "onboarded domain"
+   ]
+  },
+  {
+   "name": "durable-objects",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/durable-objects",
+   "sha256": "625be915a24c9a5154720ed2b2c9d0a5376dee38e90497bdc94def83f58b6447",
+   "files": 5,
+   "description_chars": 94,
+   "summary": "Build and review Cloudflare Durable Objects correctly.",
+   "note": "Ignore the wrangler d1 command in references/workers.md for listing objects, it does not do that.",
+   "requires": []
+  },
+  {
+   "name": "turnstile-spin",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/turnstile-spin",
+   "sha256": "80bbde148503482436151e03e2bc53e7e221d6657266612e4c012c4b320d56ad",
+   "files": 15,
+   "description_chars": 138,
+   "summary": "Adds Cloudflare Turnstile bot protection to a form and backend.",
+   "note": "Needs a Cloudflare API token and creates a real widget. Skip the optional persist step, it copies unpinned scripts into your project.",
+   "requires": [
+    "Cloudflare account",
+    "API token with Turnstile:Edit",
+    "curl",
+    "python3",
+    "jq"
+   ]
+  },
+  {
+   "name": "workers-best-practices",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/workers-best-practices",
+   "sha256": "2e2a23f5768129d2e5b5fa3cbac25b645bfd8f8756e628cd580439ae41ef2556",
+   "files": 5,
+   "description_chars": 115,
+   "summary": "Production rules for writing and reviewing Cloudflare Workers.",
+   "note": "",
+   "requires": []
+  },
+  {
+   "name": "wrangler",
+   "pack": "cloudflare-stack",
+   "source": "cloudflare/skills",
+   "path": "skills/wrangler",
+   "sha256": "33cfcb7a31f5ff1feac772cefc4afc22f98b6876c70645db33706b3858a20df9",
+   "files": 2,
+   "description_chars": 374,
+   "summary": "Safe Wrangler CLI use in existing Cloudflare Workers projects.",
+   "note": "Needs a Cloudflare account for remote work. For new projects it prefers the newer cf command line tool.",
+   "requires": [
+    "Cloudflare account",
+    "Wrangler CLI"
+   ]
+  },
+  {
+   "name": "connect-recommend",
+   "pack": "payments",
+   "source": "stripe/ai",
+   "path": "skills/connect-recommend",
+   "sha256": "810dfe3b4678a03e718677caf8ad4980d8b6a9065bfbdbcdfffe2188201b05ee",
+   "files": 9,
+   "description_chars": 804,
+   "summary": "Recommends a Stripe Connect setup for marketplaces and platforms.",
+   "note": "Searches the web for a company you name. Advice covers Stripe only and does not suggest other payment providers.",
+   "requires": []
+  },
+  {
+   "name": "stripe-best-practices",
+   "pack": "payments",
+   "source": "stripe/ai",
+   "path": "skills/stripe-best-practices",
+   "sha256": "50c43a5b87b0e8550a72623882927f76c36726ab8945f2058b183526fc03caf8",
+   "files": 8,
+   "description_chars": 948,
+   "summary": "Steers Stripe integrations toward current APIs, safe keys and webhooks.",
+   "note": "Recommends Stripe's own products (Metronome, Tax, Atlas, Taxually) and names a metronome skill that is not included. Version numbers may age.",
+   "requires": [
+    "Stripe account"
+   ]
+  },
+  {
+   "name": "stripe-docs",
+   "pack": "payments",
+   "source": "stripe/ai",
+   "path": "skills/stripe-docs",
+   "sha256": "93c6c3b1a546b1cf87b7fac11942c6e641182d07731d21de4b5f184fb3b07b94",
+   "files": 1,
+   "description_chars": 200,
+   "summary": "Reads and searches Stripe docs and API reference from the terminal.",
+   "note": "Needs Stripe CLI 1.50.9 or newer. Some docs need stripe login.",
+   "requires": [
+    "Stripe CLI 1.50.9+"
+   ]
+  },
+  {
+   "name": "stripe-implementation-planner",
+   "pack": "payments",
+   "source": "stripe/ai",
+   "path": "skills/stripe-implementation-planner",
+   "sha256": "97a7242b4b7f0c7db453ea41e779e776ba3cff9d61b4a891d15b755aec88a43f",
+   "files": 1,
+   "description_chars": 610,
+   "summary": "Plans which Stripe products to use for a new integration.",
+   "note": "Sends your business description to Stripe through the Stripe CLI. May install the CLI, after asking.",
+   "requires": [
+    "Stripe CLI",
+    "Stripe account or sandbox"
+   ]
+  }
+ ]
+}

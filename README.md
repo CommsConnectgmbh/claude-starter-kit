@@ -45,7 +45,7 @@ cd claude-starter-kit
 ./install.sh --yes
 ```
 
-This installs all core skills listed below, the `code-reviewer` agent and the `kit-guard` hook. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists. If you already have one, it stays untouched and the hook stays off until you [merge two blocks](docs/12-guardrails-and-review.md#the-guard-hook).
+This installs all core skills and agents listed below and the `kit-guard` hook. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists. If you already have one, it stays untouched and the hook stays off until you [merge two blocks](docs/12-guardrails-and-review.md#the-guard-hook).
 
 | Skill | For what |
 |---|---|
@@ -66,17 +66,68 @@ This installs all core skills listed below, the `code-reviewer` agent and the `k
 | [design-regeln](skills/design-regeln/SKILL.md) | Review navigation, interface copy, and loading, empty, and error states. |
 | [ki-floskeln-de](skills/ki-floskeln-de/SKILL.md) | Spot recurring filler and generic phrasing in German prose. |
 | [skill-audit](skills/skill-audit/SKILL.md) | Measure what your installed skills cost per session, find faults and overlaps, retire skills one by one. |
+| [setup-check](skills/setup-check/SKILL.md) | Check permissions, hooks, MCP servers, agents and `CLAUDE.md` for risk and waste. |
+| [ship](skills/ship/SKILL.md) | Take a finished change to a reviewed pull request with evidence. Merges only when you say so. |
+| [founder-check](skills/founder-check/SKILL.md) | Before building: test demand, focus and likely reasons for failure. |
+| [handoff](skills/handoff/SKILL.md) | Write down the state so a fresh session can continue. |
 
-**Guardrails and review**
+**Agents** work in their own context, so logs and drafts stay out of your conversation.
+
+| Agent | For what |
+|---|---|
+| [`code-reviewer`](agents/code-reviewer.md) | Reviews a finished change. Reports a defect only with line, trigger and missing safeguard. |
+| [`security-reviewer`](agents/security-reviewer.md) | Looks for exploitable holes before you ship login, payments, uploads or webhooks. |
+| [`database-reviewer`](agents/database-reviewer.md) | Checks migrations, queries and access policies before they reach real data. |
+| [`test-reviewer`](agents/test-reviewer.md) | Asks whether the tests would really catch a bug. |
+| [`plan-critic`](agents/plan-critic.md) | Attacks a plan before any code exists. |
+| [`bug-hunter`](agents/bug-hunter.md) | Finds the proven cause of one bug and returns a small reproduction. |
+| [`build-fixer`](agents/build-fixer.md) | Gets a broken build running again with the smallest change. |
+| [`simplifier`](agents/simplifier.md) | Suggests how working code could be smaller and clearer. |
+| [`researcher`](agents/researcher.md) | Answers one open question with sources. |
+| [`app-tester`](agents/app-tester.md) | Uses your running app like a person and reports what breaks. |
+| [`fact-checker`](agents/fact-checker.md) | Checks every claim in a text against real sources. |
+| [`docs-checker`](agents/docs-checker.md) | Compares README and docs with what the code does. |
+| [`release-checker`](agents/release-checker.md) | Decides with evidence whether the state is ready to ship. |
+| [`legal-de`](agents/legal-de.md), [`tax-de`](agents/tax-de.md) | German legal and tax research with sources (in German). |
+
+**Guardrails**
 
 | Part | For what |
 |---|---|
 | [`kit-guard`](hooks/kit-guard.py) hook | Stops skipped git hooks, plain force pushes, `curl … \| bash` and edits to an existing linter config. |
 | Deny rules in [`settings.example.json`](settings.example.json) | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools. |
-| [`code-reviewer`](agents/code-reviewer.md) agent | Reviews a finished change with fresh context. Reports a defect only with line, trigger and missing safeguard. |
 | [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Short working rules for all projects: search before building, delegate with evidence, verify before "done". |
 
-How they work and how to switch them off: [guardrails guide](docs/12-guardrails-and-review.md). Why the kit stays this small: [comparison with ECC](docs/13-kit-vs-ecc.md).
+How they work and how to switch them off: [guardrails guide](docs/12-guardrails-and-review.md). How it compares: [this kit next to ECC](docs/13-kit-vs-ecc.md).
+
+### More skills by topic
+
+The core stays small on purpose. On top of it, 197 reviewed skills from 17 open-source projects are ready in packs:
+
+| Pack | Skills | For what |
+|---|---|---|
+| `engineering` | 26 | Plan, design, split and finish larger changes |
+| `web` | 8 | React, Angular, Vue, Nuxt, Vite, translations and speed |
+| `backend-data` | 11 | Postgres, MySQL, Prisma, migrations, operations |
+| `languages` | 13 | Go, Rust, Kotlin, C++, Rails, Django, TypeScript |
+| `mobile` | 27 | Expo, React Native, Swift, Flutter, store releases |
+| `design` | 15 | Interface polish, animation, visual assets |
+| `marketing` | 36 | SEO, copy, campaigns, pricing, launch |
+| `sales` | 29 | Research, outreach, deal reviews, forecasts |
+| `business` | 12 | Contracts, hiring, customers, support tickets, market research |
+| `security` | 9 | Audit your own code, pipelines, dependencies and skills |
+| `cloudflare-stack` | 7 | Workers, Durable Objects, email, deployment |
+| `payments` | 4 | Stripe integration |
+
+```bash
+python3 kit.py list design               # what is in a pack
+python3 kit.py info gestures             # source, license, what to know before installing
+python3 kit.py install design            # whole pack, or single skills by name
+python3 kit.py --claude-dir ./.claude install web   # only for the project you are in
+python3 kit.py status                    # also: update, remove
+```
+
+Every skill comes from its original project at a fixed commit and is installed only if its checksum matches. Take the packs you need: each installed skill adds its description to every session. How we chose, and the full list: [skill packs](docs/14-skill-packs.md).
 
 Try it: type `/council Should I ship my half-built feature to ten users now, or finish it first?` in Claude Code — this is what it looks like ([GIF above](#claude-starter-kit), [how it's made](assets/council-demo/)).
 
@@ -148,11 +199,13 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 | [Advanced setup](docs/11-advanced-setup.md) | Optional model roles for Claude, Codex, Gemini and Ollama, pricing and data boundaries, protected Gemini coding in a worktree and a Claude Pro-only starting point. |
 | [`docs/12-guardrails-and-review.md`](docs/12-guardrails-and-review.md) | **Guardrails, independent review, skill audit** — what the hook stops, how to switch rules off, how to brief the review agent |
 | [`docs/13-kit-vs-ecc.md`](docs/13-kit-vs-ecc.md) | **This kit next to ECC** — what each does better, what we took over and what we left out |
+| [`docs/14-skill-packs.md`](docs/14-skill-packs.md) | **Skill packs**: how the skills were chosen, the full list with sources and licenses |
+| [`kit.py`](kit.py) | Installer for the skill packs |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Real German legal & tax research agents** as a worked example of how a domain agent is built (source discipline, disclaimer, workflow) |
 | [`templates/memory/`](templates/memory/) | Example of what memory entries should look like |
 | [`templates/desktop-launchers/`](templates/desktop-launchers/) | **Double-click launchers** for Mac (`.command`) + Windows (`.bat`) — Claude straight in skip-permissions mode |
 | [`templates/upload-hardening/`](templates/upload-hardening/) | **Harden uploads** — strip EXIF/GPS from images before they reach storage (TypeScript, dependency-free, lossless) |
-| [`install.sh`](install.sh) | One-command installer for everything above (`--yes`, `--with-pro`, `--no-agents`, `--with-launcher`) |
+| [`install.sh`](install.sh) | One-command installer for everything above (`--yes`, `--packs design,web`, `--with-pro`, `--no-agents`, `--with-launcher`) |
 | [`pro/skills/`](pro/skills/) | **Optional pro layer**: 6 bundled skills (`autoplan`, `spec`, `second-opinion`, `compliance`, `fal-ai`, `openai-image`) + 5 cloned obra skills |
 | [`pro/self-heal/`](pro/self-heal/) | **Runnable self-healing**: synthetic Playwright user + fix-PR agent + launchd/cron template |
 
@@ -263,6 +316,8 @@ The starter kit is [MIT-licensed](LICENSE), with these CC BY-SA 4.0 exceptions:
 
 - [`property-based-testing`](skills/property-based-testing/LICENSE), adapted from Trail of Bits. [Source and changes](skills/property-based-testing/QUELLE.txt)
 - [`ki-floskeln-de`](skills/ki-floskeln-de/LICENSE), adapted from `humanizer-de` and Wikipedia contributor material. [Attribution and changes](skills/ki-floskeln-de/QUELLE.txt)
+
+The skill packs are not part of this repository. Each skill keeps the license of its source, shown by `python3 kit.py info <skill>` and saved next to the installed copy.
 
 The evidence rules in `code-reviewer` are adapted from ECC (MIT). [Source and changes](agents/QUELLE-code-reviewer.txt).
 

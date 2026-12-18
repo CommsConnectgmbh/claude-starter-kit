@@ -29,8 +29,14 @@ jobs:
         run: |
           python3 -B -m unittest discover -s hooks/tests
           python3 -B -m unittest discover -s skills/skill-audit/tests
+      - name: Pack installer tests and catalogue
+        run: |
+          python3 -B -m unittest discover -s tests
+          # Downloads every pinned source and compares each skill with its hash.
+          python3 -B kit.py --claude-dir "$RUNNER_TEMP/kit-verify" verify-catalog
       - name: Verify the core skill installation
         run: |
+          set -o pipefail
           checkout="$PWD"
           test_home="$(mktemp -d)"
           trap 'rm -rf "$test_home"' EXIT
@@ -47,7 +53,9 @@ jobs:
           diff -r "$checkout/skills" "$HOME/.claude/skills"
           cmp "$checkout/settings.example.json" "$HOME/.claude/settings.json"
           cmp "$checkout/hooks/kit-guard.py" "$HOME/.claude/hooks/kit-guard.py"
-          cmp "$checkout/agents/code-reviewer.md" "$HOME/.claude/agents/code-reviewer.md"
+          for agent in "$checkout"/agents/*.md; do
+            cmp "$agent" "$HOME/.claude/agents/$(basename "$agent")"
+          done
           test ! -e "$HOME/.claude/settings.local.json"
           test -z "$(ls -A "$HOME/Desktop")"
           # Repair an incomplete older installation with the same SKILL.md.
@@ -77,3 +85,9 @@ jobs:
           python3 -c 'import sys; p=sys.argv[1]+"/settings.json"; s=open(p).read(); open(p,"w").write(s.replace("$HOME/.claude", sys.argv[1]))' "$PWD/custom"
           CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee fourth.log
           grep -F "kit-guard works and is registered" fourth.log
+          # Skill packs: download, check, install, remove.
+          CLAUDE_DIR="$PWD/packs" "$checkout/install.sh" --yes --packs "payments, gestures" </dev/null | tee packs.log
+          grep -F "5 installed, 0 skipped, 0 failed" packs.log
+          test -f "$PWD/packs/skills/gestures/KIT-SOURCE.json"
+          python3 -B "$checkout/kit.py" --claude-dir "$PWD/packs" remove all --yes
+          test ! -e "$PWD/packs/skills/gestures"

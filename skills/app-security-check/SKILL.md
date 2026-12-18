@@ -136,7 +136,7 @@ dashboard), say `not checkable` and name the setting to verify.
 For every upload path: is the file type checked **on the server** by content (magic bytes),
 not only by extension or the client's `Content-Type`? Size limit? SVG/HTML uploads served from
 your own domain (stored XSS)? Is the file name sanitised (no `../`)? Are images stripped of
-metadata (GPS)? See [`templates/upload-hardening`](../../templates/upload-hardening/) for a
+metadata (GPS)? See [`templates/upload-hardening`](https://github.com/CommsConnectgmbh/claude-starter-kit/tree/main/templates/upload-hardening) for a
 drop-in metadata stripper.
 
 ## Report format

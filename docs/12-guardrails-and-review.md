@@ -1,4 +1,4 @@
-# Guardrails, independent review and skill audit
+# Guardrails, agents and skill audit
 
 Instructions in `CLAUDE.md` are requests. Claude usually follows them, and sometimes it does not. For the few things that must not happen, the kit uses mechanisms that run outside the model.
 
@@ -6,7 +6,7 @@ Instructions in `CLAUDE.md` are requests. Claude usually follows them, and somet
 |---|---|---|
 | Deny rules | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools | [`settings.example.json`](../settings.example.json) |
 | Guard hook | Checks a command or edit before it runs | [`hooks/kit-guard.py`](../hooks/kit-guard.py) |
-| Review agent | Looks at a finished change with fresh context | [`agents/code-reviewer.md`](../agents/code-reviewer.md) |
+| Agents | Review, test and research in a context of their own | [`agents/`](../agents/) |
 | Skill audit | Shows what your skills cost and where they overlap | [`skills/skill-audit`](../skills/skill-audit/SKILL.md) |
 
 None of this is a sandbox. A determined or manipulated agent can get around it, for example through a script. For untrusted code use a container or a separate machine.
@@ -41,7 +41,7 @@ Expected: a reason and `exit 2`.
 
 The hook needs `python3`. Without it, nothing is blocked. The installer tests this and tells you. The kit is tested on macOS and Linux; the hook is untested on Windows.
 
-## The review agent
+## The agents
 
 The session that wrote the code has already convinced itself that the code is right. A subagent starts without that history.
 
@@ -53,6 +53,21 @@ Task was: login must survive an expired session token.
 Give it the task and the diff, and leave out your own opinion of the result. The agent reports a defect only if it can name the line, the trigger and the missing safeguard. "No findings" is a valid answer. To work through the findings, use the [`review-feedback`](../skills/review-feedback/SKILL.md) skill, which checks every finding against the code first.
 
 Claude Code also ships `/code-review`. Use that for a quick pass on a diff. The agent is for a review against the task, with a fixed standard of proof.
+
+The other agents work the same way: give them the task, the place to look and what "done" means.
+
+| Moment | Agent |
+|---|---|
+| Before you build something larger | `researcher` (does it exist already?), then `plan-critic` |
+| A bug resists two attempts | `bug-hunter` |
+| The build or CI is red | `build-fixer` |
+| The change works | `simplifier`, then `code-reviewer` |
+| It touches login, payments, uploads or webhooks | plus `security-reviewer` |
+| It touches the schema, queries or access rules | plus `database-reviewer` |
+| Before a release | `app-tester`, `docs-checker`, `release-checker` |
+| Before you publish a text | `fact-checker` |
+
+You do not need all of them for every change. A typo needs none. Most agents have no edit tools. `build-fixer` changes files, and agents with `Bash` could do so through commands, so treat "read-only" as an instruction and not as a lock.
 
 ## The skill audit
 
