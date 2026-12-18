@@ -237,6 +237,12 @@ class DiscardWork(GuardCase):
         git(self.repo, "commit", "-qm", "case")
         self.check(allowed=["git checkout -f topic", "git reset --hard topic"])
 
+    def test_top_folder_through_a_substitution(self):
+        write(self.repo, "a.txt", "two\n")
+        self.check(cwd=os.path.join(self.repo, "src"), allowed=["git checkout ."], blocked=[
+            'cd "$(git rev-parse --show-toplevel)" && git checkout .', "cd $(git rev-parse --show-toplevel); git restore .",
+            'git -C "$(git rev-parse --show-toplevel)" checkout .'])
+
     def test_unknown_folder_becomes_known_again(self):
         write(self.repo, "a.txt", "two\n")
         self.check(cwd=self.top, blocked=["cd $D; cd '%s' && git reset --hard" % self.repo], allowed=["cd $D; git reset --hard"])

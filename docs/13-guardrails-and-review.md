@@ -43,6 +43,8 @@ It reads your global settings, sends `kit-guard` a command it must block, and re
 
 **Go back.** The installer keeps replaced files in `~/.claude/backups/`. Copy them back and remove the `hooks` block from `settings.json`.
 
+In a very large repository `git status` can take longer than the 3 seconds the hook waits. `discard-work` then lets the command pass.
+
 The hook needs `python3`. Without it, nothing is blocked. The installer tests this and tells you. The kit is tested on macOS and Linux; the hook is untested on Windows.
 
 ## The project check
