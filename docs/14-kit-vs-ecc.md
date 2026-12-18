@@ -13,7 +13,7 @@ Compared: ECC at commit [`c5e112a`](https://github.com/affaan-m/ecc/tree/c5e112a
 | Slash commands | 99 | 0 (skills are called directly) | 0 |
 | Registered hook commands | 30 | 1 | 1 |
 | Length of all skill descriptions | 101,436 characters | 8,316 characters | 76,636 characters |
-| Length of all `SKILL.md` files | 433,091 words | 12,355 words | 370,004 words |
+| Length of all `SKILL.md` files | 433,091 words | 12,379 words | 370,028 words |
 | Skill pairs with similar descriptions | 204 of 53,956 possible | 2 of 210 possible | 168 of 23,653 possible |
 
 The last three rows come from this kit's own [`skill_audit.py`](../skills/skill-audit/scripts/skill_audit.py) with default settings. Nobody should install everything, here or there. ECC has smaller profiles, this kit has packs. Measured by share, ECC has fewer similar pairs than our full set, because our packs go deep into single topics such as Expo or sales.
