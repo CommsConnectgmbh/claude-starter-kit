@@ -6,10 +6,10 @@ import tempfile
 from test_kit_guard import GuardCase, run
 
 
-def git(repo, *args):
+def git(repo, *args, ok=True):
     env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_SYSTEM=os.devnull)
     subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.com"] + list(args),
-                   check=True, capture_output=True, env=env)
+                   check=ok, capture_output=True, env=env)
 
 
 def write(repo, name, text):
@@ -210,7 +210,7 @@ class DiscardWork(GuardCase):
             git(self.repo, "checkout", "-q", branch)
             write(self.repo, "a.txt", branch + "\n")
             git(self.repo, "commit", "-qam", branch)
-        subprocess.run(["git", "-C", self.repo, "merge", "topic"], capture_output=True)
+        git(self.repo, "merge", "topic", ok=False)  # stops with a conflict
         self.check(blocked=["git reset --hard", "git checkout HEAD -- a.txt"],
                    allowed=["git checkout --ours a.txt", "git checkout --theirs -- a.txt", "git merge --abort"])
 
