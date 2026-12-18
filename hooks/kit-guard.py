@@ -18,6 +18,9 @@ Rules:
                  bash <<< "$(curl ...)", source <(curl ...), eval "$(curl ...)"
                  (only when the download is the START of the program string).
                  Also (curl ...) | bash and { curl ...; } | bash.
+  discard-work   Bash: git reset --hard, checkout/restore of files, checkout -f,
+                 switch --discard-changes, clean -f and stash clear, but only
+                 if uncommitted work, untracked files or stashes would be lost.
   linter-config  Edit/Write/MultiEdit: changing an EXISTING linter or
                  formatter config or ignore file. Creating one is allowed.
 
@@ -30,13 +33,17 @@ and files that contain the command, eval of anything but a download, xargs,
 find -exec, ssh/docker wrappers, HUSKY=0 and similar env switches, hooksPath
 values that start with a variable, `bash <<EOF` bodies, heredoc bodies in
 general (they are skipped, also when they would expand $(...)), `case`
-patterns, a group whose download is not its last command
+patterns, rm, git rm -f, git reset --merge, git stash drop, git worktree remove
+--force, work created earlier in the same command line, folders named through a
+variable, --git-dir and --work-tree (for discard-work), a group whose download is not its last command
 (`(curl x; echo) | bash, curl x | (cd /tmp && bash)`), `bash -c` nested deeper than 3 levels, and any command line the
 parser cannot read (unbalanced quotes: allowed). Python 3.9+, standard
-library only, no network, no subprocess.
+library only, no network. The only program it starts is git, read-only, to see
+whether work would be lost.
 """
 import json
 import os
+import subprocess
 import sys
 
 MESSAGES = {
@@ -46,6 +53,9 @@ MESSAGES = {
                   "Use --force-with-lease, or ask the user to run it.",
     "pipe-to-shell": "do not run a download directly in a shell or interpreter. "
                      "Download to a file, read it, then run it.",
+    "discard-work": "this would delete uncommitted changes, untracked files or stashes for good. "
+                    "Look at git status first. Commit or run git stash -u as a separate command, "
+                    "name single files you created yourself, or ask the user.",
     "linter-config": "do not change an existing linter/formatter config. "
                      "Fix the code instead, or ask the user to change the config.",
 }
@@ -464,8 +474,110 @@ def is_no_verify(tok):
     return tok.startswith("--no-veri") and "--no-verify".startswith(tok)
 
 
-def check_git(args):
-    """args: words after the git program. Returns a set of rule ids."""
+def git_lines(cwd, *args):
+    """Output lines of a read-only git command, [] if it fails."""
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+    try:
+        done = subprocess.run(["git", "-C", cwd, "-c", "core.fsmonitor=false"] + list(args), env=env,
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                              errors="replace", timeout=4)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
+    return done.stdout.splitlines() if done.returncode == 0 else []
+
+
+def changed(cwd, paths=(), staged=True):
+    """Do tracked files under these paths have uncommitted changes?
+    staged=False: only changes that are not in the index."""
+    lines = git_lines(cwd, "status", "--porcelain", "--untracked-files=no", "--", *paths)
+    return any(staged or line[1:2] != " " for line in lines)
+
+
+def split_options(rest, short_values="", long_values=()):
+    """Returns (long option names, short letters, words before --, words after
+    -- or None). Values of options are left out."""
+    longs, shorts, words, i = set(), set(), [], 0
+    while i < len(rest):
+        a = rest[i]
+        i += 1
+        if a == "--":
+            return longs, shorts, words, list(rest[i:])
+        if a.startswith("--"):
+            longs.add(a.split("=", 1)[0])
+            i += a in long_values
+        elif a.startswith("-") and a != "-":
+            for k, ch in enumerate(a[1:], 2):
+                shorts.add(ch)
+                if ch in short_values:
+                    i += k == len(a)
+                    break
+        else:
+            words.append(a)
+    return longs, shorts, words, None
+
+
+def discards_work(sub, rest, cwd):
+    """Would this git command destroy work that exists nowhere else?"""
+    if any("\0" in a or "$" in a for a in rest):
+        return False  # depends on a value we cannot see
+    if sub == "reset":
+        return "--hard" in split_options(rest)[0] and changed(cwd)
+    if sub == "stash":
+        return rest[:1] == ["clear"] and bool(git_lines(cwd, "stash", "list"))
+    if sub == "switch":
+        longs, shorts, _, _ = split_options(rest, "cC", ("--create", "--force-create", "--orphan"))
+        return bool("f" in shorts or longs & {"--force", "--discard-changes"}) and changed(cwd)
+    if sub == "restore":
+        longs, shorts, words, after = split_options(rest, "s", ("--source",))
+        if longs & {"--patch", "--ours", "--theirs", "--merge"} or shorts & set("pm"):
+            return False
+        staged = "S" in shorts or "--staged" in longs
+        if staged and not ("W" in shorts or "--worktree" in longs):
+            return False  # only takes files out of the index
+        paths = words + (after or [])
+        return bool(paths) and changed(cwd, paths, staged or "s" in shorts or "--source" in longs)
+    if sub == "checkout":
+        longs, shorts, words, after = split_options(rest, "bB", ("--orphan", "--conflict"))
+        if longs & {"--patch", "--ours", "--theirs", "--merge"} or shorts & set("pm"):
+            return False
+        if "f" in shorts or "--force" in longs:
+            if changed(cwd):
+                return True
+        if shorts & set("bB") or longs & {"--orphan", "--detach"}:
+            return False
+        if after is not None:
+            return bool(after) and changed(cwd, after, bool(words))
+        if words and git_lines(cwd, "rev-parse", "--verify", "--quiet", "--end-of-options", words[0] + "^{object}"):
+            return len(words) > 1 and changed(cwd, words[1:])  # `checkout <commit> <files>`
+        return bool(words) and changed(cwd, words, False)
+    if sub == "clean":
+        longs, shorts, words, after = split_options(rest, "e", ("--exclude",))
+        if not ("f" in shorts or "--force" in longs) or "n" in shorts or "--dry-run" in longs:
+            return False
+        flags = ["-" + ch for ch in "dxX" if ch in shorts]
+        for k, a in enumerate(rest):  # keep exclude patterns
+            if a == "--":
+                break
+            if a.startswith("--exclude="):
+                flags.append(a)
+            elif a == "--exclude" or (a[:1] == "-" and a[:2] != "--" and a.endswith("e")):
+                flags += ["--exclude=" + rest[k + 1]] if k + 1 < len(rest) else []
+            elif a[:1] == "-" and a[:2] != "--" and "e" in a:
+                flags.append("--exclude=" + a.split("e", 1)[1])
+        return bool(git_lines(cwd, "clean", "-n", *flags, "--", *(words + (after or []))))
+    return False
+
+
+def enter(cwd, target):
+    """Folder after `cd target`, None if it is not known."""
+    if cwd is None or "\0" in target or "$" in target or target == "-":
+        return None
+    return os.path.join(cwd, os.path.expanduser(target))
+
+
+def check_git(args, cwd=None):
+    """args: words after the git program, cwd: folder it runs in, None if
+    unknown. Returns a set of rule ids."""
     hits = set()
     i = 0
     while i < len(args) and args[i].startswith("-"):
@@ -475,9 +587,13 @@ def check_git(args):
             conf, i = args[i + 1], i + 2
         elif a.startswith("--config-env="):
             conf, i = a.split("=", 1)[1], i + 1
-        elif a in ("-C", "--git-dir", "--work-tree", "--namespace"):
-            i += 2
+        elif a == "-C" and i + 1 < len(args):
+            cwd, i = enter(cwd, args[i + 1]), i + 2
+        elif a in ("--git-dir", "--work-tree", "--namespace"):
+            cwd, i = None, i + 2
         else:
+            if a.startswith(("--git-dir=", "--work-tree=")):
+                cwd = None
             i += 1
         if conf is not None and conf.split("=", 1)[0].lower() == "core.hookspath":
             hits.add("no-verify")
@@ -487,6 +603,8 @@ def check_git(args):
 
     if sub == "config":
         hits |= check_git_config(rest)
+    if cwd is not None and discards_work(sub, rest, cwd):
+        hits.add("discard-work")
 
     short_val = VALUE_SHORT.get(sub, "")
     done, j = False, 0
@@ -549,7 +667,7 @@ def check_git_config(rest):
 
 # ----------------------------------------------------------------- orchestrate
 
-def check_level(level, depth):
+def check_level(level, depth, cwd):
     hits = set()
     for pl in level:
         cmds = [unwrap(c) for c in pl]
@@ -557,7 +675,10 @@ def check_level(level, depth):
         for i, (cmd, prog) in enumerate(zip(cmds, progs)):
             args = cmd[1:]
             if prog == "git":
-                hits |= check_git(args)
+                hits |= check_git(args, cwd)
+            elif prog == "cd":
+                dirs = [a for a in args if a == "-" or not a.startswith("-")]
+                cwd = enter(cwd, dirs[0] if dirs else "~")
             elif prog in ("eval", "source", "."):
                 if args and starts_with_download(args[0]):
                     hits.add("pipe-to-shell")
@@ -568,7 +689,7 @@ def check_level(level, depth):
                 if state == "stdin" and any(starts_with_download(w) for w in cmd.stdin):
                     hits.add("pipe-to-shell")  # bash < <(curl ...), bash <<< "$(curl ...)"
                 if state == "inline" and word is not None and prog in SHELLS:
-                    hits |= check_command(str(word), depth + 1)
+                    hits |= check_command(str(word), depth + 1, cwd)
             if prog in ("curl", "wget"):
                 for j in range(i + 1, len(cmds)):
                     if program_source(progs[j], cmds[j][1:])[0] == "stdin":
@@ -576,8 +697,9 @@ def check_level(level, depth):
     return hits
 
 
-def check_command(command, depth=0):
-    """Returns the set of rule ids violated by a Bash command line."""
+def check_command(command, depth=0, cwd=None):
+    """Returns the set of rule ids violated by a Bash command line that starts
+    in the folder cwd (None: unknown)."""
     if depth > 3:
         return set()
     found = []
@@ -587,7 +709,7 @@ def check_command(command, depth=0):
         return set()  # cannot read it: do not block
     hits = set()
     for level in list(found):
-        hits |= check_level(level, depth)
+        hits |= check_level(level, depth, cwd)
     return hits
 
 
@@ -616,7 +738,9 @@ def decide(data):
         return None
     hits = set()
     if tool == "Bash" and isinstance(tool_input.get("command"), str):
-        hits = check_command(tool_input["command"])
+        cwd = data.get("cwd")
+        cwd = cwd if isinstance(cwd, str) and os.path.isabs(cwd) else None
+        hits = check_command(tool_input["command"], cwd=cwd)
     elif tool in EDIT_TOOLS:
         hits = check_linter(data, tool_input)
     for rule in MESSAGES:  # fixed order for stable output

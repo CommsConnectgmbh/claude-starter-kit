@@ -94,7 +94,11 @@ This installs all core skills and agents listed below and the `kit-guard` hook. 
 
 | Part | For what |
 |---|---|
-| [`kit-guard`](hooks/kit-guard.py) hook | Stops skipped git hooks, plain force pushes, `curl … \| bash` and edits to an existing linter config. |
+| [`kit-guard`](hooks/kit-guard.py) hook | Stops skipped git hooks, plain force pushes, git commands that would delete uncommitted work, `curl … \| bash` and edits to an existing linter config. |
+| [`stop-check`](hooks/stop-check.py) hook | Runs your type check or tests before Claude says "done". You switch it on per project. |
+| [`pre-commit`](templates/git-hooks/pre-commit) git hook | Stops a commit that contains a key or a `.env` file. You copy it into a project. |
+| [`statusline`](hooks/statusline.py) | Shows folder, branch, model and how full the context is. You switch it on. |
+| `python3 kit.py doctor` | Checks that the guard is registered and really blocks. |
 | Deny rules in [`settings.example.json`](settings.example.json) | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools. |
 | [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Short working rules for all projects: search before building, delegate with evidence, verify before "done". |
 

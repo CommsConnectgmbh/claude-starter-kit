@@ -30,7 +30,7 @@ ECC is one large collection and covers many languages and coding tools. This kit
 | Origin and safety of skills | Kit | Every pack skill has a fixed commit, a checksum, a license and, where we found something to know, a note. Changed copies are never overwritten without a backup |
 | Review agents | Even | See the test below |
 | Number of agents | ECC | Many of its 72 agents are the same role for another language. We wrote one per role that adapts to the project |
-| Protective hooks | ECC for range, kit for simplicity | ECC registers 30 hook commands. [`kit-guard`](13-guardrails-and-review.md) has four rules you can read in a few minutes |
+| Protective hooks | ECC for range, kit for simplicity | ECC registers 30 hook commands. [`kit-guard`](13-guardrails-and-review.md) has five rules, and two more checks are optional |
 | Testing and verification | Kit | Same core idea in far less text: [`tdd`](../skills/tdd/SKILL.md) has 203 words, ECC's `tdd-workflow` 3,324 |
 | Founder topics | Kit | Demand check before building, contracts, sales, pricing, German legal and tax agents |
 | Support for other coding tools | ECC | Installers for Codex, Cursor, Gemini CLI, OpenCode and others. This kit is for Claude Code |
@@ -56,10 +56,16 @@ We let `code-reviewer`, `security-reviewer` and `database-reviewer` from both si
 - "Search before you build" and delegation with evidence, as short rules in [`CLAUDE.global.example.md`](../templates/CLAUDE.global.example.md)
 - Independent critical voices in [`council`](../skills/council/SKILL.md) for decisions that are hard to undo
 
+- Protection for uncommitted work, a secret check at commit and a project check before "done", each rebuilt smaller:
+  - ECC stops a destructive git command once and lets the repeated command through. [`kit-guard`](../hooks/kit-guard.py) looks whether something would be lost and stops only then.
+  - ECC checks for keys before the whole command runs, so `git add . && git commit` passes. Ours is a [git hook](../templates/git-hooks/pre-commit) and sees what is committed.
+  - ECC's check at the end covers TypeScript and reports errors in edited files. [`stop-check`](../hooks/stop-check.py) runs the command you choose for the whole project.
+
 ## What we left out on purpose
 
 - **Fixed numbers** such as 80 % test coverage or 800 lines per file. They are easy to satisfy without making the code better.
 - **The session observer.** ECC can learn from your work by storing tool inputs and outputs in local files. It redacts known secret patterns. Customer data and other confidential text do not follow a pattern. In ECC it belongs to the standard hook profile. You can install ECC without hooks, and the background analysis is off until you enable it.
+- **Questions before the first edit of a file.** ECC tested its own version openly and well: 25 of 48 tasks passed with it, 18 of 48 without, which its authors call not confirmed, at about 40 % more cost.
 - **Agents that must always run.** You decide when a change is worth a review.
 
 ## Which one should you take?

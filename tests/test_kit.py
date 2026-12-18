@@ -708,5 +708,86 @@ class Review(KitCase):
         self.assertNotIn("replaces", beta_line)
 
 
+class Doctor(KitCase):
+    def setUp(self):
+        super().setUp()
+        self.guard = self.claude / "hooks" / "kit-guard.py"
+        self.guard.parent.mkdir(parents=True)
+        shutil.copy(ROOT / "hooks" / "kit-guard.py", self.guard)
+        self.settings(self.registered())
+
+    def registered(self, matcher="Bash|Edit|Write|MultiEdit"):
+        command = '[ ! -f "%s" ] || python3 "%s"' % (self.guard, self.guard)
+        return {"hooks": {"PreToolUse": [{"matcher": matcher, "hooks": [{"type": "command", "command": command}]}]}}
+
+    def settings(self, data, name="settings.json"):
+        (self.claude / name).write_text(data if isinstance(data, str) else json.dumps(data))
+
+    def doctor(self, **env):
+        base = {k: v for k, v in os.environ.items() if k != "KIT_GUARD_OFF"}
+        done = subprocess.run([sys.executable, "-B", str(ROOT / "kit.py"), "--claude-dir", str(self.claude), "doctor"],
+                              env=dict(base, **env), capture_output=True, text=True, timeout=30)
+        self.assertEqual(done.stderr, "")
+        return done.returncode, done.stdout
+
+    def assertProblem(self, text, **env):
+        code, out = self.doctor(**env)
+        self.assertEqual(code, 1, out)
+        self.assertIn(text, out)
+
+    def test_healthy(self):
+        self.assertEqual(self.doctor(), (0, "OK: kit-guard is registered and blocks.\n"))
+
+    def test_the_settings_template_is_healthy(self):
+        home = self.tmp / "home"
+        shutil.copytree(self.claude, home / ".claude")
+        shutil.copy(ROOT / "settings.example.json", home / ".claude" / "settings.json")
+        self.claude = home / ".claude"
+        self.assertEqual(self.doctor(HOME=str(home))[0], 0)
+
+    def test_missing_script(self):
+        self.guard.unlink()
+        self.assertProblem("does not exist: %s" % self.guard)
+
+    def test_script_that_does_not_block(self):
+        self.guard.write_text("pass\n")
+        self.assertProblem("does not block a test command")
+        self.assertIn("differs from this kit", self.doctor()[1])
+
+    def test_not_registered(self):
+        self.settings({})
+        self.assertProblem("not registered")
+        (self.claude / "settings.json").unlink()
+        self.assertProblem("not registered")
+
+    def test_only_some_tools(self):
+        self.settings(self.registered("Bash"))
+        self.assertProblem("not registered for Edit")
+        self.settings(self.registered("("))
+        self.assertProblem("not registered for Bash")
+
+    def test_broken_settings(self):
+        for text in ("{", "[]"):
+            self.settings(text)
+            self.assertProblem("settings.json cannot be read")
+
+    def test_odd_shapes_do_not_crash(self):
+        for data in ({"hooks": []}, {"hooks": {"PreToolUse": {}}}, {"hooks": {"PreToolUse": [1, {"hooks": [2, {}]}]}}):
+            self.settings(data)
+            self.assertProblem("not registered")
+
+    def test_all_hooks_off(self):
+        self.settings({"disableAllHooks": True}, "settings.local.json")
+        self.assertProblem("disableAllHooks")
+
+    def test_no_python3(self):
+        self.assertProblem("does not block a test command", PATH=str(self.tmp))
+
+    def test_rules_switched_off_are_shown(self):
+        code, out = self.doctor(KIT_GUARD_OFF="all")
+        self.assertEqual(code, 0)
+        self.assertIn("switched off with KIT_GUARD_OFF: all", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -12,6 +12,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -724,6 +725,89 @@ def cmd_status(args, cat):
     return 0
 
 
+def hook_commands(settings, event):
+    """(matcher, command) of every command hook for one event."""
+    hooks = settings.get("hooks") if isinstance(settings, dict) else None
+    groups = hooks.get(event) if isinstance(hooks, dict) else None
+    for group in groups if isinstance(groups, list) else []:
+        entries = group.get("hooks") if isinstance(group, dict) else None
+        for entry in entries if isinstance(entries, list) else []:
+            if isinstance(entry, dict) and isinstance(entry.get("command"), str):
+                yield str(group.get("matcher") or "*"), entry["command"]
+
+
+def matches(matcher, tool):
+    try:
+        return matcher == "*" or re.fullmatch(matcher, tool) is not None
+    except re.error:
+        return False
+
+
+def script_paths(command):
+    """Absolute paths of script files named in a hook command."""
+    for match in re.finditer(r'"([^"]+)"|\'([^\']+)\'|([^\s"\';|&()]+)', command):
+        path = os.path.expandvars(os.path.expanduser(next(g for g in match.groups() if g)))
+        if os.path.isabs(path) and path.endswith((".py", ".sh", ".js", ".mjs", ".cjs", ".ts")):
+            yield path
+
+
+def cmd_doctor(args, cat):
+    """Does the protection really work? Starts nothing but kit-guard.py."""
+    problems, notes, commands, off = [], [], [], os.environ.get("KIT_GUARD_OFF", "")
+    for name in ("settings.json", "settings.local.json"):
+        path = os.path.join(args.claude_dir, name)
+        try:
+            with open(path, encoding="utf-8") as fh:
+                settings = json.load(fh)
+            if not isinstance(settings, dict):
+                raise ValueError("not a JSON object")
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError, RecursionError) as exc:
+            problems.append("%s cannot be read: %s" % (name, exc))
+            continue
+        if settings.get("disableAllHooks"):
+            problems.append("%s switches all hooks off (disableAllHooks)" % name)
+        env = settings.get("env")
+        off = str(env["KIT_GUARD_OFF"]) if isinstance(env, dict) and "KIT_GUARD_OFF" in env else off
+        for event in settings["hooks"] if isinstance(settings.get("hooks"), dict) else ():
+            commands += [(event, matcher, command) for matcher, command in hook_commands(settings, event)]
+    for path in sorted({p for _, _, command in commands for p in script_paths(command)}):
+        if not os.path.isfile(path):
+            problems.append("a hook names a file that does not exist: %s" % path)
+    guards = [(m, p) for event, m, command in commands if event == "PreToolUse"
+              for p in script_paths(command) if os.path.basename(p) == "kit-guard.py"]
+    if not guards:
+        problems.append("kit-guard is not registered. Merge the \"hooks\" block from settings.example.json")
+    for tool in ("Bash", "Edit", "Write"):
+        if guards and not any(matches(m, tool) for m, _ in guards):
+            problems.append("kit-guard is not registered for %s" % tool)
+    for path in sorted({p for _, p in guards if os.path.isfile(p)}):
+        sample = {"tool_name": "Bash", "tool_input": {"command": "git commit --no-verify -m x"}}
+        env = {k: v for k, v in os.environ.items() if k != "KIT_GUARD_OFF"}
+        try:
+            code = subprocess.run(["python3", path], input=json.dumps(sample), env=env, text=True,
+                                  capture_output=True, timeout=10).returncode
+        except (OSError, subprocess.SubprocessError) as exc:
+            code = type(exc).__name__
+        if code != 2:
+            problems.append("kit-guard does not block a test command (result: %s). Is python3 installed?" % code)
+        with open(path, "rb") as mine, open(os.path.join(ROOT, "hooks", "kit-guard.py"), "rb") as kit:
+            if mine.read() != kit.read():
+                notes.append("your kit-guard differs from this kit's version. ./install.sh shows the difference")
+    if off.strip():
+        notes.append("switched off with KIT_GUARD_OFF: %s" % off)
+    for name in installed_names(args.claude_dir):
+        if inspect_target(args.claude_dir, name)[2]:
+            notes.append("skill %s was changed after installation" % name)
+    for text in problems:
+        say("PROBLEM " + text)
+    for text in notes:
+        say("note    " + text)
+    say("%d problem(s)." % len(problems) if problems else "OK: kit-guard is registered and blocks.")
+    return 1 if problems else 0
+
+
 def validate_catalog(cat):
     problems = []
     if cat.get("version") != 1:
@@ -834,6 +918,7 @@ def build_parser():
     p.add_argument("targets", nargs="*")
     p.add_argument("--yes", action="store_true")
     p.add_argument("--force", action="store_true", help="also update locally changed skills (backed up first)")
+    add("doctor", cmd_doctor, help="check that the guard hook is registered and works")
     add("verify-catalog", cmd_verify_catalog, help="maintainer check").add_argument("--offline", action="store_true")
     return parser
 

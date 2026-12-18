@@ -8,6 +8,12 @@ There is one principle underneath everything here, so learn it first.
 
 Every file Claude reads, every command it runs, every message you send lands in one finite context window. A fresh session in a mid-size repo can burn 20k+ tokens before you type anything. Past roughly 70–80% full, quality drops in a specific, recognizable way: Claude starts "forgetting" things you said earlier, re-reading files it already saw, and making more mistakes.
 
+To see how full it is, switch on the kit's [status line](../hooks/statusline.py) in `~/.claude/settings.json`. It turns yellow at 70% and red at 80%:
+
+```json
+"statusLine": { "type": "command", "command": "python3 \"$HOME/.claude/hooks/statusline.py\"" }
+```
+
 You can't stop the window from filling. You *can* decide what goes in and when to reset:
 
 - **`/clear` between unrelated tasks.** Finished the auth bug, now doing a CSS tweak? Clear first. Carrying the auth context into the CSS task only adds noise.
