@@ -1,6 +1,6 @@
 ---
 name: council
-description: "Use when the user faces a strategic decision without a clear single-domain answer and wants multi-perspective reasoning before committing. Activates a 5-role council (Visionär, Kritiker, Kreativer, Skeptiker, Logiker) that evaluates the question in parallel, surfaces disagreement, and produces a synthesis with one clear recommendation. Examples: 'should I build feature X?', 'pricing model A vs B?', 'go/no-go for launch?', 'plan 1 or plan 2?'. Trigger phrases: 'council', 'expert panel', '5 perspectives', 'multi-perspective', 'evaluate from multiple angles', 'think this through', 'strategic decision'. NOT for code/architecture (use a planning agent), legal questions (use legal-de), tax questions (use tax-de), or UI work (use a frontend skill). For pure brainstorming, use a normal prompt — council is for go/no-go decisions, not idea generation."
+description: "Use when the user faces a strategic decision without a clear single-domain answer and wants multi-perspective reasoning before committing. Activates a 5-role council (Visionär, Kritiker, Kreativer, Skeptiker, Logiker) that evaluates the question in parallel, surfaces disagreement, and produces a synthesis with one clear recommendation. Examples: 'pricing model A vs B?', 'go/no-go for launch?', 'plan 1 or plan 2?'. Trigger phrases: 'council', 'expert panel', '5 perspectives', 'multi-perspective', 'evaluate from multiple angles', 'think this through', 'strategic decision'. NOT for whether there is demand for an idea (use founder-check), code/architecture (use a planning agent), legal questions (use legal-de), tax questions (use tax-de), or UI work (use a frontend skill). For pure brainstorming, use a normal prompt — council is for go/no-go decisions, not idea generation."
 argument-hint: "<decision or question>"
 user-invocable: true
 ---
@@ -29,6 +29,16 @@ Each role has a fixed lens. Do NOT let them blur into each other — disagreemen
 4. **Skeptiker** — "What goes wrong? What does it cost if it fails?" Focus: downside, risk, hidden costs, opportunity cost, reversibility, blast radius. Bias: pessimistic, asks "and then what?" until something hurts.
 
 5. **Logiker** — "Does the math add up? Are the numbers right? Is the causal chain clean?" Focus: numbers, math, data, mechanism. Calls out hand-waving and unit errors. Bias: cold, quantitative, demands evidence.
+
+## Independent voices for decisions that are hard to undo
+
+By default you play all five roles yourself. That is fast, but every role has read the same conversation and leans the same way. If the decision is expensive or hard to reverse, or the user asks for independent voices, and subagents are available:
+
+1. Write down your own recommendation first.
+2. Start **Kritiker** and **Skeptiker** as two fresh subagents in parallel. Give each the question, the verified facts, its lens from above and a 4-sentence limit. Leave out the conversation, your recommendation and the user's preference.
+3. Use their answers in the output below. If they contradict your recommendation, either change it or name the reason in the Synthese.
+
+Say in one closing line whether the voices were independent.
 
 ## Output format
 

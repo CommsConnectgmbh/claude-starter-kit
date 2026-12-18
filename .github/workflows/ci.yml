@@ -25,8 +25,13 @@ jobs:
         run: bash scripts/check-paths.sh
       - name: Gemini launcher and privacy tests
         run: python3 -B -m unittest discover -s advanced/tests
+      - name: Guard hook and skill audit tests
+        run: |
+          python3 -B -m unittest discover -s hooks/tests
+          python3 -B -m unittest discover -s skills/skill-audit/tests
       - name: Verify the core skill installation
         run: |
+          set -o pipefail
           checkout="$PWD"
           test_home="$(mktemp -d)"
           trap 'rm -rf "$test_home"' EXIT
@@ -38,9 +43,14 @@ jobs:
           export PATH="$test_home/bin:$PATH"
           unset CLAUDE_DIR
           cd "$test_home"
-          "$checkout/install.sh" --yes </dev/null
+          "$checkout/install.sh" --yes </dev/null | tee first.log
+          grep -F "kit-guard works and is registered" first.log
           diff -r "$checkout/skills" "$HOME/.claude/skills"
           cmp "$checkout/settings.example.json" "$HOME/.claude/settings.json"
+          cmp "$checkout/hooks/kit-guard.py" "$HOME/.claude/hooks/kit-guard.py"
+          for agent in "$checkout"/agents/*.md; do
+            cmp "$agent" "$HOME/.claude/agents/$(basename "$agent")"
+          done
           test ! -e "$HOME/.claude/settings.local.json"
           test -z "$(ls -A "$HOME/Desktop")"
           # Repair an incomplete older installation with the same SKILL.md.
@@ -49,3 +59,24 @@ jobs:
           diff -r "$checkout/skills" "$HOME/.claude/skills"
           cmp "$checkout/templates/desktop-launchers/start-claude.command" "$HOME/Desktop/start-claude.command"
           test -x "$HOME/Desktop/start-claude.command"
+          # An existing settings.json must stay untouched.
+          printf '{"theme":"light"}\n' > "$HOME/.claude/settings.json"
+          # Own versions are saved, symlinked ones stay untouched.
+          echo "my reviewer" > "$HOME/.claude/agents/code-reviewer.md"
+          echo "my guard" > own-guard.py
+          ln -sf "$PWD/own-guard.py" "$HOME/.claude/hooks/kit-guard.py"
+          echo "my council" > own-council.md
+          ln -sf "$PWD/own-council.md" "$HOME/.claude/skills/council/SKILL.md"
+          "$checkout/install.sh" --yes </dev/null | tee second.log
+          grep -F "kit-guard is copied but not active" second.log
+          test "$(cat "$HOME/.claude/settings.json")" = '{"theme":"light"}'
+          grep -rqx "my reviewer" "$HOME/.claude/backups"
+          cmp "$checkout/agents/code-reviewer.md" "$HOME/.claude/agents/code-reviewer.md"
+          test "$(cat own-guard.py)" = "my guard"
+          test "$(cat own-council.md)" = "my council"
+          # A custom CLAUDE_DIR needs its own path in settings.json.
+          CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee third.log
+          grep -F "kit-guard is not active" third.log
+          python3 -c 'import sys; p=sys.argv[1]+"/settings.json"; s=open(p).read(); open(p,"w").write(s.replace("$HOME/.claude", sys.argv[1]))' "$PWD/custom"
+          CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee fourth.log
+          grep -F "kit-guard works and is registered" fourth.log
