@@ -54,4 +54,4 @@ Verdict: no blocking findings | fix before merge
 
 Sort by severity. Critical and high findings mean "fix before merge". Leave out praise and summaries of what the code does.
 
-The evidence rules are adapted from the MIT-licensed `code-reviewer` agent in [ECC](https://github.com/affaan-m/ecc). Source and license: `agents/QUELLE-code-reviewer.txt` in claude-starter-kit.
+The evidence rules are adapted from the `code-reviewer` agent in [ECC](https://github.com/affaan-m/ecc), Copyright (c) 2026 Affaan Mustafa, MIT License. Source and license: `agents/QUELLE-code-reviewer.txt` in claude-starter-kit.
