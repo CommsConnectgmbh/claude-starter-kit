@@ -21,6 +21,10 @@ Only for one project? Go to the project folder and adjust the path to this kit:
 python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
+Add `.claude/cache/` and `.claude/backups/` to the project's `.gitignore`. The cache holds the downloaded archives, and you can delete it at any time.
+
+If an author deletes a project or a commit, the skills from it can no longer be installed. Skills you already have keep working.
+
 Start a new Claude Code session afterwards. You need `python3` (3.9 or newer) and internet access. Tested on macOS, in CI on Linux, not on Windows.
 
 **How many?** Every installed skill adds its name and description to every session. The line "description characters" in `kit.py list` shows how much. Take the topics you work on, and put packs that only one project needs into that project with `--claude-dir ./.claude`.
@@ -297,7 +301,7 @@ Audit your own code, pipelines, dependencies and skills. 3,519 description chara
 | `agentic-actions-auditor` | Audits GitHub workflows that run AI agents for ways attackers could steer them. | Fetches remote reusable workflows with gh api, also in local audits. Owner, repo and ref can come from the audited workflow files. | [trailofbits](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/agentic-actions-auditor/skills/agentic-actions-auditor) |
 | `cvss-scoring` | Turns a vulnerability description into a CVSS v4.0 vector string. |  | [trailofbits](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/cvss-scoring/skills/cvss-scoring) |
 | `fp-check` | Verifies whether a suspected security bug is real and documents the evidence. | May build and run proof-of-concept code, so use a sandbox. Deep checks delegate to the plugin's agents, which are not included, nor are its completeness hooks. | [trailofbits](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/fp-check/skills/fp-check) |
-| `gha-security-review` | Reviews GitHub Actions workflows for flaws an outside attacker could exploit. | Reports only flaws that outsiders without write access can exploit. It does not flag official actions/* and github/* actions on version tags. | [getsentry](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/gha-security-review) |
+| `gha-security-review` | Reviews GitHub Actions workflows for flaws an outside attacker could exploit. | Reports only flaws that outsiders without write access can exploit. It does not flag official actions from the actions and github accounts on version tags. | [getsentry](https://github.com/getsentry/skills/tree/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/gha-security-review) |
 | `security-audit` | Runs structured security audits or diff reviews of a codebase with reviewer subagents. | Full audits can start 50+ subagents after you approve. The optional agent runner passes your whole shell environment to the agent CLI, so use a container. | [cloudflare](https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit) |
 | `semgrep` | Runs a Semgrep scan with chosen rulesets and merges the results into SARIF. | After you approve the plan, clones the third-party rule repositories that match your languages, at their latest version, and loads rules from the Semgrep registry. | [trailofbits](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/static-analysis/skills/semgrep) |
 | `semgrep-rule-creator` | Helps write and test custom Semgrep rules. | Has the agent fetch seven Semgrep and Trail of Bits docs from GitHub main branches on every run. | [trailofbits](https://github.com/trailofbits/skills/tree/c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5/plugins/semgrep-rule-creator/skills/semgrep-rule-creator) |

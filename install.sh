@@ -26,7 +26,7 @@ set -euo pipefail
 CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"; CLAUDE_DIR="${CLAUDE_DIR%/}"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-ASSUME_YES=""; WITH_PRO=""; NO_AGENTS=""; WITH_LAUNCHER=""; PACKS=""
+ASSUME_YES=""; WITH_PRO=""; NO_AGENTS=""; WITH_LAUNCHER=""; PACKS=""; PACKS_GIVEN=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --yes|-y)        ASSUME_YES=1 ;;
@@ -34,12 +34,16 @@ while [[ $# -gt 0 ]]; do
     --no-agents)     NO_AGENTS=1 ;;
     --with-launcher) WITH_LAUNCHER=1 ;;
     --packs)         [[ $# -ge 2 && "$2" != -* ]] || { echo "--packs needs a list, e.g. --packs design,web" >&2; exit 2; }
-                     PACKS="$2"; shift ;;
-    --packs=*)       PACKS="${1#--packs=}" ;;
+                     PACKS="$2"; PACKS_GIVEN=1; shift ;;
+    --packs=*)       PACKS="${1#--packs=}"; PACKS_GIVEN=1 ;;
     *)               echo "Unknown option: $1" >&2; exit 2 ;;
   esac
   shift
 done
+# Checked here, before anything is written.
+if [[ -n "$PACKS_GIVEN" && -z "${PACKS//[, ]/}" ]]; then
+  echo "--packs needs a list, e.g. --packs design,web" >&2; exit 2
+fi
 
 if [[ -t 1 ]]; then
   GREEN=$'\033[0;32m'; CYAN=$'\033[0;36m'; YELLOW=$'\033[0;33m'; BOLD=$'\033[1m'; RESET=$'\033[0m'

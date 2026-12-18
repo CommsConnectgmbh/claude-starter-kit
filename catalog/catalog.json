@@ -2503,7 +2503,7 @@
    "files": 10,
    "description_chars": 363,
    "summary": "Reviews GitHub Actions workflows for flaws an outside attacker could exploit.",
-   "note": "Reports only flaws that outsiders without write access can exploit. It does not flag official actions/* and github/* actions on version tags.",
+   "note": "Reports only flaws that outsiders without write access can exploit. It does not flag official actions from the actions and github accounts on version tags.",
    "requires": []
   },
   {

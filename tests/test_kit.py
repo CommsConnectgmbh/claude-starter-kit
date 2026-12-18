@@ -708,6 +708,28 @@ class Review(KitCase):
         self.assertNotIn("replaces", beta_line)
 
 
+class Junk(KitCase):
+    def test_source_with_cache_files_is_reported(self):
+        files = dict(self.alpha, **{"skills/alpha/__pycache__/x.pyc": b"x"})
+        self.make_archive(dict(self.upstream, **files))
+        self.cat["skills"][0] = self.entry("alpha", "core", files)
+        with tempfile.TemporaryDirectory() as tmp:  # the strict hash, as a maintainer could enter it
+            for rel, data in files.items():
+                path = Path(tmp, rel[len("skills/alpha/"):])
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+            self.cat["skills"][0]["sha256"] = kit.tree_hash(tmp)
+        self.write_catalog()
+        r = self.kit("verify-catalog")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("alpha: contains cache files", r.stderr)
+
+    def test_broken_archive_base_gives_one_clear_line(self):
+        with mock.patch.dict(os.environ, KIT_ARCHIVE_BASE="http://[broken"):
+            with self.assertRaisesRegex(kit.KitError, "must be file://"):
+                kit.archive_url({"repo": "a/b", "commit": COMMIT})
+
+
 class Doctor(KitCase):
     def setUp(self):
         super().setUp()

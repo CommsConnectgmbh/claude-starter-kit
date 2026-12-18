@@ -218,7 +218,7 @@ def archive_url(src):
             host, userinfo = parts.hostname, "@" in parts.netloc
             parts.port
         except ValueError:
-            host, userinfo = None, True
+            raise KitError("KIT_ARCHIVE_BASE must be file:// or http://127.0.0.1")
         if not (parts.scheme == "file" or (parts.scheme == "http" and host == "127.0.0.1" and not userinfo)):
             raise KitError("KIT_ARCHIVE_BASE must be file:// or http://127.0.0.1")
         base = override.rstrip("/")
@@ -905,6 +905,8 @@ def cmd_verify_catalog(args, cat):
                     continue
                 try:
                     folder = stage_skill(cat, fetcher, s, os.path.join(stage, s["name"]))
+                    if tree_hash(folder) != tree_hash(folder, True):  # status would call it changed
+                        problems.append("%s: contains cache files such as __pycache__" % s["name"])
                     if count_files(folder) != s["files"]:
                         problems.append("%s: %d files, catalogue says %d" % (s["name"], count_files(folder), s["files"]))
                 except Exception as exc:
