@@ -3,7 +3,34 @@
 
   "permissions": {
     "_comment_mode": "Options: 'default' (ask every time), 'acceptEdits' (auto-allow file edits), 'plan' (read-only), 'bypassPermissions' (auto-allow everything — convenient but risky outside a trusted environment)",
-    "defaultMode": "default"
+    "defaultMode": "default",
+    "_comment_deny": "Stops Claude from reading common secret files, in any folder (// means the whole disk). .env.example stays readable. A script Claude runs can still open these files, so this is no sandbox.",
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.local)",
+      "Read(//**/.env.*.local)",
+      "Read(//**/.env.development)",
+      "Read(//**/.env.staging)",
+      "Read(//**/.env.production)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)"
+    ]
+  },
+
+  "_comment_hooks": "kit-guard stops skipped git hooks, plain force pushes, commands that would delete uncommitted work, downloads piped into a shell and edits to existing linter configs. Switch off single rules with KIT_GUARD_OFF, see docs/13-guardrails-and-review.md. The file test matters: python3 exits with 2 for a missing script, and 2 means block.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f \"$HOME/.claude/hooks/kit-guard.py\" ] || python3 \"$HOME/.claude/hooks/kit-guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   },
 
   "theme": "dark",

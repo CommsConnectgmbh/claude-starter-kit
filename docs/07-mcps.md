@@ -17,7 +17,7 @@ single `claude mcp add` away and authenticates on first use.
 | [Supabase](https://supabase.com) | `claude mcp add --transport http supabase https://mcp.supabase.com/mcp` | Inspect schema, run SQL, read logs — invaluable if your stack is Supabase. |
 
 All three are hosted by the vendor — no proxy, no API key in a file, OAuth on first call.
-Add the ones that match your stack, skip the rest.
+Add the ones that match your stack, skip the rest. An MCP server should do something the command-line tool cannot: for GitHub, `gh` is usually enough.
 
 ## Sentry: pair it with self-heal
 

@@ -11,6 +11,7 @@ Thanks for taking a look. This kit grows through additions drawn from real work.
 - A skill is a folder under `skills/<name>/` containing a `SKILL.md`. Use the existing skills as examples.
 - An agent is a single `.md` file under `agents/` with frontmatter (`name`, `description`, `tools`).
 - Use English by default, write plainly, and do not invent facts. Domain agents for law or tax must require sources and include a disclaimer.
+- Show that it helps. Run the task without the skill first, then with it. Drop test cases that already pass without it, and make sure your check rejects a wrong answer. Say how many runs you made.
 - Keep changes additive: only rework existing material when necessary.
 
 ## Before opening a PR
