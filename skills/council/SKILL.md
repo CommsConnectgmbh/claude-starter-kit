@@ -30,6 +30,16 @@ Each role has a fixed lens. Do NOT let them blur into each other — disagreemen
 
 5. **Logiker** — "Does the math add up? Are the numbers right? Is the causal chain clean?" Focus: numbers, math, data, mechanism. Calls out hand-waving and unit errors. Bias: cold, quantitative, demands evidence.
 
+## Independent voices for decisions that are hard to undo
+
+By default you play all five roles yourself. That is fast, but every role has read the same conversation and leans the same way. If the decision is expensive or hard to reverse, or the user asks for independent voices, and subagents are available:
+
+1. Write down your own recommendation first.
+2. Start **Kritiker** and **Skeptiker** as two fresh subagents in parallel. Give each the question, the verified facts, its lens from above and a 4-sentence limit. Leave out the conversation, your recommendation and the user's preference.
+3. Use their answers in the output below. If they contradict your recommendation, either change it or name the reason in the Synthese.
+
+Say in one closing line whether the voices were independent.
+
 ## Output format
 
 Strict structure. No prose intro, no filler. **Respond entirely in the user's language — including every section heading.** German if they wrote German, English if they wrote English. The template below shows the German headings; in English use their equivalents: Decision · Visionary · Critic · Creative · Skeptic · Logician · Conflict · Synthesis · Recommendation · What would flip this recommendation. Never mix languages within one answer.

@@ -42,12 +42,12 @@ Dann öffne `CLAUDE.md` und fülle die Lücken (5 Minuten). Spar dir das in Zuku
 
 ```bash
 cd claude-starter-kit
-./install.sh            # interaktiv — zeigt Diffs bevor was überschrieben wird
+./install.sh            # interaktiv — zeigt Diffs und sichert deine Fassung vor dem Überschreiben
 # oder komplett ohne Rückfragen:
 ./install.sh --yes
 ```
 
-Der Installer richtet alle unten aufgeführten Core-Skills ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert.
+Der Installer richtet alle unten aufgeführten Core-Skills, den Agent `code-reviewer` und den Hook `kit-guard` ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert. Hast du schon eine, bleibt sie unverändert und der Hook ist erst aktiv, wenn du [zwei Blöcke übernimmst](docs/12-guardrails-and-review.md#the-guard-hook).
 
 | Skill | Wofür |
 |---|---|
@@ -67,6 +67,18 @@ Der Installer richtet alle unten aufgeführten Core-Skills ein. Mit `--no-agents
 | [property-based-testing](skills/property-based-testing/SKILL.md) | Eigenschaftstests entwerfen, prüfen und Fehler eingrenzen. |
 | [design-regeln](skills/design-regeln/SKILL.md) | Navigation, Oberflächentexte sowie Lade-, Leer- und Fehlerzustände prüfen. |
 | [ki-floskeln-de](skills/ki-floskeln-de/SKILL.md) | Wiederkehrende Floskeln und austauschbare Formulierungen in deutschen Texten finden. |
+| [skill-audit](skills/skill-audit/SKILL.md) | Messen, wie viel Text deine Skills in jede Sitzung bringen, Fehler und Überschneidungen finden, Skills einzeln stilllegen. |
+
+**Schutz und Prüfung**
+
+| Baustein | Wofür |
+|---|---|
+| Hook [`kit-guard`](hooks/kit-guard.py) | Stoppt übersprungene Git-Hooks, einfache Force-Pushes, `curl … \| bash` und Änderungen an einer vorhandenen Linter-Konfiguration. |
+| Sperrregeln in [`settings.example.json`](settings.example.json) | Verhindern, dass Claude `.env`-Dateien, `~/.ssh` und `~/.aws` mit seinen Dateiwerkzeugen liest. |
+| Agent [`code-reviewer`](agents/code-reviewer.md) | Prüft eine fertige Änderung mit frischem Kontext. Meldet einen Fehler nur mit Zeile, Auslöser und fehlender Absicherung. |
+| [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Kurze Arbeitsregeln für alle Projekte: erst suchen, dann bauen, mit Beleg delegieren, vor „fertig“ prüfen. |
+
+Funktionsweise und Abschalten: [Anleitung zu Schutz und Prüfung](docs/12-guardrails-and-review.md) (englisch). Warum das Kit so klein bleibt: [Vergleich mit ECC](docs/13-kit-vs-ecc.md) (englisch).
 
 Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so sieht das aus ([GIF oben](#claude-starter-kit), [wie es entsteht](assets/council-demo/)).
 
@@ -133,6 +145,8 @@ Hat dir das einen Nachmittag Doku-Wühlen gespart? Ein ⭐ hilft anderen im DACH
 | [`docs/08-third-party-accounts.md`](docs/08-third-party-accounts.md) | **Welche Drittanbieter-Accounts du wofür brauchst** — Sign-up-Links, Free-Tier-Status, was das Kit minimal vs erweitert braucht |
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO mit einer Mess-Engine** — das `claude-seo`-Plugin sauber installieren (`/seo audit <url>`), die Python-Deps-Falle auf macOS umgehen, und welche Fixes wirklich Rankings bewegen |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token-Effizienz — was wirklich hilft, was Hype ist** — warum `CLAUDE.md` der echte Hebel ist, und wie du jedes „70× weniger Tokens"-Tool in 10 Minuten am eigenen Repo misst statt es zu glauben |
+| [`docs/12-guardrails-and-review.md`](docs/12-guardrails-and-review.md) | **Schutz, unabhängige Prüfung, Skill-Audit** (englisch): was der Hook stoppt, wie du Regeln abschaltest, wie du den Prüf-Agent beauftragst |
+| [`docs/13-kit-vs-ecc.md`](docs/13-kit-vs-ecc.md) | **Dieses Kit neben ECC** (englisch): was wer besser macht, was wir übernommen und was wir weggelassen haben |
 | [Erweitertes Setup](docs/11-advanced-setup.de.md) | Optionale Modellrollen mit Claude, Codex, Gemini und Ollama, Preise und Datengrenzen, Gemini-Programmierung im abgesicherten Worktree und ein Einstieg mit Claude Pro allein. |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Echte deutsche Recht- und Steuer-Recherche-Agenten** als Praxis-Beispiel wie ein Domain-Agent aufgebaut wird (Quellenpflicht, Disclaimer, Workflow) |
 | [`templates/memory/`](templates/memory/) | Beispiel wie Memory-Einträge aussehen sollten |
@@ -249,6 +263,8 @@ Für das Starter-Kit gilt die [MIT-Lizenz](LICENSE). Diese Skills stehen unter C
 
 - [`property-based-testing`](skills/property-based-testing/LICENSE), bearbeitet nach Trail of Bits. [Herkunft und Änderungen](skills/property-based-testing/QUELLE.txt)
 - [`ki-floskeln-de`](skills/ki-floskeln-de/LICENSE), bearbeitet nach `humanizer-de` und Beiträgen aus Wikipedia. [Namensnennung und Änderungen](skills/ki-floskeln-de/QUELLE.txt)
+
+Die Beweisregeln in `code-reviewer` sind nach ECC (MIT) bearbeitet. [Herkunft und Änderungen](agents/QUELLE-code-reviewer.txt).
 
 Die mitgelieferten MIT-Skills behalten ihre Lizenzhinweise. [`unlazy` von Leonxlnx](skills/unlazy/QUELLE.txt), [`grill` nach Matt Pocock](skills/grill/QUELLE.txt) und [`web-design-guidelines` nach Vercel Labs](skills/web-design-guidelines/QUELLE.txt).
 

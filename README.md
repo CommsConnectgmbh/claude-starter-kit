@@ -40,12 +40,12 @@ Then open `CLAUDE.md` and fill in the blanks (5 minutes). Saves you from repeati
 
 ```bash
 cd claude-starter-kit
-./install.sh            # interactive — shows diffs before anything is overwritten
+./install.sh            # interactive — shows diffs and saves your version before overwriting
 # or fully non-interactive:
 ./install.sh --yes
 ```
 
-This installs all core skills listed below. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists.
+This installs all core skills listed below, the `code-reviewer` agent and the `kit-guard` hook. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists. If you already have one, it stays untouched and the hook stays off until you [merge two blocks](docs/12-guardrails-and-review.md#the-guard-hook).
 
 | Skill | For what |
 |---|---|
@@ -65,6 +65,18 @@ This installs all core skills listed below. Use `--no-agents` to skip the German
 | [property-based-testing](skills/property-based-testing/SKILL.md) | Design, review, and debug property-based tests. |
 | [design-regeln](skills/design-regeln/SKILL.md) | Review navigation, interface copy, and loading, empty, and error states. |
 | [ki-floskeln-de](skills/ki-floskeln-de/SKILL.md) | Spot recurring filler and generic phrasing in German prose. |
+| [skill-audit](skills/skill-audit/SKILL.md) | Measure what your installed skills cost per session, find faults and overlaps, retire skills one by one. |
+
+**Guardrails and review**
+
+| Part | For what |
+|---|---|
+| [`kit-guard`](hooks/kit-guard.py) hook | Stops skipped git hooks, plain force pushes, `curl … \| bash` and edits to an existing linter config. |
+| Deny rules in [`settings.example.json`](settings.example.json) | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools. |
+| [`code-reviewer`](agents/code-reviewer.md) agent | Reviews a finished change with fresh context. Reports a defect only with line, trigger and missing safeguard. |
+| [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Short working rules for all projects: search before building, delegate with evidence, verify before "done". |
+
+How they work and how to switch them off: [guardrails guide](docs/12-guardrails-and-review.md). Why the kit stays this small: [comparison with ECC](docs/13-kit-vs-ecc.md).
 
 Try it: type `/council Should I ship my half-built feature to ten users now, or finish it first?` in Claude Code — this is what it looks like ([GIF above](#claude-starter-kit), [how it's made](assets/council-demo/)).
 
@@ -134,6 +146,8 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO with a measuring engine** — install the `claude-seo` plugin cleanly (`/seo audit <url>`), dodge the macOS Python-deps trap, and which fixes actually move rankings |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token efficiency — what actually helps, what's hype** — why `CLAUDE.md` is the real lever, and how to measure any "70× fewer tokens" tool against your own repo in ten minutes instead of believing the benchmark |
 | [Advanced setup](docs/11-advanced-setup.md) | Optional model roles for Claude, Codex, Gemini and Ollama, pricing and data boundaries, protected Gemini coding in a worktree and a Claude Pro-only starting point. |
+| [`docs/12-guardrails-and-review.md`](docs/12-guardrails-and-review.md) | **Guardrails, independent review, skill audit** — what the hook stops, how to switch rules off, how to brief the review agent |
+| [`docs/13-kit-vs-ecc.md`](docs/13-kit-vs-ecc.md) | **This kit next to ECC** — what each does better, what we took over and what we left out |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Real German legal & tax research agents** as a worked example of how a domain agent is built (source discipline, disclaimer, workflow) |
 | [`templates/memory/`](templates/memory/) | Example of what memory entries should look like |
 | [`templates/desktop-launchers/`](templates/desktop-launchers/) | **Double-click launchers** for Mac (`.command`) + Windows (`.bat`) — Claude straight in skip-permissions mode |
@@ -249,6 +263,8 @@ The starter kit is [MIT-licensed](LICENSE), with these CC BY-SA 4.0 exceptions:
 
 - [`property-based-testing`](skills/property-based-testing/LICENSE), adapted from Trail of Bits. [Source and changes](skills/property-based-testing/QUELLE.txt)
 - [`ki-floskeln-de`](skills/ki-floskeln-de/LICENSE), adapted from `humanizer-de` and Wikipedia contributor material. [Attribution and changes](skills/ki-floskeln-de/QUELLE.txt)
+
+The evidence rules in `code-reviewer` are adapted from ECC (MIT). [Source and changes](agents/QUELLE-code-reviewer.txt).
 
 Bundled MIT skills retain their own notices. [`unlazy` by Leonxlnx](skills/unlazy/QUELLE.txt), [`grill` adapted from Matt Pocock](skills/grill/QUELLE.txt), and [`web-design-guidelines` adapted from Vercel Labs](skills/web-design-guidelines/QUELLE.txt).
 

@@ -1,0 +1,65 @@
+# Guardrails, independent review and skill audit
+
+Instructions in `CLAUDE.md` are requests. Claude usually follows them, and sometimes it does not. For the few things that must not happen, the kit uses mechanisms that run outside the model.
+
+| Layer | What it does | File |
+|---|---|---|
+| Deny rules | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools | [`settings.example.json`](../settings.example.json) |
+| Guard hook | Checks a command or edit before it runs | [`hooks/kit-guard.py`](../hooks/kit-guard.py) |
+| Review agent | Looks at a finished change with fresh context | [`agents/code-reviewer.md`](../agents/code-reviewer.md) |
+| Skill audit | Shows what your skills cost and where they overlap | [`skills/skill-audit`](../skills/skill-audit/SKILL.md) |
+
+None of this is a sandbox. A determined or manipulated agent can get around it, for example through a script. For untrusted code use a container or a separate machine.
+
+## The guard hook
+
+| Rule | Stops | Why |
+|---|---|---|
+| `no-verify` | `git commit --no-verify`, `git commit -n`, `git -c core.hooksPath=…`, setting `core.hooksPath` to an absolute path such as `/dev/null` | The check fails, so the agent skips the check |
+| `force-push` | `git push --force`, `-f`, `+branch` | Overwrites work on the remote. `--force-with-lease` stays allowed |
+| `pipe-to-shell` | `curl … \| bash`, `bash -c "$(curl …)"`, `bash <(curl …)` | Runs code nobody has read |
+| `linter-config` | Edits to an existing ESLint, Prettier, Biome, Ruff or similar config | Makes the error disappear and leaves the code as it was. Creating a new config is allowed |
+
+When a rule stops something, Claude sees the reason and what to do instead.
+
+**Switch it on.** A fresh install does this for you. If you already had a `settings.json`, the installer copies the hook and leaves your settings alone. Merge the `hooks` and `deny` blocks from [`settings.example.json`](../settings.example.json) yourself, then start a new session.
+
+**Switch a rule off.** You changed a linter config on purpose? Start Claude with the rule disabled:
+
+```bash
+KIT_GUARD_OFF=linter-config claude        # comma-separated, or "all"
+```
+
+**Check that it works:**
+
+```bash
+echo '{"tool_name":"Bash","tool_input":{"command":"git commit --no-verify -m x"}}' \
+  | python3 ~/.claude/hooks/kit-guard.py; echo "exit $?"
+```
+
+Expected: a reason and `exit 2`.
+
+The hook needs `python3`. Without it, nothing is blocked. The installer tests this and tells you. The kit is tested on macOS and Linux; the hook is untested on Windows.
+
+## The review agent
+
+The session that wrote the code has already convinced itself that the code is right. A subagent starts without that history.
+
+```
+Use the code-reviewer agent on the uncommitted changes.
+Task was: login must survive an expired session token.
+```
+
+Give it the task and the diff, and leave out your own opinion of the result. The agent reports a defect only if it can name the line, the trigger and the missing safeguard. "No findings" is a valid answer. To work through the findings, use the [`review-feedback`](../skills/review-feedback/SKILL.md) skill, which checks every finding against the code first.
+
+Claude Code also ships `/code-review`. Use that for a quick pass on a diff. The agent is for a review against the task, with a fixed standard of proof.
+
+## The skill audit
+
+Installed skills put their name and description in front of Claude in each session, except those marked `disable-model-invocation: true`. Type `/skill-audit`, or run the script directly:
+
+```bash
+python3 ~/.claude/skills/skill-audit/scripts/skill_audit.py
+```
+
+You get the number of skills, the total length of all descriptions, faults and overlapping pairs. The script only reads. Retiring a skill is a separate step that needs your yes for each one.
