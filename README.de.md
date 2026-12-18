@@ -14,7 +14,7 @@ Das ist das Fundament, mit dem ein einzelner Gründer neben seinem Hauptjob 12 e
 
 ![/council in Aktion — Claude spielt fünf Perspektiven auf eine Entscheidung durch und gibt eine klare Empfehlung](assets/council-demo.gif)
 
-*Eins der enthaltenen Skills: `/council` spielt fünf Perspektiven auf eine Entscheidung durch und gibt eine klare Empfehlung — echte Aufnahme.*
+*Einer der enthaltenen Skills: `/council` spielt fünf Perspektiven auf eine Entscheidung durch und gibt eine klare Empfehlung — echte Aufnahme.*
 
 ---
 
@@ -34,20 +34,20 @@ cd dein-projekt
 cp ../claude-starter-kit/templates/CLAUDE.example.md CLAUDE.md
 ```
 
-Dann öffne `CLAUDE.md` und fülle die Lücken (5 Minuten). Spar dir das in Zukunft, in jeder Conversation zu wiederholen.
+Dann öffne `CLAUDE.md` und fülle die Lücken (5 Minuten). So musst du es nicht in jedem Gespräch wiederholen.
 
 ---
 
 ## 2. Die Core-Skills installieren (ein Befehl)
 
 ```bash
-cd claude-starter-kit
-./install.sh            # interaktiv — zeigt Diffs bevor was überschrieben wird
+cd ../claude-starter-kit
+./install.sh            # interaktiv — zeigt Diffs und sichert deine Fassung vor dem Überschreiben
 # oder komplett ohne Rückfragen:
 ./install.sh --yes
 ```
 
-Der Installer richtet alle unten aufgeführten Core-Skills ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert.
+Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Hook `kit-guard` ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert. Hast du schon eine, bleibt sie unverändert und der Hook ist erst aktiv, wenn du [zwei Blöcke übernimmst](docs/13-guardrails-and-review.md#the-guard-hook).
 
 | Skill | Wofür |
 |---|---|
@@ -67,6 +67,75 @@ Der Installer richtet alle unten aufgeführten Core-Skills ein. Mit `--no-agents
 | [property-based-testing](skills/property-based-testing/SKILL.md) | Eigenschaftstests entwerfen, prüfen und Fehler eingrenzen. |
 | [design-regeln](skills/design-regeln/SKILL.md) | Navigation, Oberflächentexte sowie Lade-, Leer- und Fehlerzustände prüfen. |
 | [ki-floskeln-de](skills/ki-floskeln-de/SKILL.md) | Wiederkehrende Floskeln und austauschbare Formulierungen in deutschen Texten finden. |
+| [skill-audit](skills/skill-audit/SKILL.md) | Messen, wie viel Text deine Skills in jede Sitzung bringen, Fehler und Überschneidungen finden, Skills einzeln stilllegen. |
+| [setup-check](skills/setup-check/SKILL.md) | Berechtigungen, Hooks, MCP-Server, Agents und `CLAUDE.md` auf Risiken und Ballast prüfen. |
+| [ship](skills/ship/SKILL.md) | Eine fertige Änderung mit Belegen bis zum geprüften Pull Request bringen. Gemergt wird nur auf deine Ansage. |
+| [founder-check](skills/founder-check/SKILL.md) | Vor dem Bauen Nachfrage, Fokus und wahrscheinliche Gründe fürs Scheitern prüfen. |
+| [handoff](skills/handoff/SKILL.md) | Den Stand so aufschreiben, dass eine frische Sitzung weitermachen kann. |
+
+**Agents** arbeiten in einem eigenen Kontext. Protokolle und Zwischenstände bleiben so aus deinem Gespräch.
+
+| Agent | Wofür |
+|---|---|
+| [`code-reviewer`](agents/code-reviewer.md) | Prüft eine fertige Änderung. Meldet einen Fehler nur mit Zeile, Auslöser und fehlender Absicherung. |
+| [`security-reviewer`](agents/security-reviewer.md) | Sucht ausnutzbare Lücken, bevor Anmeldung, Zahlung, Uploads oder Webhooks live gehen. |
+| [`database-reviewer`](agents/database-reviewer.md) | Prüft Migrationen, Abfragen und Zugriffsregeln, bevor sie echte Daten treffen. |
+| [`test-reviewer`](agents/test-reviewer.md) | Fragt, ob die Tests einen Fehler wirklich finden würden. |
+| [`plan-critic`](agents/plan-critic.md) | Greift einen Plan an, bevor Code entsteht. |
+| [`bug-hunter`](agents/bug-hunter.md) | Findet die Ursache eines Fehlers, belegt sie und liefert eine kleine Nachstellung. |
+| [`build-fixer`](agents/build-fixer.md) | Bringt einen kaputten Build mit der kleinsten Änderung wieder zum Laufen. |
+| [`simplifier`](agents/simplifier.md) | Schlägt vor, wie funktionierender Code kleiner und klarer wird. |
+| [`researcher`](agents/researcher.md) | Beantwortet eine offene Frage mit Quellen. |
+| [`app-tester`](agents/app-tester.md) | Benutzt deine laufende App wie ein Mensch und meldet, was nicht funktioniert. |
+| [`fact-checker`](agents/fact-checker.md) | Prüft jede Behauptung in einem Text gegen echte Quellen. |
+| [`docs-checker`](agents/docs-checker.md) | Vergleicht README und Doku mit dem, was der Code tut. |
+| [`release-checker`](agents/release-checker.md) | Entscheidet mit Belegen, ob der Stand veröffentlicht werden kann. |
+| [`legal-de`](agents/legal-de.md), [`tax-de`](agents/tax-de.md) | Deutsche Rechts- und Steuerrecherche mit Quellen. |
+
+**Schutz**
+
+| Baustein | Wofür |
+|---|---|
+| Hook [`kit-guard`](hooks/kit-guard.py) | Stoppt übersprungene Git-Hooks, einfache Force-Pushes, Git-Befehle, die noch nicht committete Arbeit löschen würden, `curl … \| bash` und Änderungen an einer vorhandenen Linter-Konfiguration. |
+| Hook [`stop-check`](hooks/stop-check.py) | Startet deine Typprüfung oder Tests, bevor Claude „fertig“ sagt. Du schaltest ihn pro Projekt ein. |
+| Git-Hook [`pre-commit`](templates/git-hooks/pre-commit) | Stoppt einen Commit, der einen Schlüssel oder eine `.env`-Datei enthält. Du kopierst ihn in ein Projekt. |
+| [`statusline`](hooks/statusline.py) | Zeigt Ordner, Branch, Modell und wie voll der Kontext ist. Du schaltest sie ein. |
+| `python3 kit.py doctor` | Prüft, ob der Schutz eingetragen ist und wirklich sperrt. |
+| Sperrregeln in [`settings.example.json`](settings.example.json) | Verhindern, dass Claude `.env`-Dateien, `~/.ssh` und `~/.aws` mit seinen Dateiwerkzeugen liest. |
+| [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Kurze Arbeitsregeln für alle Projekte: erst suchen, dann bauen, mit Beleg delegieren, vor „fertig“ prüfen. |
+
+Funktionsweise und Abschalten: [Anleitung zu Schutz und Prüfung](docs/13-guardrails-and-review.md) (englisch). Der Vergleich: [dieses Kit neben ECC](docs/14-kit-vs-ecc.md) (englisch).
+
+### Weitere Skills nach Thema
+
+Der Kern bleibt absichtlich klein. Dazu liegen 197 geprüfte Skills aus 17 Open-Source-Projekten in Paketen bereit:
+
+| Paket | Skills | Wofür |
+|---|---|---|
+| `engineering` | 26 | Planen, entwerfen, aufteilen und größere Änderungen abschließen |
+| `web` | 8 | React, Angular, Vue, Nuxt, Vite, Übersetzungen und Tempo |
+| `backend-data` | 11 | Postgres, MySQL, Prisma, Migrationen, Betrieb |
+| `languages` | 13 | Go, Rust, Kotlin, C++, Rails, Django, TypeScript |
+| `mobile` | 27 | Expo, React Native, Swift, Flutter, App-Stores |
+| `design` | 15 | Feinschliff, Animation, Grafiken |
+| `marketing` | 36 | SEO, Texte, Kampagnen, Preise, Launch |
+| `sales` | 29 | Recherche, Ansprache, Deal-Prüfung, Forecast |
+| `business` | 12 | Verträge, Einstellung, Kundensuche, Support, Marktrecherche |
+| `security` | 9 | Eigenen Code, Pipelines und Abhängigkeiten prüfen |
+| `cloudflare-stack` | 7 | Workers, Durable Objects, E-Mail |
+| `payments` | 4 | Stripe |
+
+```bash
+python3 kit.py list design               # Inhalt eines Pakets
+python3 kit.py info gestures             # Herkunft, Lizenz, was du vorher wissen solltest
+python3 kit.py install design            # ganzes Paket oder einzelne Skills mit Namen
+python3 kit.py status                    # außerdem: update, remove
+
+# nur für ein Projekt: im Projektordner ausführen
+python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
+```
+
+Jeder Skill kommt aus seinem Originalprojekt mit festem Stand und wird nur installiert, wenn die Prüfsumme stimmt. Nimm nur die Pakete, die du brauchst: Jeder installierte Skill bringt seine Beschreibung in jede Sitzung mit. Auswahl und vollständige Liste: [Skill-Pakete](docs/15-skill-packs.md) (englisch).
 
 Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so sieht das aus ([GIF oben](#claude-starter-kit), [wie es entsteht](assets/council-demo/)).
 
@@ -133,13 +202,17 @@ Hat dir das einen Nachmittag Doku-Wühlen gespart? Ein ⭐ hilft anderen im DACH
 | [`docs/08-third-party-accounts.md`](docs/08-third-party-accounts.md) | **Welche Drittanbieter-Accounts du wofür brauchst** — Sign-up-Links, Free-Tier-Status, was das Kit minimal vs erweitert braucht |
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO mit einer Mess-Engine** — das `claude-seo`-Plugin sauber installieren (`/seo audit <url>`), die Python-Deps-Falle auf macOS umgehen, und welche Fixes wirklich Rankings bewegen |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token-Effizienz — was wirklich hilft, was Hype ist** — warum `CLAUDE.md` der echte Hebel ist, und wie du jedes „70× weniger Tokens"-Tool in 10 Minuten am eigenen Repo misst statt es zu glauben |
+| [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Schutz, unabhängige Prüfung, Skill-Audit** (englisch): was der Hook stoppt, wie du Regeln abschaltest, wie du den Prüf-Agent beauftragst |
+| [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **Dieses Kit neben ECC** (englisch): was wer besser macht, was wir übernommen und was wir weggelassen haben |
+| [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill-Pakete** (englisch): wie ausgewählt wurde, vollständige Liste mit Herkunft und Lizenz |
+| [`kit.py`](kit.py) | Installer für die Skill-Pakete |
 | [Erweitertes Setup](docs/11-advanced-setup.de.md) | Optionale Modellrollen mit Claude, Codex, Gemini und Ollama, Preise und Datengrenzen, Gemini-Programmierung im abgesicherten Worktree und ein Einstieg mit Claude Pro allein. |
 | [Agententeams](docs/12-agent-teams.de.md) | **Wann mehr Agenten helfen und wann sie nur mehr kosten**: Teamgröße, kurzlebige Agenten, Auftragsvorlage und gebündelte Prüfung, gestützt auf Messwerte von Anthropic und eigene |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Echte deutsche Recht- und Steuer-Recherche-Agenten** als Praxis-Beispiel wie ein Domain-Agent aufgebaut wird (Quellenpflicht, Disclaimer, Workflow) |
 | [`templates/memory/`](templates/memory/) | Beispiel wie Memory-Einträge aussehen sollten |
 | [`templates/desktop-launchers/`](templates/desktop-launchers/) | **Doppelklick-Starter** für Mac (`.command`) + Windows (`.bat`) — Claude direkt im Skip-Permissions-Modus |
 | [`templates/upload-hardening/`](templates/upload-hardening/) | **Uploads absichern** — EXIF/GPS aus Bildern entfernen, bevor sie im Storage landen (TypeScript, ohne Abhängigkeiten, verlustfrei) |
-| [`install.sh`](install.sh) | One-Command-Installer für alles oben (`--yes`, `--with-pro`, `--no-agents`, `--with-launcher`) |
+| [`install.sh`](install.sh) | One-Command-Installer für alles oben (`--yes`, `--packs design,web`, `--with-pro`, `--no-agents`, `--with-launcher`) |
 | [`pro/skills/`](pro/skills/) | **Optionaler Pro-Layer**: 6 Skills gebundelt (`autoplan`, `spec`, `second-opinion`, `compliance`, `fal-ai`, `openai-image`) + 5 obra-Skills geklont |
 | [`pro/self-heal/`](pro/self-heal/) | **Lauffähiges Self-Healing**: synthetischer Playwright-Nutzer + Fix-PR-Agent + launchd/cron-Template |
 
@@ -250,6 +323,10 @@ Für das Starter-Kit gilt die [MIT-Lizenz](LICENSE). Diese Skills stehen unter C
 
 - [`property-based-testing`](skills/property-based-testing/LICENSE), bearbeitet nach Trail of Bits. [Herkunft und Änderungen](skills/property-based-testing/QUELLE.txt)
 - [`ki-floskeln-de`](skills/ki-floskeln-de/LICENSE), bearbeitet nach `humanizer-de` und Beiträgen aus Wikipedia. [Namensnennung und Änderungen](skills/ki-floskeln-de/QUELLE.txt)
+
+Die Skill-Pakete sind nicht Teil dieses Repos. Jeder Skill behält die Lizenz seiner Quelle. `python3 kit.py info <skill>` zeigt sie an, und sie liegt neben der installierten Kopie.
+
+Die Beweisregeln in `code-reviewer` sind nach ECC (MIT) bearbeitet. [Herkunft und Änderungen](agents/QUELLE-code-reviewer.txt).
 
 Die mitgelieferten MIT-Skills behalten ihre Lizenzhinweise. [`unlazy` von Leonxlnx](skills/unlazy/QUELLE.txt), [`grill` nach Matt Pocock](skills/grill/QUELLE.txt) und [`web-design-guidelines` nach Vercel Labs](skills/web-design-guidelines/QUELLE.txt).
 

@@ -4,6 +4,7 @@
 #   skills: see the Core skills list below
 #   agents: see the Agents list below
 #           legal-de, tax-de   (German legal/tax research — opt-out)
+#   packs:  optional, reviewed third-party skills via kit.py (--packs)
 #   hooks:  kit-guard.py       (active only when settings.json registers it)
 #           stop-check.py, statusline.py (copied, you switch them on)
 #   settings.json template     (only if you don't have one yet)
@@ -11,6 +12,7 @@
 # Run from inside a clone of this repo:
 #   ./install.sh                 # interactive — diffs before overwriting
 #   ./install.sh --yes           # non-interactive core install, auto-overwrites skills/agents
+#   ./install.sh --packs design,web  # also install skill packs (list: python3 kit.py list)
 #   ./install.sh --with-pro      # also run pro/skills/install-pro-skills.sh
 #   ./install.sh --no-agents     # skip the German legal/tax agents
 #   ./install.sh --with-launcher # also drop a double-clickable Desktop launcher (Mac)
@@ -21,20 +23,27 @@
 
 set -euo pipefail
 
-CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"
+CLAUDE_DIR="${CLAUDE_DIR:-$HOME/.claude}"; CLAUDE_DIR="${CLAUDE_DIR%/}"
 SRC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-ASSUME_YES=""; WITH_PRO=""; NO_AGENTS=""; WITH_LAUNCHER=""
+ASSUME_YES=""; WITH_PRO=""; NO_AGENTS=""; WITH_LAUNCHER=""; PACKS=""; PACKS_GIVEN=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --yes|-y)        ASSUME_YES=1 ;;
     --with-pro)      WITH_PRO=1 ;;
     --no-agents)     NO_AGENTS=1 ;;
     --with-launcher) WITH_LAUNCHER=1 ;;
+    --packs)         [[ $# -ge 2 && "$2" != -* ]] || { echo "--packs needs a list, e.g. --packs design,web" >&2; exit 2; }
+                     PACKS="$2"; PACKS_GIVEN=1; shift ;;
+    --packs=*)       PACKS="${1#--packs=}"; PACKS_GIVEN=1 ;;
     *)               echo "Unknown option: $1" >&2; exit 2 ;;
   esac
   shift
 done
+# Checked here, before anything is written.
+if [[ -n "$PACKS_GIVEN" && -z "${PACKS//[, ]/}" ]]; then
+  echo "--packs needs a list, e.g. --packs design,web" >&2; exit 2
+fi
 
 if [[ -t 1 ]]; then
   GREEN=$'\033[0;32m'; CYAN=$'\033[0;36m'; YELLOW=$'\033[0;33m'; BOLD=$'\033[1m'; RESET=$'\033[0m'
@@ -183,6 +192,15 @@ else
   else warn "kit-guard is registered but does not work (exit $guard_rc). Is python3 installed, and is $CLAUDE_DIR/hooks/kit-guard.py the file from this kit?"; fi
 fi
 
+if [[ -n "$PACKS" ]]; then
+  sec "Skill packs"
+  pack_args=()
+  IFS=',' read -r -a pack_args <<< "${PACKS// /}"
+  [[ "$ASSUME_YES" == "1" ]] && pack_args+=(--yes)
+  python3 "$SRC_DIR/kit.py" --claude-dir "$CLAUDE_DIR" install "${pack_args[@]}" \
+    || warn "Not every pack skill was installed. See the messages above."
+fi
+
 if [[ -n "$WITH_PRO" ]]; then
   sec "Pro skill layer"
   if [[ "$ASSUME_YES" == "1" ]]; then
@@ -222,6 +240,7 @@ fi
 
 sec "Manual steps"
 say "  → Working rules for every project: adapt templates/CLAUDE.global.example.md to ~/.claude/CLAUDE.md."
+say "  → More skills by topic: python3 kit.py list, then python3 kit.py install <pack or skill>."
 say "  → Drop templates/CLAUDE.example.md into your project root as CLAUDE.md."
 say "  → Read docs/04-the-daily-loop.md — how to actually drive Claude through a task."
 say "  → Read docs/02-memory-system.md to understand auto-memory."

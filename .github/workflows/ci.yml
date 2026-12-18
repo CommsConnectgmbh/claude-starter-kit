@@ -36,8 +36,11 @@ jobs:
         run: |
           python3 -B -m unittest discover -s hooks/tests
           python3 -B -m unittest discover -s skills/skill-audit/tests
-      - name: Agent header tests
-        run: python3 -B -m unittest discover -s tests
+      - name: Pack installer tests and catalogue
+        run: |
+          python3 -B -m unittest discover -s tests
+          # Downloads every pinned source and compares each skill with its hash.
+          python3 -B kit.py --claude-dir "$RUNNER_TEMP/kit-verify" verify-catalog
       - name: Verify the core skill installation
         run: |
           set -o pipefail
@@ -59,6 +62,7 @@ jobs:
           for hook in "$checkout"/hooks/*.py; do
             cmp "$hook" "$HOME/.claude/hooks/$(basename "$hook")"
           done
+          python3 -B "$checkout/kit.py" doctor
           for agent in "$checkout"/agents/*.md; do
             cmp "$agent" "$HOME/.claude/agents/$(basename "$agent")"
           done
@@ -81,6 +85,7 @@ jobs:
           ln -sf "$PWD/own-council.md" "$HOME/.claude/skills/council/SKILL.md"
           "$checkout/install.sh" --yes </dev/null | tee second.log
           grep -F "kit-guard is copied but not active" second.log
+          if python3 -B "$checkout/kit.py" doctor; then exit 1; fi
           test "$(cat "$HOME/.claude/settings.json")" = '{"theme":"light"}'
           grep -rqx "my reviewer" "$HOME/.claude/backups"
           grep -rqx "my own line" "$HOME/.claude/backups"
@@ -106,3 +111,15 @@ jobs:
           python3 -c 'import sys; p=sys.argv[1]+"/settings.json"; s=open(p).read(); open(p,"w").write(s.replace("$HOME/.claude", sys.argv[1]))' "$PWD/custom"
           CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee fourth.log
           grep -F "kit-guard blocks a test command" fourth.log
+          # An empty pack list stops the installer before it writes anything.
+          for empty in "--packs=," "--packs="; do
+            rc=0; CLAUDE_DIR="$PWD/empty" "$checkout/install.sh" --yes "$empty" </dev/null || rc=$?
+            test "$rc" = 2
+            test ! -e "$PWD/empty"
+          done
+          # Skill packs: download, check, install, remove.
+          CLAUDE_DIR="$PWD/packs" "$checkout/install.sh" --yes --packs "payments, gestures" </dev/null | tee packs.log
+          grep -F "5 installed, 0 skipped, 0 failed" packs.log
+          test -f "$PWD/packs/skills/gestures/KIT-SOURCE.json"
+          python3 -B "$checkout/kit.py" --claude-dir "$PWD/packs" remove all --yes
+          test ! -e "$PWD/packs/skills/gestures"

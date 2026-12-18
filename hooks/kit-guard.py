@@ -210,6 +210,11 @@ class Lexer:
                 self.pls.append(self.pl)
             self.pl, self.after_pipe = [], False
 
+    def finish(self):
+        self.sep("seq")
+        self.after_pipe = False  # `a | > file` has no command at the end
+        self.sep("seq")
+
     # -- pieces
     def sub(self, i):
         """Parse a nested level that starts at s[i] and ends at its ')'."""
@@ -388,7 +393,7 @@ class Lexer:
             elif c == ")":
                 i += 1
                 if in_sub and paren == 0:
-                    self.sep("seq")
+                    self.finish()
                     self.i = i
                     return self.pls
                 paren = max(paren - 1, 0)
@@ -399,7 +404,7 @@ class Lexer:
                 i += 1
         if in_sub:
             raise ValueError("unterminated command substitution")
-        self.sep("seq")
+        self.finish()
         return self.pls
 
 

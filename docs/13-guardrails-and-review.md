@@ -33,14 +33,13 @@ When a rule stops something, Claude sees the reason and what to do instead.
 KIT_GUARD_OFF=linter-config claude        # comma-separated, or "all"
 ```
 
-**Check that it works:**
+**Check that it works,** from the kit folder:
 
 ```bash
-echo '{"tool_name":"Bash","tool_input":{"command":"git commit --no-verify -m x"}}' \
-  | python3 ~/.claude/hooks/kit-guard.py; echo "exit $?"
+python3 kit.py doctor
 ```
 
-Expected: a reason and `exit 2`. Then start a session and ask Claude to run that git command. Only this shows that `settings.json` calls the hook.
+It reads your global settings, sends `kit-guard` a command it must block, and reports a missing script, a broken settings file or a rule that is switched off. Run it after you change your settings. A guard that is gone makes no noise.
 
 **Go back.** The installer keeps replaced files in `~/.claude/backups/`. Copy them back and remove the `hooks` block from `settings.json`.
 
