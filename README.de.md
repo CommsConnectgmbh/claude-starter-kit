@@ -96,7 +96,7 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 
 | Baustein | Wofür |
 |---|---|
-| Hook [`kit-guard`](hooks/kit-guard.py) | Stoppt übersprungene Git-Hooks, einfache Force-Pushes, Git-Befehle, die ungespeicherte Arbeit löschen würden, `curl … \| bash` und Änderungen an einer vorhandenen Linter-Konfiguration. |
+| Hook [`kit-guard`](hooks/kit-guard.py) | Stoppt übersprungene Git-Hooks, einfache Force-Pushes, Git-Befehle, die noch nicht committete Arbeit löschen würden, `curl … \| bash` und Änderungen an einer vorhandenen Linter-Konfiguration. |
 | Hook [`stop-check`](hooks/stop-check.py) | Startet deine Typprüfung oder Tests, bevor Claude „fertig“ sagt. Du schaltest ihn pro Projekt ein. |
 | Git-Hook [`pre-commit`](templates/git-hooks/pre-commit) | Stoppt einen Commit, der einen Schlüssel oder eine `.env`-Datei enthält. Du kopierst ihn in ein Projekt. |
 | [`statusline`](hooks/statusline.py) | Zeigt Ordner, Branch, Modell und wie voll der Kontext ist. Du schaltest sie ein. |

@@ -33,11 +33,14 @@ and files that contain the command, eval of anything but a download, xargs,
 find -exec, env -S, ssh/docker wrappers, HUSKY=0 and similar env switches, hooksPath
 values that start with a variable, `bash <<EOF` bodies, heredoc bodies in
 general (they are skipped, also when they would expand $(...)), `case`
-patterns, rm, git rm -f, git reset --merge, git stash drop, git worktree remove
---force, work created earlier in the same command line, folders named through a
-variable, --git-dir and --work-tree (for discard-work), a group whose download is not its last command
+patterns, a group whose download is not its last command
 (`(curl x; echo) | bash, curl x | (cd /tmp && bash)`), `bash -c` nested deeper than 3 levels, and any command line the
-parser cannot read (unbalanced quotes: allowed). Python 3.9+, standard
+parser cannot read (unbalanced quotes: allowed). For discard-work also: rm,
+git rm -f, git reset --merge, git stash drop, git worktree remove --force,
+checkout --ours or --theirs over a conflict you already edited, work created
+earlier in the same command line, files or folders named through a variable or
+{a,b}, --pathspec-from-file, --git-dir, --work-tree, pushd,
+clean.requireForce=false. Python 3.9+, standard
 library only, no network. The only program it starts is git, read-only, to see
 whether work would be lost.
 """
@@ -60,6 +63,7 @@ MESSAGES = {
                      "Fix the code instead, or ask the user to change the config.",
 }
 
+VARIABLE = "\1"  # stands for the $ of a variable the shell would expand
 MAX_NEST = 30  # nesting of $( ) and backticks; deeper input is not inspected
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
 # Words that only introduce a command (when unquoted).
@@ -126,8 +130,10 @@ class Word(str):
 
 class Cmd(list):
     """One simple command (a list of Words). .stdin holds the targets of
-    `< file`, `< <(...)` and `<<< word` redirections."""
+    `< file`, `< <(...)` and `<<< word` redirections, .group the numbers of the
+    ( ) around it."""
     stdin = ()
+    group = ()
 
 
 def skip_heredocs(s, i, pending):
@@ -184,6 +190,7 @@ class Lexer:
                 if not self.pl and self.pls:  # `{ a; } | b`: reopen a's pipeline
                     self.pl = self.pls.pop()
             else:
+                self.cmd.group = self.group
                 self.pl.append(self.cmd)
             self.cmd, self.after_pipe = Cmd(), False
         if kind == "pipe":
@@ -220,7 +227,8 @@ class Lexer:
             self.subs.append(level)
             self.add("\0", False)
             return j
-        self.add("$")
+        name = s[i + 1:i + 2]
+        self.add(VARIABLE if name.isalnum() or (name and name in "_{@*#?!$-") else "$")
         return i + 1
 
     def backtick(self, i):
@@ -317,6 +325,7 @@ class Lexer:
         self.after_pipe = self.drop = self.drop_in = self.cont = False
         self.reset_word()
         pending, paren, i = [], 0, self.i
+        self.group, groups = (), 0
         while i < n:
             c = s[i]
             if c in " \t":
@@ -362,6 +371,8 @@ class Lexer:
             elif c == "(":
                 paren += 1
                 self.sep("paren")
+                groups += 1
+                self.group += (groups,)
                 i += 1
             elif c == ")":
                 i += 1
@@ -371,6 +382,7 @@ class Lexer:
                     return self.pls
                 paren = max(paren - 1, 0)
                 self.sep("close")  # keeps the pipeline: `(a) | b`
+                self.group = self.group[:-1]
             else:
                 self.add(c)
                 i += 1
@@ -510,105 +522,136 @@ def is_no_verify(tok):
     return tok.startswith("--no-veri") and "--no-verify".startswith(tok)
 
 
-def git_lines(cwd, *args):
-    """Output lines of a read-only git command, [] if it fails."""
-    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0")
+def git(cwd, *args):
+    """Output of a read-only git command, "" if it fails."""
+    while not os.path.isdir(cwd) and os.path.dirname(cwd) != cwd:
+        cwd = os.path.dirname(cwd)  # `mkdir x && cd x && git ...`: x does not exist yet
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
     try:
         done = subprocess.run(["git", "-C", cwd, "-c", "core.fsmonitor=false"] + list(args), env=env,
-                              stdin=subprocess.DEVNULL, capture_output=True, text=True,
-                              errors="replace", timeout=4)
+                              stdin=subprocess.DEVNULL, capture_output=True, timeout=3)
     except (OSError, ValueError, subprocess.SubprocessError):
-        return []
-    return done.stdout.splitlines() if done.returncode == 0 else []
+        return ""
+    return os.fsdecode(done.stdout) if done.returncode == 0 else ""
 
 
-def changed(cwd, paths=(), staged=True):
-    """Do tracked files under these paths have uncommitted changes?
-    staged=False: only changes that are not in the index."""
-    lines = git_lines(cwd, "status", "--porcelain", "--untracked-files=no", "--", *paths)
-    return any(staged or line[1:2] != " " for line in lines)
+def would_lose(cwd, paths=(), target=None, index=True):
+    """Would overwriting tracked files under these paths lose content?
+    index=False: the files come from the index, so staged content survives.
+    target: commit the files come from, None for the index or HEAD."""
+    top = git(cwd, "rev-parse", "--show-toplevel").rstrip("\n")
+    if not top:
+        return False
+    # git leaves the files of submodules alone, unless submodule.recurse is set
+    recurse = git(cwd, "config", "--type=bool", "--get", "submodule.recurse").strip() == "true"
+    status = git(cwd, "status", "--porcelain", "-z", "--untracked-files=no",
+                 "--ignore-submodules=" + ("none" if recurse else "all"), "--", *paths).split("\0")
+    while status:
+        line = status.pop(0)
+        x, y, name = line[:1], line[1:2], line[3:]
+        if x in "RC" and x:
+            status.pop(0)  # the old name
+        if y and y not in " D":
+            return True  # content on disk that is not in the index
+        if index and (x and x in "MTARCU" or x == "D" and os.path.lexists(os.path.join(top, name))):
+            return True
+    if target and not hidden(target):  # untracked files that the target would overwrite
+        new = git(cwd, "diff", "--cached", "--name-only", "--no-renames", "--diff-filter=D", "-z", target, "--", *paths)
+        return any(n and os.path.lexists(os.path.join(top, n)) for n in new.split("\0"))
+    return False
 
 
-def split_options(rest, short_values="", long_values=()):
-    """Returns (long option names, short letters, words before --, words after
-    -- or None). Values of options are left out."""
-    longs, shorts, words, i = set(), set(), [], 0
+def hidden(word):
+    """Does the word contain a variable or a command substitution?"""
+    return "\0" in word or VARIABLE in word
+
+
+def read_options(rest, short_values="", long_values=()):
+    """Returns (options as (name, value) pairs, words before --, words after --
+    or None). Short options are split: -fd gives ("f", None), ("d", None)."""
+    opts, words, i = [], [], 0
     while i < len(rest):
         a = rest[i]
         i += 1
         if a == "--":
-            return longs, shorts, words, list(rest[i:])
+            return opts, words, list(rest[i:])
         if a.startswith("--"):
-            longs.add(a.split("=", 1)[0])
-            i += a in long_values
+            name, eq, value = a.partition("=")
+            if not eq and name in long_values:
+                value, i = "".join(rest[i:i + 1]), i + 1
+            opts.append((name, value))
         elif a.startswith("-") and a != "-":
             for k, ch in enumerate(a[1:], 2):
-                shorts.add(ch)
                 if ch in short_values:
-                    i += k == len(a)
+                    if k < len(a):
+                        opts.append((ch, a[k:]))
+                    else:
+                        opts.append((ch, "".join(rest[i:i + 1])))
+                        i += 1
                     break
+                opts.append((ch, None))
         else:
             words.append(a)
-    return longs, shorts, words, None
+    return opts, words, None
 
 
 def discards_work(sub, rest, cwd):
     """Would this git command destroy work that exists nowhere else?"""
-    if any("\0" in a or "$" in a for a in rest):
-        return False  # depends on a value we cannot see
-    if sub == "reset":
-        return "--hard" in split_options(rest)[0] and changed(cwd)
     if sub == "stash":
-        return rest[:1] == ["clear"] and bool(git_lines(cwd, "stash", "list"))
+        return rest[:1] == ["clear"] and bool(git(cwd, "stash", "list"))
+    values = {"switch": ("cC", ("--create", "--force-create", "--orphan")), "restore": ("s", ("--source",)),
+              "checkout": ("bB", ("--orphan", "--conflict")), "clean": ("e", ("--exclude",))}
+    opts, words, after = read_options(rest, *values.get(sub, ("", ())))
+    names = {name for name, _ in opts}
+    if sub == "reset":
+        return (any("--hard".startswith(n) and len(n) > 4 for n in names)
+                and would_lose(cwd, target=words[0] if words else None))
     if sub == "switch":
-        longs, shorts, _, _ = split_options(rest, "cC", ("--create", "--force-create", "--orphan"))
-        return bool("f" in shorts or longs & {"--force", "--discard-changes"}) and changed(cwd)
-    if sub == "restore":
-        longs, shorts, words, after = split_options(rest, "s", ("--source",))
-        if longs & {"--patch", "--ours", "--theirs", "--merge"} or shorts & set("pm"):
-            return False
-        staged = "S" in shorts or "--staged" in longs
-        if staged and not ("W" in shorts or "--worktree" in longs):
-            return False  # only takes files out of the index
-        paths = words + (after or [])
-        return bool(paths) and changed(cwd, paths, staged or "s" in shorts or "--source" in longs)
-    if sub == "checkout":
-        longs, shorts, words, after = split_options(rest, "bB", ("--orphan", "--conflict"))
-        if longs & {"--patch", "--ours", "--theirs", "--merge"} or shorts & set("pm"):
-            return False
-        if "f" in shorts or "--force" in longs:
-            if changed(cwd):
-                return True
-        if shorts & set("bB") or longs & {"--orphan", "--detach"}:
-            return False
-        if after is not None:
-            return bool(after) and changed(cwd, after, bool(words))
-        if words and git_lines(cwd, "rev-parse", "--verify", "--quiet", "--end-of-options", words[0] + "^{object}"):
-            return len(words) > 1 and changed(cwd, words[1:])  # `checkout <commit> <files>`
-        return bool(words) and changed(cwd, words, False)
+        return (bool(names & {"f", "--force", "--discard-changes"})
+                and would_lose(cwd, target=words[0] if words else None))
     if sub == "clean":
-        longs, shorts, words, after = split_options(rest, "e", ("--exclude",))
-        if not ("f" in shorts or "--force" in longs) or "n" in shorts or "--dry-run" in longs:
+        force = sum(name in ("f", "--force") for name, _ in opts)
+        if not force or names & {"n", "--dry-run", "i", "--interactive"}:
             return False
-        flags = ["-" + ch for ch in "dxX" if ch in shorts]
-        for k, a in enumerate(rest):  # keep exclude patterns
-            if a == "--":
-                break
-            if a.startswith("--exclude="):
-                flags.append(a)
-            elif a == "--exclude" or (a[:1] == "-" and a[:2] != "--" and a.endswith("e")):
-                flags += ["--exclude=" + rest[k + 1]] if k + 1 < len(rest) else []
-            elif a[:1] == "-" and a[:2] != "--" and "e" in a:
-                flags.append("--exclude=" + a.split("e", 1)[1])
-        return bool(git_lines(cwd, "clean", "-n", *flags, "--", *(words + (after or []))))
-    return False
+        flags = ["-f"] * force + ["-" + ch for ch in "dxX" if ch in names]
+        flags += ["--exclude=" + value for name, value in opts if name in ("e", "--exclude") and value]
+        paths = words + (after or [])
+        known = [p for p in paths if not hidden(p)]
+        if paths and not known:
+            return False
+        return any(line.startswith("Would remove")
+                   for line in git(cwd, "clean", "-n", *flags, "--", *known).splitlines())
+    if sub not in ("checkout", "restore") or names & {"p", "m", "--patch", "--ours", "--theirs", "--merge"}:
+        return False
+    if sub == "restore":
+        staged = bool(names & {"S", "--staged"})
+        if staged and not names & {"W", "--worktree"}:
+            return False  # only takes files out of the index
+        target = next((value for name, value in opts if name in ("s", "--source")), None)
+        paths, index, force = words + (after or []), staged or target is not None, False
+    else:
+        force = bool(names & {"f", "--force"})
+        is_commit = bool(words) and (after is not None or hidden(words[0]) or bool(
+            git(cwd, "rev-parse", "--verify", "--quiet", "--end-of-options", words[0] + "^{object}")))
+        target = words[0] if is_commit else None
+        paths = after if after is not None else words[1:] if is_commit else words
+        if names & {"b", "B", "--orphan", "--detach"}:
+            paths = []
+        index = is_commit
+    if paths:
+        known = [p for p in paths if not hidden(p)]
+        return bool(known) and would_lose(cwd, known, target, index)
+    return force and would_lose(cwd, target=target)
 
 
 def enter(cwd, target):
     """Folder after `cd target`, None if it is not known."""
-    if cwd is None or "\0" in target or "$" in target or target == "-":
+    if cwd is None or hidden(target) or target == "-":
         return None
-    return os.path.join(cwd, os.path.expanduser(target))
+    path = os.path.normpath(os.path.join(cwd, os.path.expanduser(target)))
+    if os.path.isabs(os.path.expanduser(target)) and not os.path.isdir(path):
+        return cwd  # the cd fails
+    return path
 
 
 def check_git(args, cwd=None):
@@ -703,18 +746,27 @@ def check_git_config(rest):
 
 # ----------------------------------------------------------------- orchestrate
 
-def check_level(level, depth, cwd):
-    hits = set()
+def check_level(level, depth, start, seen):
+    """start: folder at the beginning. seen: ids of levels already checked."""
+    if id(level) in seen:
+        return set()
+    seen.add(id(level))
+    hits, folders = set(), {(): start}  # a cd inside ( ) does not leave it
     for pl in level:
+        for group in (c.group[:n] for c in pl for n in range(1, len(c.group) + 1)):
+            folders.setdefault(group, folders[group[:-1]])
+        for sub in (sub for c in pl for word in (*c, *c.stdin) for sub in word.subs):
+            hits |= check_level(sub, depth, folders[pl[0].group], seen)
         cmds = [unwrap(c) for c in pl]
         progs = [os.path.basename(c[0]) if c else "" for c in cmds]
         for i, (cmd, prog) in enumerate(zip(cmds, progs)):
-            args = cmd[1:]
+            args, cwd = cmd[1:], folders[pl[i].group]
             if prog == "git":
                 hits |= check_git(args, cwd)
             elif prog == "cd":
                 dirs = [a for a in args if a == "-" or not a.startswith("-")]
-                cwd = enter(cwd, dirs[0] if dirs else "~")
+                if len(cmds) == 1:  # in a pipeline it runs in a process of its own
+                    folders[pl[i].group] = enter(cwd, dirs[0] if dirs else "~")
             elif prog in ("eval", "source", "."):
                 if args and starts_with_download(args[0]):
                     hits.add("pipe-to-shell")
@@ -743,9 +795,9 @@ def check_command(command, depth=0, cwd=None):
         found.append(Lexer(command, found).parse())
     except (ValueError, RecursionError):
         return set()  # cannot read it: do not block
-    hits = set()
-    for level in list(found):
-        hits |= check_level(level, depth, cwd)
+    hits, seen = set(), set()
+    for level in [found[-1]] + found[:-1]:  # the whole line first: it knows the folders
+        hits |= check_level(level, depth, cwd, seen)
     return hits
 
 

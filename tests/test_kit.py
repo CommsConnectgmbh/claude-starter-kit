@@ -763,8 +763,9 @@ class Doctor(KitCase):
     def test_only_some_tools(self):
         self.settings(self.registered("Bash"))
         self.assertProblem("not registered for Edit")
-        self.settings(self.registered("("))
-        self.assertProblem("not registered for Bash")
+        for wrong in ("(", "Bas", "bash"):
+            self.settings(self.registered(wrong))
+            self.assertProblem("not registered for Bash")
 
     def test_broken_settings(self):
         for text in ("{", "[]"):
@@ -777,16 +778,42 @@ class Doctor(KitCase):
             self.assertProblem("not registered")
 
     def test_all_hooks_off(self):
-        self.settings({"disableAllHooks": True}, "settings.local.json")
+        self.settings(dict(self.registered(), disableAllHooks=True))
         self.assertProblem("disableAllHooks")
+
+    def test_registrations_that_do_not_protect(self):
+        path = str(self.guard)
+        for command, extra in (("no-such-python '%s'" % path, {}), ("python3 '%s' || true" % path, {}),
+                               ("[ -f '%s' ] || python3 '%s'" % (path, path), {}),
+                               ("python3 '%s'" % path, {"async": True}), ("python3 '%s'" % path, {"if": "Bash(npm *)"}),
+                               ("KIT_GUARD_OFF=all python3 '%s'" % path, {})):
+            with self.subTest(command=command, **extra):
+                entry = dict({"type": "command", "command": command}, **extra)
+                self.settings({"hooks": {"PreToolUse": [{"matcher": "*", "hooks": [entry]}]}})
+                self.assertProblem("kit-guard")
+
+    def test_project_file_in_the_user_folder_does_not_count(self):
+        self.settings({})
+        self.settings(self.registered(), "settings.local.json")
+        self.assertProblem("not registered")
+
+    def test_valid_matchers_and_the_args_form(self):
+        for matcher in ("*", "", "Bash, Edit, Write", "Bash|Edit|Write", "^Ba|^Edi|^Wri", ".*"):
+            with self.subTest(matcher):
+                self.settings(self.registered(matcher))
+                self.assertEqual(self.doctor()[0], 0)
+        entry = {"type": "command", "command": "python3", "args": [str(self.guard)]}
+        self.settings({"hooks": {"PreToolUse": [{"hooks": [entry]}]}})
+        self.assertEqual(self.doctor()[0], 0)
 
     def test_no_python3(self):
         self.assertProblem("does not block a test command", PATH=str(self.tmp))
 
     def test_rules_switched_off_are_shown(self):
-        code, out = self.doctor(KIT_GUARD_OFF="all")
+        code, out = self.doctor(KIT_GUARD_OFF="force-push")
         self.assertEqual(code, 0)
-        self.assertIn("switched off with KIT_GUARD_OFF: all", out)
+        self.assertIn("switched off with KIT_GUARD_OFF: force-push", out)
+        self.assertProblem("switches every rule off", KIT_GUARD_OFF="all")
 
 
 if __name__ == "__main__":

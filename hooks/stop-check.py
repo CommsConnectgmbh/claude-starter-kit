@@ -4,12 +4,15 @@
 Usage in a project's .claude/settings.local.json, with YOUR command:
 
   {"hooks": {"Stop": [{"hooks": [{"type": "command", "timeout": 310,
-    "command": "python3 \\"$HOME/.claude/hooks/stop-check.py\\" 'npm run typecheck'"}]}]}}
+    "command": "[ ! -f \\"$HOME/.claude/hooks/stop-check.py\\" ] || python3 \\"$HOME/.claude/hooks/stop-check.py\\" 'npm run typecheck'"}]}]}}
+
+The file test matters: python3 ends with 2 for a missing script, and 2 would
+keep Claude working.
 
 When Claude wants to finish, the command runs in the project folder. If it
 fails, Claude gets the last lines and continues once. If it is still red after
 that, you see a message and Claude stops. The same state of a git repository is
-checked only once, whether it was green or red. Ignored files and changes
+checked only once. If it was red, you see the message again. Ignored files and changes
 outside the folder's repository do not count as a new state.
 
 Option: --timeout SECONDS before the command (default 300). Keep the hook's own
@@ -37,8 +40,8 @@ def git(cwd, *args):
     return done.stdout if done.returncode == 0 else None
 
 
-def fingerprint(cwd, command):
-    """Hash of the command, the commit and all uncommitted content, or None."""
+def fingerprint(cwd):
+    """Hash of the folder, the commit and all uncommitted content, or None."""
     top = git(cwd, "rev-parse", "--show-toplevel")
     if top is None:
         return None
@@ -51,7 +54,7 @@ def fingerprint(cwd, command):
     if diff is None or names is None:
         return None
     total = hashlib.sha256()
-    for part in (command.encode(), os.fsencode(cwd), head, diff):
+    for part in (os.fsencode(cwd), head, diff):
         total.update(hashlib.sha256(part).digest())
     for name in sorted(names.split(b"\0")):
         if name:
@@ -64,9 +67,10 @@ def fingerprint(cwd, command):
     return total.hexdigest()
 
 
-def state_file(cwd):
+def state_file(cwd, command):
     out = git(cwd, "rev-parse", "--absolute-git-dir")
-    return os.path.join(os.fsdecode(out).rstrip("\n"), "kit-stop-check") if out else None
+    name = "kit-stop-check-" + hashlib.sha256(command.encode()).hexdigest()[:12]
+    return os.path.join(os.fsdecode(out).rstrip("\n"), name) if out else None
 
 
 def run_check(command, cwd, seconds):
@@ -74,15 +78,20 @@ def run_check(command, cwd, seconds):
     with tempfile.TemporaryFile() as out:
         proc = subprocess.Popen(command, shell=True, cwd=cwd, stdin=subprocess.DEVNULL,
                                 stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+        # Claude Code ends a hook that takes too long with SIGTERM: take the check along
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+        code = None
         try:
             code = proc.wait(timeout=seconds)
         except subprocess.TimeoutExpired:
-            code = None
-            try:
-                os.killpg(proc.pid, signal.SIGKILL)
-            except OSError:
-                pass
-            proc.wait()
+            pass
+        finally:
+            if code is None:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except OSError:
+                    pass
+                proc.wait()
         size = out.seek(0, os.SEEK_END)
         out.seek(max(0, size - CHARS))
         text = out.read().decode("utf-8", "replace")
@@ -103,24 +112,27 @@ def main(argv):
     command = argv[0]
     data = json.loads(sys.stdin.read())
     cwd = os.environ.get("CLAUDE_PROJECT_DIR") or data.get("cwd") or os.getcwd()
-    store = state_file(cwd)
-    if store:
+    store = state_file(cwd, command)
+    before = fingerprint(cwd) if store else None
+    if before:
         try:
             with open(store, encoding="ascii") as fh:
                 last = fh.read()
         except (OSError, ValueError):
             last = ""
-        if last and last == fingerprint(cwd, command):
+        if last == before + " green":
+            return 0
+        if last == before + " red":
+            tell_user("stop-check: '%s' still fails, and nothing has changed since the last run." % command)
             return 0
     code, tail = run_check(command, cwd, seconds)
     if code is None:
         tell_user("stop-check: '%s' took longer than %g seconds. This state is not verified." % (command, seconds))
         return 0
-    mark = fingerprint(cwd, command) if store else None  # after the run: it may write files
-    if mark:
+    if before and before == fingerprint(cwd):  # files edited meanwhile were not checked
         try:
             with open(store, "w", encoding="ascii") as fh:
-                fh.write(mark)
+                fh.write(before + (" red" if code else " green"))
         except OSError:
             pass
     if code == 0:

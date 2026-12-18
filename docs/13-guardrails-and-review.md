@@ -19,7 +19,7 @@ None of this is a sandbox. A determined or manipulated agent can get around it, 
 |---|---|---|
 | `no-verify` | `git commit --no-verify`, `git commit -n`, `git -c core.hooksPath=…`, setting `core.hooksPath` to an absolute path such as `/dev/null` | The check fails, so the agent skips the check |
 | `force-push` | `git push --force`, `-f`, `+branch` | Overwrites work on the remote. `--force-with-lease` stays allowed |
-| `discard-work` | `git reset --hard`, `git checkout .`, `git restore .`, `git clean -f`, `git stash clear`, but only if something would be lost | Uncommitted work cannot be brought back. After a commit or `git stash -u` the same command passes |
+| `discard-work` | `git reset --hard`, `git checkout .`, `git restore .`, `git clean -f`, `git stash clear`, but only if something would be lost. Commit first and reset in a separate command | Uncommitted work cannot be brought back. After a commit or `git stash -u` the same command passes |
 | `pipe-to-shell` | `curl … \| bash`, `bash -c "$(curl …)"`, `bash <(curl …)` | Runs code nobody has read |
 | `linter-config` | Edits to an existing ESLint, Prettier, Biome, Ruff or similar config | Makes the error disappear and leaves the code as it was. Creating a new config is allowed |
 
@@ -58,7 +58,7 @@ The installer copies the script. You switch it on per project, in `.claude/setti
           {
             "type": "command",
             "timeout": 310,
-            "command": "python3 \"$HOME/.claude/hooks/stop-check.py\" 'npm run typecheck'"
+            "command": "[ ! -f \"$HOME/.claude/hooks/stop-check.py\" ] || python3 \"$HOME/.claude/hooks/stop-check.py\" 'npm run typecheck'"
           }
         ]
       }
@@ -75,7 +75,7 @@ A key that reaches GitHub must be replaced, even if you delete it a minute later
 cp -n templates/git-hooks/pre-commit /path/to/project/.git/hooks/
 ```
 
-`cp -n` leaves an existing hook alone. If your project uses Husky or another hook manager, add the gitleaks line there instead. It works for your own commits too, not only for Claude's.
+`cp -n` leaves an existing hook alone. If your project uses Husky or another hook manager, add the gitleaks line there instead. It works for your own commits too, not only for Claude's. Git does not run it for a merge without conflicts.
 
 ## Rules for one part of the code
 

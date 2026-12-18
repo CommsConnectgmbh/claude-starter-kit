@@ -80,8 +80,37 @@ class StopCheck(Repo):
         self.assertIn("broken", done.stderr)
         self.assertIn("\n100\n", done.stderr)
         self.assertNotIn("\n50\n", done.stderr)
-        self.assertEqual(self.stop(cmd).returncode, 0)
+        for active in (True, False):  # never silent while it is red
+            done = self.stop(cmd, active=active)
+            self.assertEqual(done.returncode, 0)
+            self.assertIn("still fails", json.loads(done.stdout)["systemMessage"])
         self.assertEqual(self.runs(), 1)
+
+    def test_state_that_changes_during_the_run_is_checked_again(self):
+        cmd = self.COUNT + "echo x >> a.txt"
+        self.stop(cmd)
+        self.stop(cmd)
+        self.assertEqual(self.runs(), 2)
+
+    def test_two_checks_do_not_overwrite_each_other(self):
+        for _ in range(2):
+            self.stop(self.COUNT + "true")
+            self.stop(self.COUNT + "true # second")
+        self.assertEqual(self.runs(), 2)
+
+    def test_ending_the_hook_ends_the_check(self):
+        proc = subprocess.Popen([sys.executable, "-B", os.path.join(HOOKS, "stop-check.py"), "touch started; sleep 3; touch late"],
+                                stdin=subprocess.PIPE, env=self.env, text=True)
+        proc.stdin.write(json.dumps({"cwd": self.dir}))
+        proc.stdin.close()
+        for _ in range(100):
+            if os.path.exists(os.path.join(self.dir, "started")):
+                break
+            time.sleep(0.05)
+        proc.terminate()
+        proc.wait(timeout=5)
+        time.sleep(3.5)
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "late")))
 
     def test_second_round_tells_the_user_and_never_loops(self):
         self.assertEqual(self.stop("false").returncode, 2)
@@ -169,9 +198,20 @@ class PreCommit(Repo):
         self.assertNotEqual(done.returncode, 0)
         self.assertIn(".env.production", done.stderr)
 
+    def test_env_files_in_folders_with_unusual_names(self):
+        for folder in ("\u00dcbung", "a\tb", 'say "hi"', "my app"):
+            with self.subTest(folder):
+                os.mkdir(os.path.join(self.dir, folder))
+                self.write(folder + "/.env", "A=1\n")
+                self.assertIn("environment files", self.commit().stderr)
+                self.git("rm", "-rqf", "--cached", ".")
+                shutil.rmtree(os.path.join(self.dir, folder))
+
     @unittest.skipUnless(shutil.which("gitleaks"), "gitleaks is not installed")
     def test_env_example_is_fine(self):
         self.write(".env.example", "A=\n")
+        os.mkdir(os.path.join(self.dir, "a\tb"))
+        self.write("a\tb/.env.sample", "A=\n")
         self.assertEqual(self.commit().returncode, 0)
 
     def test_missing_gitleaks_is_not_silent(self):

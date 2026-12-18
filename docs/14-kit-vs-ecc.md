@@ -40,14 +40,16 @@ ECC is one large collection and covers many languages and coding tools. This kit
 
 We let `code-reviewer`, `security-reviewer` and `database-reviewer` from both sides review the same nine small repositories, twice each. The cases were written and locked before anyone opened the agent files. Model for both: Claude Sonnet 5.5.
 
-| | Kit | ECC |
-|---|---|---|
-| Planted defects found | 24 of 24 | 24 of 24 |
-| False alarms | 2 | 7 |
-| Clean changes passed without a false alarm | 5 of 6 | 4 of 6 |
-| Average length of the answer | 1,814 tokens | 1,351 tokens |
+| | Kit | ECC | No agent |
+|---|---|---|---|
+| Planted defects found | 24 of 24 | 24 of 24 | 23 of 24 |
+| False alarms | 2 | 7 | 4 |
+| Clean changes passed without a false alarm | 5 of 6 | 4 of 6 | 4 of 6 |
+| Average length of the answer | 1,814 tokens | 1,351 tokens | 1,195 tokens |
 
-**Both sides found everything.** The kit raised fewer false alarms, ECC answered shorter. Seven of the nine false alarms were real remarks rated too severely. Counting only claims that were factually wrong, it is 0 to 2, and those two are the same claim in two runs. The test is small, the cases turned out too easy to show a difference in finding defects, and a Claude model wrote and scored them. Take it as a sign that the short agents lose nothing here, and not as proof that they are better.
+**No agent text clearly improved the review.** In the third column the model got only the sentence "Review the last change" and did almost as well. The kit raised the fewest false alarms, which can be chance in a test this small: nine cases, two runs each. The cases were too easy to show a difference, and Claude models wrote and scored them.
+
+What an agent gives you for certain is a context of its own: the reviewer does not know the arguments of the session that wrote the code, and the files it reads do not fill your window. Do not expect a longer agent file to find more.
 
 ## What we took from ECC
 
