@@ -30,11 +30,12 @@ def main():
         branch = ""
     out += [branch] if branch else []
     out += [part(data, "model", "display_name")] if part(data, "model", "display_name") else []
+    out = ["".join(c for c in str(x) if c.isprintable()) for x in out]
     used = part(data, "context_window", "used_percentage")
     if isinstance(used, (int, float)):
         color = "31" if used >= 80 else "33" if used >= 70 else "32"
         out.append("\033[%sm%d%% context\033[0m" % (color, used))
-    print(" | ".join("".join(c for c in str(x) if c.isprintable() or c == "\033") for x in out))
+    print(" | ".join(out))
 
 
 if __name__ == "__main__":

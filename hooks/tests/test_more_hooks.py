@@ -172,6 +172,10 @@ class StatusLine(Repo):
             self.assertEqual(out, "%s | main | Opus | \033[%sm%d%% context\033[0m\n"
                              % (os.path.basename(self.dir), color, used))
 
+    def test_control_characters_in_names_are_dropped(self):
+        out = self.line({"cwd": self.dir, "model": {"display_name": "a\033[2Jb\nc"}})
+        self.assertNotIn("\033", out)
+
     def test_missing_fields(self):
         for data in ("", "[]", {}, {"model": None, "context_window": {"used_percentage": None}}):
             self.assertIn(os.path.basename(self.dir), self.line(data))

@@ -14,8 +14,9 @@ Rules and what they cover:
                  (--force-with-lease and --force-if-includes are fine).
   pipe-to-shell  Bash: curl or wget piped into sh, bash, zsh, dash, ksh, python,
                  node, perl or ruby that reads its program from stdin, also
-                 from ( ) or { }; bash -c "$(curl ...)", bash <(curl ...),
-                 bash < <(curl ...), bash <<< "$(curl ...)", source <(curl ...),
+                 from or into ( ) or { }, where the download is the last and the
+                 shell the first command of the group; bash -c "$(curl ...)",
+                 bash <(curl ...), bash < <(curl ...), bash <<< "$(curl ...)", source <(curl ...),
                  eval "$(curl ...)", if the download starts the program text.
   discard-work   Bash: git reset --hard, checkout and restore of files,
                  checkout -f, switch -f, clean -f and stash clear, but only if
@@ -32,10 +33,11 @@ there are always other ways to write a command. Examples that pass: aliases,
 scripts and files, xargs, find -exec, ssh, docker, env -S, sudo -s, su, other
 interpreters, rare interpreter options with a separate value, heredoc bodies,
 environment switches such as HUSKY=0, text with unbalanced quotes. For
-discard-work also: rm and other git commands, conflicts resolved with --ours or
---theirs, work created earlier in the same line, files or folders named through
-a variable or {a,b}, --pathspec-from-file, --git-dir, --work-tree, env -C,
-pushd, clean.requireForce=false. It can stop too much after a git clone or
+discard-work also: rm and other git commands, git status failing or taking
+longer than 3 seconds (very large repositories), conflicts resolved with --ours
+or --theirs, work created earlier in the same line, files or folders named
+through a variable, {a,b} or $( ) other than $(git rev-parse --show-toplevel),
+--pathspec-from-file, --git-dir, --work-tree, env -C, pushd, clean.requireForce=false. It can stop too much after a git clone or
 git worktree add in the same line: use two commands.
 
 Switch off: set KIT_GUARD_OFF to a comma separated list of rule ids, for
@@ -86,7 +88,7 @@ NO_VERIFY_SUBS = {"commit", "push", "merge", "rebase", "am", "pull"}
 # git options (long) whose value is the next token; short letters per subcommand.
 VALUE_LONG = {
     "--message", "--file", "--reuse-message", "--reedit-message", "--author",
-    "--date", "--template", "--cleanup", "--fixup", "--squash", "--trailer",
+    "--date", "--template", "--cleanup", "--fixup", "--trailer",
     "--pathspec-from-file", "--push-option", "--repo", "--receive-pack", "--exec",
 }
 VALUE_SHORT = {"commit": "mFCct", "merge": "mF", "tag": "mFu", "push": "o"}
@@ -194,6 +196,8 @@ class Lexer:
                 self.cmd.group = self.group
                 self.pl.append(self.cmd)
             self.cmd, self.after_pipe = Cmd(), False
+        elif kind == "close" and not self.pl and self.pls:  # `(a;) | b`
+            self.pl = self.pls.pop()
         if kind == "pipe":
             self.after_pipe = True
         elif kind == "seq" or (kind == "paren" and not self.after_pipe):  # `a | (b)` stays one pipeline
@@ -212,17 +216,18 @@ class Lexer:
 
     def dollar(self, i):
         s = self.s
-        if s.startswith("$((", i):  # arithmetic: opaque
-            depth, j = 0, i + 1
+        if s.startswith("$((", i):  # arithmetic: opaque, unless it is $( (a) | b )
+            depth, j, inner = 0, i + 1, None
             while j < len(s):
                 depth += (s[j] == "(") - (s[j] == ")")
+                if depth == 1 and s[j] == ")" and inner is None:
+                    inner = j  # the second ( is closed here
                 if depth == 0:
                     break
                 j += 1
-            else:
-                raise ValueError("unterminated arithmetic")
-            self.add("0", False)
-            return j + 1
+            if depth == 0 and inner == j - 1:
+                self.add("0", False)
+                return j + 1
         if s.startswith("$(", i):
             level, j = self.sub(i + 2)
             self.subs.append(level)
@@ -678,6 +683,8 @@ def discards_work(sub, rest, cwd):
 
 def enter(cwd, target):
     """Folder after `cd target`, None if it is not known."""
+    if cwd and target == "\0" and target.subs and target.subs[0] == [[["git", "rev-parse", "--show-toplevel"]]]:
+        return git(cwd, "rev-parse", "--show-toplevel").rstrip("\n") or None
     target = os.path.expanduser(target)
     if hidden(target) or target == "-" or (cwd is None and not os.path.isabs(target)):
         return None
@@ -733,7 +740,7 @@ def check_git(args, cwd=None):
                 hits.add("no-verify")
             elif sub == "push" and (a == "--force" or a.startswith("--m") and "--mirror".startswith(a)):
                 hits.add("force-push")
-            elif a in VALUE_LONG:
+            elif a in VALUE_LONG or (a == "--squash" and sub == "commit"):
                 j += 1
         else:
             letters = a[1:]
@@ -799,7 +806,7 @@ def check_level(level, depth, start, seen):
             elif prog == "cd":
                 dirs = [a for a in args if a == "-" or not a.startswith("-")]
                 if len(cmds) == 1:  # in a pipeline it runs in a process of its own
-                    folders[pl[i].group] = enter(cwd, dirs[0] if dirs else "~")
+                    folders[pl[i].group] = enter(cwd, dirs[0] if dirs else Word("~", True, []))
             elif prog in ("eval", "source", "."):
                 if args and starts_with_download(args[0]):
                     hits.add("pipe-to-shell")
