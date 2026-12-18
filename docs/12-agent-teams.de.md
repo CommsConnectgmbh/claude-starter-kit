@@ -37,6 +37,19 @@ Die Zahlen sind von uns gewählte Startwerte. Passe sie nach eigenen Messungen a
 6. **Führt eine gemeinsame Aufgabenliste.** Aufgabe, Zuständiger, Stand, Beleg. Keine Statusrunden zwischen Agenten und keine selbst erfundenen Freigabeschritte.
 7. **Prüfe gebündelt.** Ein unabhängiger Prüfer liefert alle Befunde auf einmal und prüft danach die Korrekturen. Wird dieselbe Änderung zweimal gesperrt, reiche sie nicht erneut ein, sondern überdenke ihren Zuschnitt.
 
+## Endlose Prüfrunden vermeiden
+
+Wir haben 386 sperrende Befunde aus unserem eigenen Freigabeverfahren eingeordnet. Die Einordnung stammt von einem einzelnen KI-Prüfer, die Anteile sind also Näherungen. Etwa 62 % nannten einen konkreten Fehler oder eine Lücke bei Daten, Anmeldung oder Zahlung. 19 % betrafen Tests, die nicht zur Änderung passten, weitere 19 % Ablauf, Unterlagen oder allgemeine Robustheit. Die Prüfer lagen meist richtig. Viele Wiederholungen entstanden durch die Art, wie Änderungen erneut eingereicht wurden.
+
+**Bevor du erneut einreichst:**
+
+- Behebe die ganze Fehlerklasse. Liste alle Zustände und Aufrufstellen mit demselben Verhalten auf und teste sie gemeinsam.
+- Vereinfache, bevor du weitere Absicherungen einbaust. Automatisiere den eindeutigen Standardfall und gib alles andere in die manuelle Prüfung.
+- Bringe die Änderung auf den aktuellen Hauptzweig und lass dann die Tests laufen. Reiche nichts mit rotem oder ausstehendem Check ein.
+- Testattrappen müssen sich in allen für die Änderung wichtigen Punkten wie der echte Dienst verhalten, auch bei Triggern und Fehlerantworten.
+
+**Sag dem Prüfer, was sperren darf:** ein konkreter Fehler, eine Lücke bei Daten, Anmeldung, Zahlung oder einem unumkehrbaren Schritt, oder ein Test, der die Änderung nicht belegt. Alles andere ist ein Hinweis. Verlange für eine Sperre keine genaue Datei und Zeile. Fast keiner unserer Befunde nannte sie, auch nicht die schweren, die wir im Code bestätigt haben.
+
 ## Welche Arbeit lässt sich teilen?
 
 | Gut teilbar | Bei einem Agenten lassen |

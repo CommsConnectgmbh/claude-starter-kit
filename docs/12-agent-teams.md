@@ -37,6 +37,19 @@ The numbers below are starting values we chose. Adjust them after measuring.
 6. **Share one task list.** Task, owner, status, evidence. No status rounds between agents and no approval steps the agents invented themselves.
 7. **Review in one batch.** An independent reviewer returns all findings at once, then checks the fixes. If the same change is blocked twice, stop resubmitting and rethink its scope.
 
+## Avoid endless review rounds
+
+We classified 386 blocking review findings from our own release process. A single AI reviewer did the sorting, so treat the shares as approximate. About 62% named a concrete bug or a gap in data, auth or payment handling, 19% were about tests that didn't fit the change, and 19% were about process, paperwork or general robustness. The reviewers were mostly right. Many of the repeated rounds came from how changes were resubmitted.
+
+**Before you submit again:**
+
+- Fix the whole class of bug. List every state and call site that behaves the same way, then test them together.
+- Simplify before you add safeguards. Automate the clear standard case and send everything else to manual review.
+- Update to the current main branch, then run the tests. Don't submit with a red or pending check.
+- Make test doubles behave like the real service in every way that matters to the change, including triggers and error responses.
+
+**Tell the reviewer what may block:** a concrete bug, a gap in data, auth, payment or an irreversible step, or a test that doesn't prove the change. Everything else is a note. Don't require an exact file and line before a finding may block. Almost none of our findings gave one, including the serious ones we confirmed in the code.
+
 ## Which work splits well?
 
 | Splits well | Keep with one agent |
