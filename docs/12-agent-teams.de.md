@@ -48,7 +48,7 @@ Wir haben 386 sperrende Befunde aus unserem eigenen Freigabeverfahren eingeordne
 - Bringe die Änderung auf den aktuellen Hauptzweig und lass dann die Tests laufen. Reiche nichts mit rotem oder ausstehendem Check ein.
 - Testattrappen müssen sich in allen für die Änderung wichtigen Punkten wie der echte Dienst verhalten, auch bei Triggern und Fehlerantworten.
 
-**Sag dem Prüfer, was sperren darf:** ein konkreter Fehler, eine Lücke bei Daten, Anmeldung, Zahlung oder einem unumkehrbaren Schritt, oder ein Test, der die Änderung nicht belegt. Alles andere ist ein Hinweis. Verlange für eine Sperre keine genaue Datei und Zeile. Fast keiner unserer Befunde nannte sie, auch nicht die schweren, die wir im Code bestätigt haben.
+**Sag dem Prüfer, was sperren darf:** ein konkreter Fehler, eine Lücke bei Daten, Anmeldung, Zahlung oder einem unumkehrbaren Schritt, oder ein Test, der die Änderung nicht belegt. Rote oder ausstehende Pflichtchecks sperren weiterhin. Alles andere ist ein Hinweis. Verlange für eine Sperre keine genaue Datei und Zeile. Fast keiner unserer Befunde nannte sie, auch nicht die schweren, die wir im Code bestätigt haben.
 
 ## Welche Arbeit lässt sich teilen?
 

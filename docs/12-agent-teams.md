@@ -48,7 +48,7 @@ We classified 386 blocking review findings from our own release process. A singl
 - Update to the current main branch, then run the tests. Don't submit with a red or pending check.
 - Make test doubles behave like the real service in every way that matters to the change, including triggers and error responses.
 
-**Tell the reviewer what may block:** a concrete bug, a gap in data, auth, payment or an irreversible step, or a test that doesn't prove the change. Everything else is a note. Don't require an exact file and line before a finding may block. Almost none of our findings gave one, including the serious ones we confirmed in the code.
+**Tell the reviewer what may block:** a concrete bug, a gap in data, auth, payment or an irreversible step, or a test that doesn't prove the change. Red or pending required checks still block. Everything else is a note. Don't require an exact file and line before a finding may block. Almost none of our findings gave one, including the serious ones we confirmed in the code.
 
 ## Which work splits well?
 
