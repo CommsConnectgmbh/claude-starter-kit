@@ -74,6 +74,19 @@ jobs:
           cmp "$checkout/agents/code-reviewer.md" "$HOME/.claude/agents/code-reviewer.md"
           test "$(cat own-guard.py)" = "my guard"
           test "$(cat own-council.md)" = "my council"
+          # A dead symlink or a foreign script with exit code 2 is no working guard.
+          cp "$checkout/settings.example.json" "$HOME/.claude/settings.json"
+          ln -sf "$PWD/gone.py" "$HOME/.claude/hooks/kit-guard.py"
+          "$checkout/install.sh" --yes </dev/null | tee dead.log
+          grep -F "kit-guard is registered but does not work" dead.log
+          echo "raise SystemExit(2)" > own-guard.py
+          ln -sf "$PWD/own-guard.py" "$HOME/.claude/hooks/kit-guard.py"
+          "$checkout/install.sh" --yes </dev/null | tee foreign.log
+          grep -F "kit-guard is registered but does not work" foreign.log
+          # Without --yes an unanswered question means no.
+          echo "my reviewer" > "$HOME/.claude/agents/code-reviewer.md"
+          "$checkout/install.sh" </dev/null
+          test "$(cat "$HOME/.claude/agents/code-reviewer.md")" = "my reviewer"
           # A custom CLAUDE_DIR needs its own path in settings.json.
           CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee third.log
           grep -F "kit-guard is not active" third.log
