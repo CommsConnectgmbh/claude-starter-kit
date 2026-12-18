@@ -6,6 +6,8 @@ Instructions in `CLAUDE.md` are requests. Claude usually follows them, and somet
 |---|---|---|
 | Deny rules | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools | [`settings.example.json`](../settings.example.json) |
 | Guard hook | Checks a command or edit before it runs | [`hooks/kit-guard.py`](../hooks/kit-guard.py) |
+| Project check | Runs your type check or tests before Claude says "done" | [`hooks/stop-check.py`](../hooks/stop-check.py) |
+| Secret check | Stops a commit that contains a key or a `.env` file | [`templates/git-hooks/pre-commit`](../templates/git-hooks/pre-commit) |
 | Agents | Review, test and research in a context of their own | [`agents/`](../agents/) |
 | Skill audit | Shows what your skills cost and where they overlap | [`skills/skill-audit`](../skills/skill-audit/SKILL.md) |
 
@@ -17,6 +19,7 @@ None of this is a sandbox. A determined or manipulated agent can get around it, 
 |---|---|---|
 | `no-verify` | `git commit --no-verify`, `git commit -n`, `git -c core.hooksPath=…`, setting `core.hooksPath` to an absolute path such as `/dev/null` | The check fails, so the agent skips the check |
 | `force-push` | `git push --force`, `-f`, `+branch` | Overwrites work on the remote. `--force-with-lease` stays allowed |
+| `discard-work` | `git reset --hard`, `git checkout .`, `git restore .`, `git clean -f`, `git stash clear`, but only if something would be lost. Commit first and reset in a separate command | Uncommitted work cannot be brought back. After a commit or `git stash -u` the same command passes |
 | `pipe-to-shell` | `curl … \| bash`, `bash -c "$(curl …)"`, `bash <(curl …)` | Runs code nobody has read |
 | `linter-config` | Edits to an existing ESLint, Prettier, Biome, Ruff or similar config | Makes the error disappear and leaves the code as it was. Creating a new config is allowed |
 
@@ -37,9 +40,57 @@ echo '{"tool_name":"Bash","tool_input":{"command":"git commit --no-verify -m x"}
   | python3 ~/.claude/hooks/kit-guard.py; echo "exit $?"
 ```
 
-Expected: a reason and `exit 2`.
+Expected: a reason and `exit 2`. Then start a session and ask Claude to run that git command. Only this shows that `settings.json` calls the hook.
+
+**Go back.** The installer keeps replaced files in `~/.claude/backups/`. Copy them back and remove the `hooks` block from `settings.json`.
 
 The hook needs `python3`. Without it, nothing is blocked. The installer tests this and tells you. The kit is tested on macOS and Linux; the hook is untested on Windows.
+
+## The project check
+
+Claude can believe a change works while the type check is red. `stop-check` runs one command of your choice when Claude wants to finish. If it fails, Claude gets the last lines and keeps working. If it is still red after that, you get a message. A green state is not checked again until a file changes. If the command itself writes files that git sees, it runs every time.
+
+The installer copies the script. You switch it on per project, in `.claude/settings.local.json`, with a command that takes seconds and not minutes:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 310,
+            "command": "[ ! -f \"$HOME/.claude/hooks/stop-check.py\" ] || python3 \"$HOME/.claude/hooks/stop-check.py\" 'npm run typecheck'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+## The secret check
+
+A key that reaches GitHub must be replaced, even if you delete it a minute later. This git hook stops it before the commit. It needs [gitleaks](https://github.com/gitleaks/gitleaks) 8.19 or newer (`brew install gitleaks`) and says so if it is missing. Copy it into each project, from the kit folder:
+
+```bash
+cp -n templates/git-hooks/pre-commit /path/to/project/.git/hooks/
+```
+
+`cp -n` leaves an existing hook alone. If your project uses Husky or another hook manager, add the gitleaks line there instead. It works for your own commits too, not only for Claude's. Git does not run it for a merge without conflicts.
+
+## Rules for one part of the code
+
+A long `CLAUDE.md` costs context in every session. Claude Code can load a rule only when it works with matching files. Put it in `.claude/rules/`, for example `.claude/rules/database.md`:
+
+```markdown
+---
+paths:
+  - "supabase/migrations/**"
+---
+Every new table gets row level security in the same migration.
+```
 
 ## The agents
 

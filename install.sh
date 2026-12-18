@@ -4,7 +4,8 @@
 #   skills: see the Core skills list below
 #   agents: see the Agents list below
 #           legal-de, tax-de   (German legal/tax research — opt-out)
-#   hook:   kit-guard.py       (active only when settings.json registers it)
+#   hooks:  kit-guard.py       (active only when settings.json registers it)
+#           stop-check.py, statusline.py (copied, you switch them on)
 #   settings.json template     (only if you don't have one yet)
 #
 # Run from inside a clone of this repo:
@@ -144,9 +145,13 @@ for a in code-reviewer security-reviewer database-reviewer test-reviewer plan-cr
   install_agent "$a"
 done
 
-sec "Guard hook"
-say "  kit-guard — stops skipped git hooks, force pushes, curl | bash, edits to linter configs"
-install_file kit-guard.py "$SRC_DIR/hooks/kit-guard.py" "$CLAUDE_DIR/hooks/kit-guard.py"
+sec "Hooks"
+say "  kit-guard  — stops skipped git hooks, force pushes, lost work, curl | bash, edits to linter configs"
+say "  stop-check — runs your project check before Claude says done (you switch it on per project)"
+say "  statusline — shows folder, branch, model and context use (you switch it on)"
+for h in kit-guard.py stop-check.py statusline.py; do
+  install_file "$h" "$SRC_DIR/hooks/$h" "$CLAUDE_DIR/hooks/$h"
+done
 
 if [[ -z "$NO_AGENTS" ]]; then
   sec "German legal + tax research agents (--no-agents to skip)"
@@ -174,7 +179,7 @@ elif [[ "$CLAUDE_DIR" != "$HOME/.claude" ]] && grep -q '\$HOME/.claude/hooks/kit
 else
   guard_says=$(printf '%s' "$guard_input" | env -u KIT_GUARD_OFF python3 "$CLAUDE_DIR/hooks/kit-guard.py" 2>&1 >/dev/null) || guard_rc=$?
   # Exit 2 alone proves nothing: python3 also ends with 2 if the file is missing.
-  if [[ "$guard_rc" == "2" && "$guard_says" == *"kit-guard [no-verify]"* ]]; then ok "kit-guard works and is registered."
+  if [[ "$guard_rc" == "2" && "$guard_says" == *"kit-guard [no-verify]"* ]]; then ok "kit-guard blocks a test command, and settings.json names it."
   else warn "kit-guard is registered but does not work (exit $guard_rc). Is python3 installed, and is $CLAUDE_DIR/hooks/kit-guard.py the file from this kit?"; fi
 fi
 

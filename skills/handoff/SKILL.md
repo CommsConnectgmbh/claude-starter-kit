@@ -13,7 +13,7 @@ The next reader knows nothing from this conversation. Write what they cannot fin
 2. Write `HANDOFF.md` in the project folder, or update the existing one. If the project is public or the file would be committed, ask for the place first.
 
 ```markdown
-# Handoff: <task>            <date>
+# Handoff: <task>            <date>, commit <short hash>
 
 **Goal:** what should be true at the end, in the user's words
 **Next step:** the one thing to do first, with file or command
