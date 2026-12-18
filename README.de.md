@@ -14,7 +14,7 @@ Das ist das Fundament, mit dem ein einzelner Gründer neben seinem Hauptjob 12 e
 
 ![/council in Aktion — Claude spielt fünf Perspektiven auf eine Entscheidung durch und gibt eine klare Empfehlung](assets/council-demo.gif)
 
-*Eins der enthaltenen Skills: `/council` spielt fünf Perspektiven auf eine Entscheidung durch und gibt eine klare Empfehlung — echte Aufnahme.*
+*Einer der enthaltenen Skills: `/council` spielt fünf Perspektiven auf eine Entscheidung durch und gibt eine klare Empfehlung — echte Aufnahme.*
 
 ---
 
@@ -34,14 +34,14 @@ cd dein-projekt
 cp ../claude-starter-kit/templates/CLAUDE.example.md CLAUDE.md
 ```
 
-Dann öffne `CLAUDE.md` und fülle die Lücken (5 Minuten). Spar dir das in Zukunft, in jeder Conversation zu wiederholen.
+Dann öffne `CLAUDE.md` und fülle die Lücken (5 Minuten). So musst du es nicht in jedem Gespräch wiederholen.
 
 ---
 
 ## 2. Die Core-Skills installieren (ein Befehl)
 
 ```bash
-cd claude-starter-kit
+cd ../claude-starter-kit
 ./install.sh            # interaktiv — zeigt Diffs und sichert deine Fassung vor dem Überschreiben
 # oder komplett ohne Rückfragen:
 ./install.sh --yes
@@ -82,14 +82,14 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 | [`database-reviewer`](agents/database-reviewer.md) | Prüft Migrationen, Abfragen und Zugriffsregeln, bevor sie echte Daten treffen. |
 | [`test-reviewer`](agents/test-reviewer.md) | Fragt, ob die Tests einen Fehler wirklich finden würden. |
 | [`plan-critic`](agents/plan-critic.md) | Greift einen Plan an, bevor Code entsteht. |
-| [`bug-hunter`](agents/bug-hunter.md) | Findet die belegte Ursache eines Fehlers und liefert eine kleine Nachstellung. |
+| [`bug-hunter`](agents/bug-hunter.md) | Findet die Ursache eines Fehlers, belegt sie und liefert eine kleine Nachstellung. |
 | [`build-fixer`](agents/build-fixer.md) | Bringt einen kaputten Build mit der kleinsten Änderung wieder zum Laufen. |
 | [`simplifier`](agents/simplifier.md) | Schlägt vor, wie funktionierender Code kleiner und klarer wird. |
 | [`researcher`](agents/researcher.md) | Beantwortet eine offene Frage mit Quellen. |
-| [`app-tester`](agents/app-tester.md) | Benutzt deine laufende App wie ein Mensch und meldet, was bricht. |
+| [`app-tester`](agents/app-tester.md) | Benutzt deine laufende App wie ein Mensch und meldet, was nicht funktioniert. |
 | [`fact-checker`](agents/fact-checker.md) | Prüft jede Behauptung in einem Text gegen echte Quellen. |
 | [`docs-checker`](agents/docs-checker.md) | Vergleicht README und Doku mit dem, was der Code tut. |
-| [`release-checker`](agents/release-checker.md) | Entscheidet mit Belegen, ob der Stand bereit ist. |
+| [`release-checker`](agents/release-checker.md) | Entscheidet mit Belegen, ob der Stand veröffentlicht werden kann. |
 | [`legal-de`](agents/legal-de.md), [`tax-de`](agents/tax-de.md) | Deutsche Rechts- und Steuerrecherche mit Quellen. |
 
 **Schutz**
@@ -125,8 +125,10 @@ Der Kern bleibt absichtlich klein. Dazu liegen 197 geprüfte Skills aus 17 Open-
 python3 kit.py list design               # Inhalt eines Pakets
 python3 kit.py info gestures             # Herkunft, Lizenz, was du vorher wissen solltest
 python3 kit.py install design            # ganzes Paket oder einzelne Skills mit Namen
-python3 kit.py --claude-dir ./.claude install web   # nur für das aktuelle Projekt
 python3 kit.py status                    # außerdem: update, remove
+
+# nur für ein Projekt: im Projektordner ausführen
+python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
 Jeder Skill kommt aus seinem Originalprojekt mit festem Stand und wird nur installiert, wenn die Prüfsumme stimmt. Nimm nur die Pakete, die du brauchst: Jeder installierte Skill bringt seine Beschreibung in jede Sitzung mit. Auswahl und vollständige Liste: [Skill-Pakete](docs/14-skill-packs.md) (englisch).

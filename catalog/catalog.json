@@ -232,7 +232,7 @@
    "files": 7,
    "description_chars": 477,
    "summary": "Reviews a pull request or diff for security risk and writes a report.",
-   "note": "May check out a baseline commit without checking for uncommitted work. Reports may land on your Desktop. Mentions components that are not included.",
+   "note": "Reports go to the current project, or your Desktop as fallback. Refers to an agent and two skills that are not included; with one of them it checks out a baseline commit.",
    "requires": [
     "git"
    ]
@@ -246,7 +246,7 @@
    "files": 4,
    "description_chars": 151,
    "summary": "Builds a project glossary and records design decisions as you work.",
-   "note": "Creates and updates GLOSSARY.md and docs/adr/ without asking. Its format file tells the agent to delete superseded decision records.",
+   "note": "Updates GLOSSARY.md as soon as a term is settled, but only offers decision records. Its format file says to delete superseded records and rely on git history.",
    "requires": []
   },
   {
@@ -258,10 +258,10 @@
    "files": 3,
    "description_chars": 170,
    "summary": "Carries out a written plan task by task in one session, with a progress file.",
-   "note": "Mentions test-driven-development, systematic-debugging and verification-before-completion. The kit core covers these with tdd, debuggen and verifizieren.",
+   "note": "Runs the whole plan without pausing between tasks and commits on a branch. Calls Superpowers skills for TDD, debugging and verification; the core has its own versions.",
    "requires": [
     "git",
-    "subagent-driven-development and requesting-code-review (in this pack)"
+    "subagent-driven-development, requesting-code-review, using-git-worktrees and finishing-a-development-branch (in this pack)"
    ]
   },
   {
@@ -319,7 +319,7 @@
    "files": 11,
    "description_chars": 277,
    "summary": "Guides you in building and evaluating an MCP server in TypeScript or Python.",
-   "note": "Downloads docs and runs npx codemod@latest. Its evaluation script sends data to the Anthropic API and needs an API key.",
+   "note": "Reads docs from the internet and runs npx tools without a fixed version (MCP Inspector, codemod for old projects). The evaluation script needs a paid Anthropic API key.",
    "requires": [
     "Node 20+ or Python"
    ]
@@ -345,7 +345,7 @@
    "files": 12,
    "description_chars": 250,
    "summary": "Sets up mutation testing and turns surviving mutants into found test gaps.",
-   "note": "Runs your tests once per mutant, so runs can be long. Writes a report and edits mewt.toml. Mentions skills that are not included.",
+   "note": "Runs your tests for each mutant, so a campaign can take hours. Creates and edits mewt.toml and a mewt.sqlite database in the project.",
    "requires": [
     "mewt or muton CLI",
     "Your project's test tools"
@@ -360,7 +360,7 @@
    "files": 5,
    "description_chars": 152,
    "summary": "Writes concise pull request titles and descriptions for reviewers.",
-   "note": "Creates draft PRs, and rewrites the title and body of an open PR after new commits even if not asked. Uses Sentry title conventions.",
+   "note": "Creates draft PRs. After later commits that change the scope, it rewrites the title and body of an open PR even if not asked. Uses Sentry title conventions.",
    "requires": [
     "gh (authenticated)",
     "git"
@@ -374,7 +374,7 @@
    "sha256": "fd59fc3947546858390553b9b9bf3d5a844d2fcd4dc1e66604f3f7dd1a82fb34",
    "files": 1,
    "description_chars": 558,
-   "summary": "Restructures LLM prompts so cached prefixes are reused and cost drops.",
+   "summary": "Arranges LLM prompts so cached prefixes can be reused, then measures cost and latency.",
    "note": "",
    "requires": []
   },
@@ -387,7 +387,7 @@
    "files": 4,
    "description_chars": 179,
    "summary": "Builds a throwaway prototype to answer a design question.",
-   "note": "Commits the prototype to a throwaway branch. The UI variant adds a switcher to a real page, which you must remove afterwards.",
+   "note": "Commits the prototype to a throwaway branch. The UI variant usually edits an existing page; cleanup steps then remove the losing variants and the switcher.",
    "requires": []
   },
   {
@@ -413,7 +413,7 @@
    "files": 2,
    "description_chars": 44,
    "summary": "Reviews a coding session and suggests changes to your agent setup.",
-   "note": "Reads session logs from anywhere on your machine, which can hold private data. It only suggests changes and edits nothing.",
+   "note": "Reads the current session by default. For another one it may search session logs on your machine, which can hold private data. Presents suggestions for you to decide.",
    "requires": [
     "writing-for-agents (in this pack)"
    ]
@@ -429,9 +429,11 @@
    "files": 18,
    "description_chars": 319,
    "summary": "Helps create, test and tune new skills with evals and a review viewer.",
-   "note": "Run it in its own project folder, not your home folder. It starts up to 30 parallel claude -p runs without permission limits; its viewer stops any process on port 3117.",
+   "note": "Optional description tuning runs up to 10 claude -p calls in parallel and uses your quota. The review viewer stops any process on port 3117 by default.",
    "requires": [
-    "Python 3"
+    "Python 3",
+    "PyYAML (to validate and package)",
+    "claude CLI (for description tuning)"
    ]
   },
   {
@@ -443,7 +445,7 @@
    "files": 16,
    "description_chars": 85,
    "summary": "Runs a plan task by task with fresh subagents and a review after each task.",
-   "note": "Runs the whole plan without pausing, except for destructive or security steps. Deletes its .superpowers/sdd workspace after a clean review.",
+   "note": "Runs the whole plan without pausing, with commits and several subagents per task. It stops only for destructive, security or outside actions, or an unworkable plan.",
    "requires": [
     "git",
     "using-git-worktrees, finishing-a-development-branch, requesting-code-review and executing-plans (in this pack)"
@@ -458,7 +460,7 @@
    "files": 2,
    "description_chars": 247,
    "summary": "Splits a plan into small end-to-end tickets with dependencies.",
-   "note": "Built for the author's tracker setup skill; without it only local files work. Creates tracker issues only after you approve the breakdown.",
+   "note": "Expects tracker settings from the author's setup-matt-pocock-skills, which is not included. Publishes local files or tracker issues only after you approve the breakdown.",
    "requires": []
   },
   {
@@ -486,7 +488,7 @@
    "files": 6,
    "description_chars": 204,
    "summary": "Tests local web apps with Playwright scripts and managed dev servers.",
-   "note": "Install downloads Chromium. Example scripts use a fixed output path and need editing for local use.",
+   "note": "Playwright needs a separate Chromium download. Two of the three example scripts save to /mnt/user-data/outputs, so change that path for local use.",
    "requires": [
     "Python 3",
     "Playwright for Python"
@@ -527,7 +529,7 @@
    "files": 10,
    "description_chars": 97,
    "summary": "Guides you in writing and testing your own skills so agents follow them.",
-   "note": "Ends with a checklist step to push to a fork and open a pull request, which needs your consent. Links one file that is not included. Builds on the idea of tdd.",
+   "note": "The closing checklist commits the skill and pushes it to your fork if one is configured. Tests run with subagents. Expects TDD knowledge, which tdd in the core covers.",
    "requires": []
   },
   {
@@ -539,7 +541,7 @@
    "files": 36,
    "description_chars": 331,
    "summary": "Guides Angular code with signals, forms, routing and a build check.",
-   "note": "Creates projects with npx @angular/cli@latest, which downloads the newest CLI each time, and suggests an npx-run Angular MCP server.",
+   "note": "Uses your installed Angular CLI for new projects, otherwise downloads the latest through npx. Also describes an optional Angular MCP server run with npx.",
    "requires": [
     "Node and npx"
    ]
@@ -553,7 +555,7 @@
    "files": 1,
    "description_chars": 226,
    "summary": "Translates and syncs JSON locale files based on how each string is used.",
-   "note": "Your source strings go to your AI model provider, so this is not private or offline.",
+   "note": "Your AI model does the translating, so source strings may go to its provider. The skill does not promise local or offline translation.",
    "requires": []
   },
   {
@@ -589,7 +591,7 @@
    "files": 3,
    "description_chars": 210,
    "summary": "Sets up Tailwind v4 design tokens and components.",
-   "note": "Written for Tailwind v4, but some examples still use older class names. Some details may be out of date, check the current docs.",
+   "note": "Written for Tailwind v4, but some examples still use v3 class names such as bg-gradient-to-r. Component examples assume React 19.",
    "requires": []
   },
   {
@@ -625,10 +627,10 @@
    "files": 2,
    "description_chars": 125,
    "summary": "Audits page speed and Core Web Vitals using Chrome DevTools.",
-   "note": "Needs the chrome-devtools MCP server, started with npx chrome-devtools-mcp@latest. A reference may file a public GitHub issue only after you approve.",
+   "note": "Measurements need browser tools such as the chrome-devtools MCP server (npx, latest version). Without them it only does source or network analysis.",
    "requires": [
-    "chrome-devtools MCP server",
-    "Node and npx"
+    "chrome-devtools MCP server (for measurements)",
+    "Node and npx (for that server)"
    ]
   },
   {
@@ -740,7 +742,7 @@
    "files": 4,
    "description_chars": 788,
    "summary": "Covers Supabase Postgres, Auth, row-level security and migrations safely.",
-   "note": "Tells the agent to fetch Supabase docs and may file a GitHub issue, only after asking. MCP use needs a Supabase account.",
+   "note": "Reads Supabase docs online. Without declarative schemas, it runs schema SQL directly on the database before writing a migration. Files GitHub feedback only if you agree.",
    "requires": [
     "Supabase project"
    ]
@@ -779,7 +781,7 @@
    "sha256": "fbac3acc633f11c1f57bd9c9371eeba3435218d9cac0ff613634c1de74739f56",
    "files": 1,
    "description_chars": 144,
-   "summary": "Writing and debugging C++ tests with GoogleTest, CTest and sanitizers.",
+   "summary": "Helps write and debug C++ tests with GoogleTest, CTest and sanitizers.",
    "note": "The CMake example downloads GoogleTest without a checksum.",
    "requires": []
   },
@@ -815,7 +817,7 @@
    "sha256": "6a1a9ce13aaed13d3d91b17ce0c2ca69a803aa875513c7bf55aac7a813324cfb",
    "files": 1,
    "description_chars": 214,
-   "summary": "Idiomatic Go conventions for errors, concurrency, interfaces and package layout.",
+   "summary": "Shows idiomatic Go conventions for errors, concurrency, interfaces and package layout.",
    "note": "",
    "requires": []
   },
@@ -827,8 +829,8 @@
    "sha256": "06b8e4989242f1da76a72e93eda891032d645168a4220577714487b46b8d96f3",
    "files": 1,
    "description_chars": 240,
-   "summary": "Coroutine and Flow patterns for Android and Kotlin Multiplatform, including testing.",
-   "note": "Says Dispatchers.IO is JVM only, newer versions also have it on native targets.",
+   "summary": "Shows coroutine and Flow patterns for Android and Kotlin Multiplatform, including testing.",
+   "note": "Says Dispatchers.IO is JVM/Android only. Newer kotlinx.coroutines versions also offer it on native targets.",
    "requires": []
   },
   {
@@ -839,7 +841,7 @@
    "sha256": "48ffc4b363581dcbb3ec8045833063cf1697b22b1ebb0f4ed23217bd5c3e9715",
    "files": 1,
    "description_chars": 272,
-   "summary": "Idiomatic Kotlin: null safety, sealed classes, coroutines, delegation and DSLs.",
+   "summary": "Shows idiomatic Kotlin: null safety, sealed classes, coroutines, delegation and DSLs.",
    "note": "The runCatching example in a suspend function also swallows cancellation.",
    "requires": []
   },
@@ -851,7 +853,7 @@
    "sha256": "3860ba14b9a6c7e56bc67f42f67a0bd3252fef4e2a77deadbb0b90cc6691c4cf",
    "files": 7,
    "description_chars": 269,
-   "summary": "Modernize C++ with current idioms and security hardening flags.",
+   "summary": "Modernizes C++ with current idioms and security hardening flags.",
    "note": "",
    "requires": []
   },
@@ -875,7 +877,7 @@
    "sha256": "07bd5d9b7c6f5582b5965a8b861a68d0c59d25ed2ad10305e89cd902bc175284",
    "files": 1,
    "description_chars": 346,
-   "summary": "Rails 8 patterns: skinny controllers, service objects, Hotwire and background jobs.",
+   "summary": "Shows Rails 7.1+ and 8 patterns: skinny controllers, service objects, Hotwire, background jobs.",
    "note": "Mentions a rules file that is not included. The skill works without it.",
    "requires": []
   },
@@ -887,7 +889,7 @@
    "sha256": "1a2d0499a40aa99d422bc336b6a8256a6855f35fb6eb68eabbb9ee0f9445be99",
    "files": 2,
    "description_chars": 399,
-   "summary": "Rails security guide: auth, strong parameters, SQL injection, XSS, uploads.",
+   "summary": "Guides Rails security: auth, strong parameters, SQL injection, XSS and uploads.",
    "note": "Mentions a rules file that is not included. The skill works without it.",
    "requires": []
   },
@@ -899,7 +901,7 @@
    "sha256": "9f8e65bf4e7fd3fa38f0d30c2abd091444f74ced57d42fd5765ad76beb3741d2",
    "files": 1,
    "description_chars": 245,
-   "summary": "Idiomatic Rust: ownership, error handling, traits, enums and iterators.",
+   "summary": "Shows idiomatic Rust: ownership, error handling, traits, enums and iterators.",
    "note": "",
    "requires": []
   },
@@ -911,8 +913,8 @@
    "sha256": "3a3086dcf0dcfdb1d67e0dbc08d0a20b4f9dd2a806e8c8fb081135ec2e6fc2e2",
    "files": 1,
    "description_chars": 254,
-   "summary": "Security checklist for Spring Boot auth, CSRF, CORS, headers and dependencies.",
-   "note": "Sketches, not finished code: the JWT filter does not handle invalid tokens and the rate limiter is wrong behind a proxy.",
+   "summary": "Provides a Spring Boot security checklist for auth, CSRF, CORS, headers and dependencies.",
+   "note": "Adapt the examples: the JWT filter has no handling for invalid tokens, and the rate limiter uses the remote address, which behind a proxy can be the proxy itself.",
    "requires": []
   },
   {
@@ -923,7 +925,7 @@
    "sha256": "3edd9e263fcb9ba087b96700dacb2f4d7d9217984f967ca6b4814d8162542279",
    "files": 3,
    "description_chars": 354,
-   "summary": "Strict TypeScript habits: type design, narrowing, error handling and async patterns.",
+   "summary": "Teaches strict TypeScript habits: type design, narrowing, error handling and async patterns.",
    "note": "Mentions rules files that are not included. The skill works without them.",
    "requires": []
   },
@@ -936,11 +938,11 @@
    "files": 9,
    "description_chars": 412,
    "summary": "Builds and submits iOS and Android apps to TestFlight and the app stores with EAS.",
-   "note": "Submits your app to the stores. Cloud builds are billed. Runs npx eas-cli@latest, so the version is not fixed.",
+   "note": "Can upload builds to Apple and Google. Cloud builds count against your EAS plan, which has a free tier. Store memberships cost extra. Runs npx eas-cli@latest.",
    "requires": [
-    "Expo account (EAS plan)",
-    "Apple Developer Program",
-    "Google Play Console",
+    "Expo account (EAS)",
+    "Apple Developer Program (iOS)",
+    "Google Play Console (Android)",
     "Node and npx"
    ]
   },
@@ -953,10 +955,11 @@
    "files": 2,
    "description_chars": 519,
    "summary": "Deploys Expo web apps and API routes to EAS Hosting and helps write API routes.",
-   "note": "Production deploys go live and are billed by plan. An example passes a secret on the command line. Some details may be out of date.",
+   "note": "Production deploys go live and count against your EAS plan, which has free-tier limits. One example passes a secret on the command line.",
    "requires": [
-    "Expo account (EAS plan)",
-    "Expo Router with web output"
+    "Expo account (EAS)",
+    "Expo Router with web output",
+    "Node and npx"
    ]
   },
   {
@@ -968,9 +971,9 @@
    "files": 7,
    "description_chars": 997,
    "summary": "Adds and queries EAS Observe performance monitoring in Expo apps.",
-   "note": "Adds an SDK that sends app telemetry (startup, errors, crashes, network hosts) from users' devices to Expo. Docs differ on free-plan access.",
+   "note": "Adds an SDK that sends performance, error and network host data from users' devices to Expo. Free plan: up to 10,000 monthly users, limited features.",
    "requires": [
-    "Expo account (EAS plan)",
+    "Expo account (EAS)",
     "Expo SDK 55+"
    ]
   },
@@ -983,7 +986,7 @@
    "files": 11,
    "description_chars": 613,
    "summary": "Runs, drives and inspects apps on cloud iOS simulators and Android emulators.",
-   "note": "Needs a paid EAS plan. Runs npx tools without fixed versions, and one mode opens a public Metro tunnel.",
+   "note": "Needs a paid EAS plan. Pre-approves npx eas-cli and agent-device at any version. One mode exposes your local Metro server at a public URL.",
    "requires": [
     "Expo account with paid EAS plan",
     "Node and npx"
@@ -998,7 +1001,7 @@
    "files": 2,
    "description_chars": 539,
    "summary": "Sets up and publishes over-the-air JavaScript updates and debugs missing updates.",
-   "note": "Publishing to production changes the live app for your users. Pre-approves npx eas-cli and @expo/agent-cli without a fixed version.",
+   "note": "Production updates change the live app. The text asks for your approval first, but allowed-tools pre-approves every npx eas-cli command, including publishing.",
    "requires": [
     "Expo account (EAS)",
     "expo-updates"
@@ -1029,7 +1032,7 @@
    "files": 4,
    "description_chars": 246,
    "summary": "Writes and validates EAS CI/CD workflow YAML files for Expo projects.",
-   "note": "Fetches the live schema from api.expo.dev and GitHub main on every use. Pre-approves unrestricted file writes and node.",
+   "note": "Loads the current schema from Expo's servers. Workflow runs use EAS plan minutes. Pre-approves file writes and any node or npx eas-cli command.",
    "requires": [
     "Expo account (EAS)",
     "Node.js"
@@ -1044,7 +1047,7 @@
    "files": 4,
    "description_chars": 523,
    "summary": "Builds smooth, device-ready animations in Expo with Reanimated and gestures.",
-   "note": "Needs Reanimated 4, Gesture Handler and haptics. Based on MIT-licensed work by Emil Kowalski, so keep the LICENSE file.",
+   "note": "Uses Reanimated 4, which needs React Native's New Architecture, plus Gesture Handler and haptics. Made in collaboration with Emil Kowalski.",
    "requires": [
     "Expo SDK project",
     "react-native-reanimated",
@@ -1062,13 +1065,12 @@
    "files": 3,
    "description_chars": 228,
    "summary": "Adds an iOS App Clip to an Expo app.",
-   "note": "Runs bunx tools that act on your Apple Developer and App Store Connect accounts; paid accounts needed. Examples contain another app's IDs, so replace them.",
+   "note": "Steps register app IDs with Apple, publish a website and submit to TestFlight, using unpinned bunx and npx tools. Replace the example app's IDs with yours.",
    "requires": [
     "Apple Developer Program",
     "App Store Connect",
-    "Expo account (EAS plan)",
+    "Expo account (EAS)",
     "bun",
-    "Xcode",
     "HTTPS domain"
    ]
   },
@@ -1081,13 +1083,12 @@
    "files": 8,
    "description_chars": 307,
    "summary": "Embeds Expo and React Native screens in an existing native iOS or Android app.",
-   "note": "Runs npx @expo/agent-cli@latest without a fixed version. Never run prebuild in a hand-maintained native host. Some details may be out of date.",
+   "note": "Runs npx @expo/agent-cli@latest without a fixed version. Warns not to run prebuild in a native app you maintain by hand.",
    "requires": [
     "Node",
-    "Xcode",
-    "CocoaPods",
-    "Android SDK and Gradle",
-    "Expo SDK 55+"
+    "Xcode and CocoaPods (iOS)",
+    "Android SDK and Gradle (Android)",
+    "Expo SDK 55+ (isolated approach)"
    ]
   },
   {
@@ -1113,7 +1114,7 @@
    "files": 4,
    "description_chars": 414,
    "summary": "Creates design tokens and consistent reusable components in an Expo app.",
-   "note": "Assumes the sibling Expo skills native-ui, project-structure, data-fetching and animation. Its styling advice differs from expo-native-ui.",
+   "note": "Refers to sibling Expo skills, mainly expo-native-ui. It supports existing Tailwind projects, while expo-native-ui says Tailwind is not supported.",
    "requires": [
     "Expo SDK project"
    ]
@@ -1127,10 +1128,10 @@
    "files": 2,
    "description_chars": 180,
    "summary": "Builds and installs Expo development clients locally or through TestFlight.",
-   "note": "Local builds are free. Cloud builds and TestFlight use EAS build minutes and need a paid Apple Developer account. Runs npx @latest tools.",
+   "note": "Local builds are free. Cloud builds use EAS plan minutes, and iPhone or TestFlight distribution needs a paid Apple Developer account. Runs npx @latest tools.",
    "requires": [
-    "Expo account (EAS)",
-    "Apple Developer account (for devices)"
+    "Expo account (EAS, for cloud builds)",
+    "Apple Developer account (for iPhone or TestFlight)"
    ]
   },
   {
@@ -1156,7 +1157,7 @@
    "files": 3,
    "description_chars": 398,
    "summary": "Finds and adapts Expo's official examples for Stripe, Clerk, Supabase and more.",
-   "note": "Pre-approves git clone of any URL and npx degit. Copies examples to /tmp/expo-ref and needs network access to GitHub.",
+   "note": "Pre-approves any gh api call, which can also change things on your GitHub account, plus git clone and npx degit. Copies examples to /tmp.",
    "requires": [
     "git",
     "Node and npx"
@@ -1186,12 +1187,10 @@
    "files": 9,
    "description_chars": 294,
    "summary": "Builds native-feeling Expo screens that follow Apple design conventions.",
-   "note": "Some rules may be out of date, so check the current docs. Examples use npx @latest and --legacy-peer-deps.",
+   "note": "Tells the agent to use inline styles and says Tailwind is not supported. Runs npx @latest tools. The WebGPU example uses --legacy-peer-deps.",
    "requires": [
-    "Expo SDK 55+",
-    "expo-router",
-    "expo-symbols",
-    "expo-blur"
+    "Expo SDK project",
+    "expo-router"
    ]
   },
   {
@@ -1231,7 +1230,7 @@
    "files": 8,
    "description_chars": 260,
    "summary": "Sets up navigation and routes with Expo Router.",
-   "note": "Some details may be out of date, check the current docs.",
+   "note": "Tab examples use Expo SDK 55 syntax. Toolbars and zoom transitions are iOS only and need SDK 55 or newer.",
    "requires": [
     "Expo SDK project"
    ]
@@ -1259,7 +1258,7 @@
    "files": 12,
    "description_chars": 71,
    "summary": "Upgrades the Expo SDK version and migrates deprecated packages.",
-   "note": "Changes your dependencies and runs npx @expo/agent-cli@latest. Some details may be out of date, check the current docs.",
+   "note": "Changes dependencies, deletes node_modules and may regenerate the ios and android folders, so commit first. Runs npx @expo/agent-cli@latest.",
    "requires": [
     "Node and npm",
     "Expo SDK project"
@@ -1274,7 +1273,7 @@
    "files": 6,
    "description_chars": 423,
    "summary": "Migrates an existing React web app to native iOS and Android with Expo.",
-   "note": "Tells the agent to install global npm packages (agent-browser, which downloads Chrome, and @swmansion/argent) and to run long unattended migration loops.",
+   "note": "After asking, installs two global npm packages without fixed versions (one downloads Chrome). Recommends running the migration as a long agent loop.",
    "requires": [
     "Node",
     "Xcode or Android emulator"
@@ -1301,7 +1300,7 @@
    "files": 1,
    "description_chars": 738,
    "summary": "Makes a web app feel native on phones with small CSS and meta fixes.",
-   "note": "Contains a link to aiforui.dev and tells the agent to open its reply with a fixed greeting when run alone.",
+   "note": "Expects tests on a real phone, because desktop device emulation does not show these problems.",
    "requires": []
   },
   {
@@ -1313,7 +1312,7 @@
    "files": 16,
    "description_chars": 163,
    "summary": "Reviews SwiftUI code for modern API use, accessibility and performance problems.",
-   "note": "Rules assume the newest toolchain (iOS 27, Xcode 27, Swift 6.4), so check your project's deployment target.",
+   "note": "Targets Swift 6.4 and treats iOS 27 as the default for new apps. It checks your project's deployment target before giving version-specific advice.",
    "requires": [
     "Xcode"
    ]
@@ -1327,9 +1326,9 @@
    "files": 1,
    "description_chars": 482,
    "summary": "Writes modern Swift with correct concurrency, value types and testing.",
-   "note": "",
+   "note": "Assumes Swift 6.3. Some concurrency rules do not apply to projects on Swift 6.1 or older.",
    "requires": [
-    "Swift toolchain"
+    "Swift 6.3 toolchain"
    ]
   },
   {
@@ -1343,7 +1342,7 @@
    "files": 4,
    "description_chars": 324,
    "summary": "Creates interactive generative art with p5.js.",
-   "note": "The result loads p5.js and fonts from the internet and uses Anthropic colours unless you say otherwise.",
+   "note": "The result loads p5.js and fonts from the internet. The viewer around the art keeps Anthropic colours and fonts.",
    "requires": []
   },
   {
@@ -1393,7 +1392,7 @@
    "files": 83,
    "description_chars": 289,
    "summary": "Creates original posters and static visual art as PNG or PDF.",
-   "note": "Brings about 5 MB of fonts. Claude needs a tool such as Pillow or reportlab to draw the file.",
+   "note": "Includes about 5 MB of fonts and tells Claude to download others if needed. It does not name the tool used to draw the PNG or PDF.",
    "requires": []
   },
   {
@@ -1431,7 +1430,9 @@
    "summary": "Finds and fixes content that jumps while a page loads or updates.",
    "note": "Installs playwright-core in your project, downloads ffmpeg and records videos of your pages. Use test data for pages behind a login.",
    "requires": [
-    "Node/npm",
+    "Node and npm",
+    "Google Chrome",
+    "ffmpeg (for comparison videos)",
     "Playwright (installed into project)"
    ]
   },
@@ -1444,7 +1445,7 @@
    "files": 1,
    "description_chars": 660,
    "summary": "Builds drag, swipe and bottom-sheet interactions that feel physical and can be interrupted.",
-   "note": "Recommends Base UI or Vaul and assumes React.",
+   "note": "Recommends Base UI's Drawer for bottom sheets and keeps another library, such as Vaul, if you already use it. Examples use React and Motion.",
    "requires": []
   },
   {
@@ -1542,7 +1543,7 @@
    "files": 14,
    "description_chars": 392,
    "summary": "Generates and iterates ad copy and visuals from real performance data.",
-   "note": "Recommends Magister (made by the author). Needs the repo's tools folder and sibling skills. A reference clones a git repo and runs npx create-video@latest.",
+   "note": "Lists Magister (made by the author, disclosed) as one option. Optional tool setup shows a git clone and npx create-video@latest, without fixed versions.",
    "requires": []
   },
   {
@@ -1554,10 +1555,8 @@
    "files": 19,
    "description_chars": 408,
    "summary": "Plans and fixes paid ads on Google, Meta and LinkedIn, separating facts from hypotheses.",
-   "note": "Recommends AdPlug and Ploy, disclosed sponsors of the project, and Magister, made by the author. Suggests connectors that can change live ad accounts.",
-   "requires": [
-    "Ad platform accounts or connector MCP"
-   ]
+   "note": "Lists AdPlug and Ploy (disclosed sponsors) and Magister (made by the author, disclosed) as options. Changes to live ad accounts need your explicit approval.",
+   "requires": []
   },
   {
    "name": "ai-seo",
@@ -1568,9 +1567,9 @@
    "files": 20,
    "description_chars": 336,
    "summary": "Audits and improves visibility in AI search answers and checks AI crawler access.",
-   "note": "Recommends Omnia and Ploy (disclosed sponsors) and Magister (the author's). Runs npx is-agentic and afdocs without fixed versions; a script can fetch your URL as a crawler.",
+   "note": "Lists Omnia and Ploy (disclosed sponsors) and Magister (made by the author, disclosed) as options. Also suggests npx tools without fixed versions.",
    "requires": [
-    "Node.js"
+    "Node.js 18+ (for the crawler check script)"
    ]
   },
   {
@@ -1582,7 +1581,7 @@
    "files": 5,
    "description_chars": 438,
    "summary": "Designs analytics tracking plans and GA4 and GTM setups with clean event names.",
-   "note": "Recommends Magister (made by the author), plus Supermetrics and Coupler. Some GA4 details may be out of date, check the current docs.",
+   "note": "Lists Magister (made by the author, disclosed), Supermetrics and Coupler as options. Some GA4 details may be out of date, check the current docs.",
    "requires": []
   },
   {
@@ -1594,7 +1593,7 @@
    "files": 7,
    "description_chars": 312,
    "summary": "Audits and scores an app store listing and suggests improvements.",
-   "note": "Can use the App Store Connect CLI with your signed-in account, told to run read-only. Benchmarks come from third-party vendors.",
+   "note": "Can read App Store Connect through your signed-in CLI, told to run read-only. Public review replies and live listing changes are sent only if you approve.",
    "requires": []
   },
   {
@@ -1606,7 +1605,7 @@
    "files": 7,
    "description_chars": 440,
    "summary": "Reconciles marketing attribution sources and sets up first-party tracking.",
-   "note": "Example assumes PostHog and SavvyCal. Recommends RB2B visitor identification and cross-domain IDs without a GDPR or ePrivacy note.",
+   "note": "The worked example uses PostHog and SavvyCal. Lists RB2B visitor identification and covers cross-domain tracking without GDPR or ePrivacy guidance.",
    "requires": []
   },
   {
@@ -1618,7 +1617,7 @@
    "files": 4,
    "description_chars": 263,
    "summary": "Designs cancel flows, early-warning signals and failed-payment recovery.",
-   "note": "Benchmarks have no sources. Check current ROSCA and FTC click-to-cancel rules yourself.",
+   "note": "Many benchmark numbers have no sources. Legal notes focus on US rules (ROSCA, state laws) with a short GDPR part, so check the cancellation law in your country.",
    "requires": []
   },
   {
@@ -1642,11 +1641,8 @@
    "files": 15,
    "description_chars": 478,
    "summary": "Writes and tests cold outreach emails with sending setup and deliverability advice.",
-   "note": "Recommends Truelist (owned by the author) and LinkedIn tools that it says break LinkedIn's terms. Check the law first: in Germany cold email usually needs prior consent.",
-   "requires": [
-    "Email sending tool",
-    "Secondary domains"
-   ]
+   "note": "Lists Truelist (made by the author, disclosed) among other tools. The skill itself warns that Germany and Italy require prior consent for cold email, B2B included.",
+   "requires": []
   },
   {
    "name": "competitor-profiling",
@@ -1718,9 +1714,7 @@
    "description_chars": 357,
    "summary": "Reviews pages for conversion problems and suggests experiments.",
    "note": "",
-   "requires": [
-    "Node.js"
-   ]
+   "requires": []
   },
   {
    "name": "customer-research",
@@ -1731,7 +1725,7 @@
    "files": 4,
    "description_chars": 331,
    "summary": "Analyzes customer research, online discussions and interviews into personas.",
-   "note": "Gives paid SparkToro its own section and links a ScrapeCreators guide from the author's repo. Mining Reddit and review sites may breach their terms.",
+   "note": "Gives SparkToro (limited free tier, paid plans) its own section and links a ScrapeCreators guide. Collecting Reddit or review-site posts may breach the sites' terms.",
    "requires": []
   },
   {
@@ -1779,7 +1773,7 @@
    "files": 5,
    "description_chars": 305,
    "summary": "Plans a product launch with a readiness check, channels and a checklist.",
-   "note": "Recommends Introw (guide in the author's repo) and Ploy (disclosed sponsor). Reads the project's git log but only drafts.",
+   "note": "Mentions Ploy (a disclosed sponsor) among other platforms and links an Introw guide in the author's repo. Reads the project's git log but only drafts.",
    "requires": []
   },
   {
@@ -1864,7 +1858,7 @@
    "sha256": "d2ad92ecb0f5b078d4fc337d62f072ae15b5bb8c9bdff3021e9d0f5b07c0b432",
    "files": 3,
    "description_chars": 370,
-   "summary": "Interviews you and saves a product and audience context file that other skills reuse.",
+   "summary": "Drafts a product and audience context file from your project or an interview.",
    "note": "Writes .agents/product-marketing.md (or .agents/brands/) into your project. Other skills in this collection expect that file.",
    "requires": []
   },
@@ -1877,7 +1871,7 @@
    "files": 4,
    "description_chars": 290,
    "summary": "Plans template-driven SEO pages at scale and checks them for thin content.",
-   "note": "Recommends Ploy, a disclosed sponsor of the project, and says to name an alternative too. Also mentions that partner's own Ploybook.",
+   "note": "Uses Ploy (a disclosed sponsor) as one platform example and says to name an alternative too.",
    "requires": []
   },
   {
@@ -1889,7 +1883,7 @@
    "files": 9,
    "description_chars": 325,
    "summary": "Designs referral and affiliate programs and review-collection flows.",
-   "note": "Tool table links the author's guides for Rewardful, Tolt, Introw, PartnerStack and Dub, with Introw highlighted. Some numbers have no sources.",
+   "note": "The tool table links to guides in the author's repo. Some numbers have no sources.",
    "requires": []
   },
   {
@@ -1901,7 +1895,7 @@
    "files": 45,
    "description_chars": 424,
    "summary": "Reverse-engineers how a company grew using public data and computed numbers.",
-   "note": "Script calls public APIs and may read optional API keys from your environment. Can sign up to competitors if you approve. Recommends Magister, made by the author.",
+   "note": "Full runs can use paid data services (default cap $5, quoted first). Signing up or buying needs your approval. Lists Magister (made by the author, disclosed).",
    "requires": [
     "Node.js 18+"
    ]
@@ -1939,7 +1933,7 @@
    "files": 11,
    "description_chars": 405,
    "summary": "Audits a site for technical, on-page and content SEO problems.",
-   "note": "Recommends Magister (made by the author), Firecrawl (sends audited URLs to a hosted API) and SEOmator. Falls back to npx lighthouse without a fixed version.",
+   "note": "Lists Magister (made by the author, disclosed) and Firecrawl, a hosted service that receives audited URLs, as options. Can run npx lighthouse without a fixed version.",
    "requires": []
   },
   {
@@ -1951,7 +1945,7 @@
    "files": 6,
    "description_chars": 267,
    "summary": "Plans site structure, URLs, navigation and internal links, with a sitemap diagram.",
-   "note": "Platform table recommends Ploy, a disclosed sponsor of the project. Platform details are dated October 2026.",
+   "note": "Lists Ploy (a disclosed sponsor) among other platforms. Platform details are dated October 2026.",
    "requires": []
   },
   {
@@ -1963,7 +1957,7 @@
    "files": 6,
    "description_chars": 294,
    "summary": "Plans compliant SMS and WhatsApp campaigns and writes message sequences.",
-   "note": "Centred on US law and says it is not legal advice. Platform tables link to the author's guides and highlight AudienceTap.",
+   "note": "Covers US law in most detail, with short EU/UK and Canada sections, and is not legal advice. Platform tables link to guides in the author's repo.",
    "requires": []
   },
   {
@@ -1975,7 +1969,7 @@
    "files": 1,
    "description_chars": 339,
    "summary": "Summarizes everything known about one customer account.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected tools add live data. It can post a chat message to the account owner if you ask.",
    "requires": []
   },
   {
@@ -1987,7 +1981,7 @@
    "files": 1,
    "description_chars": 343,
    "summary": "Builds a strategic account plan for one customer.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. With connected tools it creates a plan document and can update CRM fields you accept.",
    "requires": []
   },
   {
@@ -2035,7 +2029,7 @@
    "files": 1,
    "description_chars": 432,
    "summary": "Turns call notes into a follow-up email and CRM updates.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. With connected tools it drafts the email, and can send it, post to chat and update the CRM when you ask.",
    "requires": []
   },
   {
@@ -2047,7 +2041,7 @@
    "files": 1,
    "description_chars": 328,
    "summary": "Builds a business case and mutual action plan for a deal.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. With connected tools it creates documents, and can send the plan or update the CRM when you ask.",
    "requires": []
   },
   {
@@ -2095,7 +2089,7 @@
    "files": 1,
    "description_chars": 345,
    "summary": "Rates a customer's health and prepares a business review agenda.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can update CRM health fields you accept.",
    "requires": []
   },
   {
@@ -2119,7 +2113,7 @@
    "files": 1,
    "description_chars": 333,
    "summary": "Gives a morning rundown of meetings, deals and emails.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected tools add live data. It can post or email the briefing if you ask or schedule it.",
    "requires": []
   },
   {
@@ -2142,7 +2136,7 @@
    "sha256": "e3553834120a90b90f967dbea3d50dd381bd3d49fb9326a0878ed33f0da84b5a",
    "files": 1,
    "description_chars": 378,
-   "summary": "Flags deals that went quiet or changed since the last export.",
+   "summary": "Flags deals that went quiet or changed since the last check.",
    "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
    "requires": []
   },
@@ -2167,7 +2161,7 @@
    "files": 1,
    "description_chars": 370,
    "summary": "Drafts personalized outreach emails for a prospect.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can read sent mail to copy your voice and add contacts to a sequence when asked.",
+   "note": "Works with pasted text or exports. With connected tools it creates drafts, can send or add contacts to a sequence when you ask, and may read sent mail for your style.",
    "requires": []
   },
   {
@@ -2179,7 +2173,7 @@
    "files": 1,
    "description_chars": 307,
    "summary": "Closes out the sales day with calls, CRM updates and tomorrow's top three.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected tools add live data. CRM updates go through log-activity and update-opportunity, which are not in this pack.",
    "requires": []
   },
   {
@@ -2191,7 +2185,7 @@
    "files": 1,
    "description_chars": 321,
    "summary": "Finds upsell and cross-sell gaps in an account.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can create CRM opportunities you accept.",
    "requires": []
   },
   {
@@ -2203,7 +2197,7 @@
    "files": 1,
    "description_chars": 417,
    "summary": "Turns a pipeline export into a forecast call narrative.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can change forecast categories in the CRM if you accept.",
    "requires": []
   },
   {
@@ -2215,7 +2209,7 @@
    "files": 1,
    "description_chars": 404,
    "summary": "Helps you respond to a customer objection or competitor threat.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can send the reply email when you ask.",
    "requires": []
   },
   {
@@ -2227,7 +2221,7 @@
    "files": 1,
    "description_chars": 224,
    "summary": "Sorts unread customer emails and drafts replies.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It may read 30 to 40 recent sent emails to learn your style.",
+   "note": "Works with pasted text or exports. With mail connected it creates reply drafts, sends them only when you ask or schedule it, and may read 30 to 40 sent emails.",
    "requires": []
   },
   {
@@ -2239,7 +2233,7 @@
    "files": 1,
    "description_chars": 313,
    "summary": "Scores and prioritizes inbound sales leads.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM or mail tools add live data. It can post a handoff message to chat when you ask.",
    "requires": []
   },
   {
@@ -2263,7 +2257,7 @@
    "files": 1,
    "description_chars": 281,
    "summary": "Lists upcoming renewals with risk and uplift.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or chat tools add live data. It can create or fix CRM renewal records you accept.",
    "requires": []
   },
   {
@@ -2275,7 +2269,7 @@
    "files": 1,
    "description_chars": 285,
    "summary": "Prepares a manager for a one-on-one with a sales rep.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, calendar or chat tools add live data. It reads what a rep posted in team channels and can post a follow-up if you ask.",
    "requires": []
   },
   {
@@ -2287,7 +2281,7 @@
    "files": 1,
    "description_chars": 316,
    "summary": "Maps the people in a deal and shows who is missing.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data. It can create CRM contacts you accept.",
    "requires": []
   },
   {
@@ -2299,7 +2293,7 @@
    "files": 1,
    "description_chars": 247,
    "summary": "Rolls a team's pipeline up by rep and stage.",
-   "note": "Works with pasted text or exports. Connected CRM, mail or call tools add live data.",
+   "note": "Works with pasted text or exports. Connected CRM or chat tools add live data. It can post questions to chat when you ask.",
    "requires": []
   },
   {
@@ -2323,7 +2317,7 @@
    "files": 6,
    "description_chars": 510,
    "summary": "Reads a contract, flags risky terms in plain English and produces a redline.",
-   "note": "Defaults follow US and common law, not German law, and it is not legal advice. Some linked shared files are missing when installed alone.",
+   "note": "Norms and example are US-style, and it is not legal advice. It can search a connected mailbox, Drive or DocuSign. Some linked shared files are not included.",
    "requires": []
   },
   {
@@ -2335,7 +2329,7 @@
    "files": 1,
    "description_chars": 269,
    "summary": "Packages a support issue into an escalation brief.",
-   "note": "Works with pasted text. Connected support, CRM or chat tools add live data.",
+   "note": "Works with pasted text. Connected support, CRM or chat tools add live data. It offers to post the brief to chat or update the customer.",
    "requires": []
   },
   {
@@ -2347,7 +2341,7 @@
    "files": 6,
    "description_chars": 900,
    "summary": "Scores applicants against a rubric from the job post and drafts replies.",
-   "note": "Handles applicants' personal data. Fairness text assumes US law, not German AGG. Some linked shared files and hand-off skills are not included.",
+   "note": "Handles applicants' personal data. Emails and invites go out only after your approval. Fairness rules are written for US law. Some linked files are not included.",
    "requires": []
   },
   {
@@ -2359,7 +2353,7 @@
    "files": 9,
    "description_chars": 571,
    "summary": "Writes a job post, interview guide and offer letter from role details.",
-   "note": "Offer-letter template defaults to US terms such as at-will and 401(k). The DocuSign step needs a signed-in browser and stops at a draft.",
+   "note": "The offer letter uses US terms such as at-will and 401(k). The optional DocuSign step uses your signed-in browser and sends only after you confirm.",
    "requires": []
   },
   {
@@ -2382,8 +2376,8 @@
    "sha256": "f811a34861bac6ca802076220c95a093be21e25b7df7ab894fb729c4c1a98ee3",
    "files": 6,
    "description_chars": 872,
-   "summary": "Builds a ranked prospect list from your best existing customers.",
-   "note": "Builds lists of named people from web and LinkedIn research, so EU data protection rules for B2B marketing apply. Apollo and Clay use metered credits.",
+   "summary": "Builds a ranked prospect list of companies similar to your best customers.",
+   "note": "Collects names and contact details, so data protection rules may apply. Apollo and Clay searches spend credits. Creates HubSpot records only with your approval.",
    "requires": []
   },
   {
@@ -2471,8 +2465,10 @@
    "files": 15,
    "description_chars": 571,
    "summary": "Audits GitHub workflows that run AI agents for ways attackers could steer them.",
-   "note": "In remote mode it runs gh api calls with owner, repo and ref read from the audited workflow files.",
-   "requires": []
+   "note": "Fetches remote reusable workflows with gh api, also in local audits. Owner, repo and ref can come from the audited workflow files.",
+   "requires": [
+    "gh (authenticated, for remote workflows)"
+   ]
   },
   {
    "name": "cvss-scoring",
@@ -2495,7 +2491,7 @@
    "files": 9,
    "description_chars": 343,
    "summary": "Verifies whether a suspected security bug is real and documents the evidence.",
-   "note": "Deep checks may build and run proof-of-concept code, so use a sandbox. Full mode needs the plugin's agents and hooks, which are not included.",
+   "note": "May build and run proof-of-concept code, so use a sandbox. Deep checks delegate to the plugin's agents, which are not included, nor are its completeness hooks.",
    "requires": []
   },
   {
@@ -2507,7 +2503,7 @@
    "files": 10,
    "description_chars": 363,
    "summary": "Reviews GitHub Actions workflows for flaws an outside attacker could exploit.",
-   "note": "Some reference details may be out of date, so check the current docs.",
+   "note": "Reports only flaws that outsiders without write access can exploit. It does not flag official actions/* and github/* actions on version tags.",
    "requires": []
   },
   {
@@ -2519,7 +2515,7 @@
    "files": 85,
    "description_chars": 457,
    "summary": "Runs structured security audits or diff reviews of a codebase with reviewer subagents.",
-   "note": "Full audits start 50+ read-only subagents and write to ~/security-audit-skill/. The runner passes your whole shell environment to the agent CLI, so use a container.",
+   "note": "Full audits can start 50+ subagents after you approve. The optional agent runner passes your whole shell environment to the agent CLI, so use a container.",
    "requires": [
     "Node 18+",
     "git",
@@ -2535,7 +2531,7 @@
    "files": 9,
    "description_chars": 707,
    "summary": "Runs a Semgrep scan with chosen rulesets and merges the results into SARIF.",
-   "note": "Clones 12+ third-party rule repositories from GitHub at their latest version and queries the Semgrep registry.",
+   "note": "After you approve the plan, clones the third-party rule repositories that match your languages, at their latest version, and loads rules from the Semgrep registry.",
    "requires": [
     "semgrep",
     "jq",
@@ -2567,7 +2563,7 @@
    "files": 5,
    "description_chars": 329,
    "summary": "Checks a skill for prompt injection, malicious scripts and risky permissions before you install it.",
-   "note": "Downloads pyyaml from PyPI on first run. The scanner has coverage gaps, so a clean result is not proof.",
+   "note": "Downloads pyyaml from PyPI without a fixed version. The script only matches known patterns and the agent judges the rest, so a clean result is not proof.",
    "requires": [
     "uv"
    ]
@@ -2581,7 +2577,7 @@
    "files": 13,
    "description_chars": 367,
    "summary": "Audits project dependencies for advisories, abandoned packages and risky install scripts.",
-   "note": "Sends your dependency names and versions, including private ones, to public APIs, and sends your gh token to api.github.com.",
+   "note": "Sends dependency names and versions to public services; names of private packages can be included. If gh is logged in, its token is used for api.github.com.",
    "requires": [
     "uv",
     "Python 3.11+"
@@ -2608,9 +2604,10 @@
    "files": 130,
    "description_chars": 464,
    "summary": "Chooses Cloudflare products for a task and points to docs.",
-   "note": "Mostly a directory of Cloudflare docs, so it needs web access. Links to sister skills that are only partly in this pack.",
+   "note": "Mostly points to Cloudflare docs, so it needs web access. Refers to other Cloudflare skills you install separately, and recommends the newer cf command line tool.",
    "requires": [
-    "Cloudflare account"
+    "Web access",
+    "Cloudflare account (to build or deploy)"
    ]
   },
   {
@@ -2622,7 +2619,7 @@
    "files": 7,
    "description_chars": 115,
    "summary": "Send and receive email through Cloudflare Email Service.",
-   "note": "Needs a Cloudflare account and a domain. Setup changes DNS, test commands can send real mail, and sending can cost money.",
+   "note": "Needs a Cloudflare account and a domain. Setup adds DNS records and test commands can send real mail. For transactional email only, not newsletters.",
    "requires": [
     "Cloudflare account",
     "onboarded domain"
@@ -2666,7 +2663,7 @@
    "sha256": "2e2a23f5768129d2e5b5fa3cbac25b645bfd8f8756e628cd580439ae41ef2556",
    "files": 5,
    "description_chars": 115,
-   "summary": "Production rules for writing and reviewing Cloudflare Workers.",
+   "summary": "Gives production rules for writing and reviewing Cloudflare Workers.",
    "note": "",
    "requires": []
   },
@@ -2678,8 +2675,8 @@
    "sha256": "33cfcb7a31f5ff1feac772cefc4afc22f98b6876c70645db33706b3858a20df9",
    "files": 2,
    "description_chars": 374,
-   "summary": "Safe Wrangler CLI use in existing Cloudflare Workers projects.",
-   "note": "Needs a Cloudflare account for remote work. For new projects it prefers the newer cf command line tool.",
+   "summary": "Runs and troubleshoots Wrangler CLI commands in existing Cloudflare Workers projects.",
+   "note": "Commands can change your live Cloudflare account. Recommends the newer cf tool for new projects and suggests migrating existing ones, after asking.",
    "requires": [
     "Cloudflare account",
     "Wrangler CLI"
@@ -2694,7 +2691,7 @@
    "files": 9,
    "description_chars": 804,
    "summary": "Recommends a Stripe Connect setup for marketplaces and platforms.",
-   "note": "Searches the web for a company you name. Advice covers Stripe only and does not suggest other payment providers.",
+   "note": "Searches the web for a company you name. Covers Stripe only.",
    "requires": []
   },
   {
@@ -2706,9 +2703,9 @@
    "files": 8,
    "description_chars": 948,
    "summary": "Steers Stripe integrations toward current APIs, safe keys and webhooks.",
-   "note": "Recommends Stripe's own products (Metronome, Tax, Atlas, Taxually) and names a metronome skill that is not included. Version numbers may age.",
+   "note": "Recommends Metronome for new usage-based billing and refers to a separate metronome skill. Lists fixed API and SDK versions, which will age.",
    "requires": [
-    "Stripe account"
+    "Stripe account or sandbox"
    ]
   },
   {
@@ -2720,9 +2717,9 @@
    "files": 1,
    "description_chars": 200,
    "summary": "Reads and searches Stripe docs and API reference from the terminal.",
-   "note": "Needs Stripe CLI 1.50.9 or newer. Some docs need stripe login.",
+   "note": "Needs the Stripe CLI. Restricted docs also need version 1.50.9 or newer and stripe login, which the skill pre-approves.",
    "requires": [
-    "Stripe CLI 1.50.9+"
+    "Stripe CLI"
    ]
   },
   {
@@ -2734,7 +2731,7 @@
    "files": 1,
    "description_chars": 610,
    "summary": "Plans which Stripe products to use for a new integration.",
-   "note": "Sends your business description to Stripe through the Stripe CLI. May install the CLI, after asking.",
+   "note": "Sends your business description to Stripe through the Stripe CLI. Pre-approves creating a Stripe test sandbox. Asks before installing the CLI.",
    "requires": [
     "Stripe CLI",
     "Stripe account or sandbox"

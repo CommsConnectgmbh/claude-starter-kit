@@ -653,7 +653,7 @@ def resolve_installed(cat, claude, targets):
             found = [t]
         else:
             raise UsageError("unknown name '%s'.%s" % (t, _close(t, list(cat["packs"]) + list(cat["by_name"]) + have + ["all"])))
-        out += [n for n in found if n not in out]
+        out += [n for n in dict.fromkeys(found) if n not in out]
     return out
 
 

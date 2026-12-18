@@ -565,6 +565,14 @@ class Review(KitCase):
         self.assertEqual(self.kit("remove", "all", "--yes").returncode, 0)
         self.assertEqual([p.name for p in (self.claude / "skills").iterdir()], [])
 
+    def test_3_removing_a_pack_names_each_skill_once(self):
+        self.install_all()
+        pack = self.cat["skills"][0]["pack"]
+        size = sum(s["pack"] == pack for s in self.cat["skills"])
+        r = self.kit("remove", pack, "--yes")
+        self.assertIn("Will remove %d skill(s)" % size, r.all)
+        self.assertNotIn("no longer a skill", r.all)
+
     # 4. unexpected errors
     def test_4_nul_in_member_name_fails_only_that_skill(self):
         def nul(tar, top):

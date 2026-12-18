@@ -39,7 +39,7 @@ Then open `CLAUDE.md` and fill in the blanks (5 minutes). Saves you from repeati
 ## 2. Install the core skills (one command)
 
 ```bash
-cd claude-starter-kit
+cd ../claude-starter-kit
 ./install.sh            # interactive — shows diffs and saves your version before overwriting
 # or fully non-interactive:
 ./install.sh --yes
@@ -123,8 +123,10 @@ The core stays small on purpose. On top of it, 197 reviewed skills from 17 open-
 python3 kit.py list design               # what is in a pack
 python3 kit.py info gestures             # source, license, what to know before installing
 python3 kit.py install design            # whole pack, or single skills by name
-python3 kit.py --claude-dir ./.claude install web   # only for the project you are in
 python3 kit.py status                    # also: update, remove
+
+# only for one project: run this in the project folder
+python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
 Every skill comes from its original project at a fixed commit and is installed only if its checksum matches. Take the packs you need: each installed skill adds its description to every session. How we chose, and the full list: [skill packs](docs/14-skill-packs.md).
@@ -183,7 +185,7 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 
 ## What else is in the repo (optional)
 
-> Note: most in-depth guides under `docs/` and the two domain agents are currently **German-only** (they're German legal/tax research agents). The skills, patterns and templates themselves are language-agnostic.
+> Note: the two agents `legal-de` and `tax-de` are in German, because they cover German law and tax.
 
 | What | For what |
 |---|---|
