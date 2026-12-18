@@ -17,7 +17,7 @@
     ]
   },
 
-  "_comment_hooks": "kit-guard stops skipped git hooks, plain force pushes, downloads piped into a shell and edits to existing linter configs. Switch off single rules with KIT_GUARD_OFF, see docs/12-guardrails-and-review.md. The file test matters: python3 exits with 2 for a missing script, and 2 means block.",
+  "_comment_hooks": "kit-guard stops skipped git hooks, plain force pushes, downloads piped into a shell and edits to existing linter configs. Switch off single rules with KIT_GUARD_OFF, see docs/13-guardrails-and-review.md. The file test matters: python3 exits with 2 for a missing script, and 2 means block.",
   "hooks": {
     "PreToolUse": [
       {

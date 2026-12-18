@@ -15,3 +15,7 @@
   Use an approved business workspace covered by a data processing agreement or process
   those data locally. Never send them to Gemini. Check the worktree and prompt before any
   handoff. Install the `privacy-guard.py --brain` hook for additional checks.
+- Use 3 to 5 agents only when work splits into at least three independent parts with separate
+  files. Keep coupled work with one agent. Give each agent one complete assignment, then stop it.
+  Near 200k tokens of context, save the state and continue with a fresh agent. If the same change
+  is blocked twice, rethink its scope before resubmitting.

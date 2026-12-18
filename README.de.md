@@ -47,7 +47,7 @@ cd ../claude-starter-kit
 ./install.sh --yes
 ```
 
-Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Hook `kit-guard` ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert. Hast du schon eine, bleibt sie unverändert und der Hook ist erst aktiv, wenn du [zwei Blöcke übernimmst](docs/12-guardrails-and-review.md#the-guard-hook).
+Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Hook `kit-guard` ein. Mit `--no-agents` überspringst du die deutschen Rechts- und Steuer-Agents. Die Vorlage für `settings.json` wird nur bei fehlender Einstellungsdatei kopiert. Hast du schon eine, bleibt sie unverändert und der Hook ist erst aktiv, wenn du [zwei Blöcke übernimmst](docs/13-guardrails-and-review.md#the-guard-hook).
 
 | Skill | Wofür |
 |---|---|
@@ -100,7 +100,7 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 | Sperrregeln in [`settings.example.json`](settings.example.json) | Verhindern, dass Claude `.env`-Dateien, `~/.ssh` und `~/.aws` mit seinen Dateiwerkzeugen liest. |
 | [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Kurze Arbeitsregeln für alle Projekte: erst suchen, dann bauen, mit Beleg delegieren, vor „fertig“ prüfen. |
 
-Funktionsweise und Abschalten: [Anleitung zu Schutz und Prüfung](docs/12-guardrails-and-review.md) (englisch). Der Vergleich: [dieses Kit neben ECC](docs/13-kit-vs-ecc.md) (englisch).
+Funktionsweise und Abschalten: [Anleitung zu Schutz und Prüfung](docs/13-guardrails-and-review.md) (englisch). Der Vergleich: [dieses Kit neben ECC](docs/14-kit-vs-ecc.md) (englisch).
 
 ### Weitere Skills nach Thema
 
@@ -131,7 +131,7 @@ python3 kit.py status                    # außerdem: update, remove
 python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
-Jeder Skill kommt aus seinem Originalprojekt mit festem Stand und wird nur installiert, wenn die Prüfsumme stimmt. Nimm nur die Pakete, die du brauchst: Jeder installierte Skill bringt seine Beschreibung in jede Sitzung mit. Auswahl und vollständige Liste: [Skill-Pakete](docs/14-skill-packs.md) (englisch).
+Jeder Skill kommt aus seinem Originalprojekt mit festem Stand und wird nur installiert, wenn die Prüfsumme stimmt. Nimm nur die Pakete, die du brauchst: Jeder installierte Skill bringt seine Beschreibung in jede Sitzung mit. Auswahl und vollständige Liste: [Skill-Pakete](docs/15-skill-packs.md) (englisch).
 
 Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so sieht das aus ([GIF oben](#claude-starter-kit), [wie es entsteht](assets/council-demo/)).
 
@@ -198,11 +198,12 @@ Hat dir das einen Nachmittag Doku-Wühlen gespart? Ein ⭐ hilft anderen im DACH
 | [`docs/08-third-party-accounts.md`](docs/08-third-party-accounts.md) | **Welche Drittanbieter-Accounts du wofür brauchst** — Sign-up-Links, Free-Tier-Status, was das Kit minimal vs erweitert braucht |
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO mit einer Mess-Engine** — das `claude-seo`-Plugin sauber installieren (`/seo audit <url>`), die Python-Deps-Falle auf macOS umgehen, und welche Fixes wirklich Rankings bewegen |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token-Effizienz — was wirklich hilft, was Hype ist** — warum `CLAUDE.md` der echte Hebel ist, und wie du jedes „70× weniger Tokens"-Tool in 10 Minuten am eigenen Repo misst statt es zu glauben |
-| [`docs/12-guardrails-and-review.md`](docs/12-guardrails-and-review.md) | **Schutz, unabhängige Prüfung, Skill-Audit** (englisch): was der Hook stoppt, wie du Regeln abschaltest, wie du den Prüf-Agent beauftragst |
-| [`docs/13-kit-vs-ecc.md`](docs/13-kit-vs-ecc.md) | **Dieses Kit neben ECC** (englisch): was wer besser macht, was wir übernommen und was wir weggelassen haben |
-| [`docs/14-skill-packs.md`](docs/14-skill-packs.md) | **Skill-Pakete** (englisch): wie ausgewählt wurde, vollständige Liste mit Herkunft und Lizenz |
+| [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Schutz, unabhängige Prüfung, Skill-Audit** (englisch): was der Hook stoppt, wie du Regeln abschaltest, wie du den Prüf-Agent beauftragst |
+| [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **Dieses Kit neben ECC** (englisch): was wer besser macht, was wir übernommen und was wir weggelassen haben |
+| [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill-Pakete** (englisch): wie ausgewählt wurde, vollständige Liste mit Herkunft und Lizenz |
 | [`kit.py`](kit.py) | Installer für die Skill-Pakete |
 | [Erweitertes Setup](docs/11-advanced-setup.de.md) | Optionale Modellrollen mit Claude, Codex, Gemini und Ollama, Preise und Datengrenzen, Gemini-Programmierung im abgesicherten Worktree und ein Einstieg mit Claude Pro allein. |
+| [Agententeams](docs/12-agent-teams.de.md) | **Wann mehr Agenten helfen und wann sie nur mehr kosten**: Teamgröße, kurzlebige Agenten, Auftragsvorlage und gebündelte Prüfung, gestützt auf Messwerte von Anthropic und eigene |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Echte deutsche Recht- und Steuer-Recherche-Agenten** als Praxis-Beispiel wie ein Domain-Agent aufgebaut wird (Quellenpflicht, Disclaimer, Workflow) |
 | [`templates/memory/`](templates/memory/) | Beispiel wie Memory-Einträge aussehen sollten |
 | [`templates/desktop-launchers/`](templates/desktop-launchers/) | **Doppelklick-Starter** für Mac (`.command`) + Windows (`.bat`) — Claude direkt im Skip-Permissions-Modus |

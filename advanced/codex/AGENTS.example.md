@@ -15,3 +15,6 @@
   some identifiers and credentials. Names and terms in prose require human checks.
 - Condense long documents locally with docling and Ollama. Verify amounts and deadlines from
   the original. Count and calculate with scripts.
+- Split work across 3 to 5 agents only when at least three parts are independent and use separate
+  files. Keep coupled work with one agent. End each agent after its assignment and restart from a saved handoff near 200k tokens.
+  If the same change is blocked twice, rethink its scope before resubmitting.

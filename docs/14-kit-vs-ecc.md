@@ -20,7 +20,7 @@ The last three rows come from this kit's own [`skill_audit.py`](../skills/skill-
 
 ## The difference in approach
 
-ECC is one large collection and covers many languages and coding tools. This kit writes a small core itself and picks the rest: we searched 28 open-source collections, ECC included, shortlisted 408 skills, kept 197 and had every kept one read in full. The [skill packs page](14-skill-packs.md) lists them with source, license and what to know before installing. 26 of them come from ECC, because they were the best we found for their topic.
+ECC is one large collection and covers many languages and coding tools. This kit writes a small core itself and picks the rest: we searched 28 open-source collections, ECC included, shortlisted 408 skills, kept 197 and had every kept one read in full. The [skill packs page](15-skill-packs.md) lists them with source, license and what to know before installing. 26 of them come from ECC, because they were the best we found for their topic.
 
 ## Part by part
 
@@ -30,7 +30,7 @@ ECC is one large collection and covers many languages and coding tools. This kit
 | Origin and safety of skills | Kit | Every pack skill has a fixed commit, a checksum, a license and, where we found something to know, a note. Changed copies are never overwritten without a backup |
 | Review agents | Even | See the test below |
 | Number of agents | ECC | Many of its 72 agents are the same role for another language. We wrote one per role that adapts to the project |
-| Protective hooks | ECC for range, kit for simplicity | ECC registers 30 hook commands. [`kit-guard`](12-guardrails-and-review.md) has four rules you can read in a few minutes |
+| Protective hooks | ECC for range, kit for simplicity | ECC registers 30 hook commands. [`kit-guard`](13-guardrails-and-review.md) has four rules you can read in a few minutes |
 | Testing and verification | Kit | Same core idea in far less text: [`tdd`](../skills/tdd/SKILL.md) has 203 words, ECC's `tdd-workflow` 3,324 |
 | Founder topics | Kit | Demand check before building, contracts, sales, pricing, German legal and tax agents |
 | Support for other coding tools | ECC | Installers for Codex, Cursor, Gemini CLI, OpenCode and others. This kit is for Claude Code |

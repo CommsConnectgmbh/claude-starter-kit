@@ -17,7 +17,7 @@ class Docs(unittest.TestCase):
         self.cat = json.loads(read("catalog", "catalog.json"))
 
     def test_pack_page_lists_every_skill_at_its_pinned_commit(self):
-        page = read("docs", "14-skill-packs.md")
+        page = read("docs", "15-skill-packs.md")
         for s in self.cat["skills"]:
             src = self.cat["sources"][s["source"]]
             row = [line for line in page.splitlines() if line.startswith("| `%s` |" % s["name"])]

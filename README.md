@@ -45,7 +45,7 @@ cd ../claude-starter-kit
 ./install.sh --yes
 ```
 
-This installs all core skills and agents listed below and the `kit-guard` hook. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists. If you already have one, it stays untouched and the hook stays off until you [merge two blocks](docs/12-guardrails-and-review.md#the-guard-hook).
+This installs all core skills and agents listed below and the `kit-guard` hook. Use `--no-agents` to skip the German legal and tax agents. The installer adds the `settings.json` template only when no settings file exists. If you already have one, it stays untouched and the hook stays off until you [merge two blocks](docs/13-guardrails-and-review.md#the-guard-hook).
 
 | Skill | For what |
 |---|---|
@@ -98,7 +98,7 @@ This installs all core skills and agents listed below and the `kit-guard` hook. 
 | Deny rules in [`settings.example.json`](settings.example.json) | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools. |
 | [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Short working rules for all projects: search before building, delegate with evidence, verify before "done". |
 
-How they work and how to switch them off: [guardrails guide](docs/12-guardrails-and-review.md). How it compares: [this kit next to ECC](docs/13-kit-vs-ecc.md).
+How they work and how to switch them off: [guardrails guide](docs/13-guardrails-and-review.md). How it compares: [this kit next to ECC](docs/14-kit-vs-ecc.md).
 
 ### More skills by topic
 
@@ -129,7 +129,7 @@ python3 kit.py status                    # also: update, remove
 python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
-Every skill comes from its original project at a fixed commit and is installed only if its checksum matches. Take the packs you need: each installed skill adds its description to every session. How we chose, and the full list: [skill packs](docs/14-skill-packs.md).
+Every skill comes from its original project at a fixed commit and is installed only if its checksum matches. Take the packs you need: each installed skill adds its description to every session. How we chose, and the full list: [skill packs](docs/15-skill-packs.md).
 
 Try it: type `/council Should I ship my half-built feature to ten users now, or finish it first?` in Claude Code — this is what it looks like ([GIF above](#claude-starter-kit), [how it's made](assets/council-demo/)).
 
@@ -199,9 +199,10 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 | [`docs/09-seo.md`](docs/09-seo.md) | **SEO with a measuring engine** — install the `claude-seo` plugin cleanly (`/seo audit <url>`), dodge the macOS Python-deps trap, and which fixes actually move rankings |
 | [`docs/10-token-efficiency.md`](docs/10-token-efficiency.md) | **Token efficiency — what actually helps, what's hype** — why `CLAUDE.md` is the real lever, and how to measure any "70× fewer tokens" tool against your own repo in ten minutes instead of believing the benchmark |
 | [Advanced setup](docs/11-advanced-setup.md) | Optional model roles for Claude, Codex, Gemini and Ollama, pricing and data boundaries, protected Gemini coding in a worktree and a Claude Pro-only starting point. |
-| [`docs/12-guardrails-and-review.md`](docs/12-guardrails-and-review.md) | **Guardrails, independent review, skill audit** — what the hook stops, how to switch rules off, how to brief the review agent |
-| [`docs/13-kit-vs-ecc.md`](docs/13-kit-vs-ecc.md) | **This kit next to ECC** — what each does better, what we took over and what we left out |
-| [`docs/14-skill-packs.md`](docs/14-skill-packs.md) | **Skill packs**: how the skills were chosen, the full list with sources and licenses |
+| [Agent teams](docs/12-agent-teams.md) | **When more agents help, and when they just cost more** — team size, short-lived agents, a brief to copy, batched review, based on Anthropic's measurements and our own |
+| [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Guardrails, independent review, skill audit** — what the hook stops, how to switch rules off, how to brief the review agent |
+| [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **This kit next to ECC** — what each does better, what we took over and what we left out |
+| [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill packs**: how the skills were chosen, the full list with sources and licenses |
 | [`kit.py`](kit.py) | Installer for the skill packs |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Real German legal & tax research agents** as a worked example of how a domain agent is built (source discipline, disclaimer, workflow) |
 | [`templates/memory/`](templates/memory/) | Example of what memory entries should look like |
