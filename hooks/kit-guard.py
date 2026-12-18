@@ -8,9 +8,9 @@ exit 0.
 
 Rules:
   no-verify      Bash: git commands that skip hooks (--no-verify on commit,
-                 push, merge, rebase, am, pull; commit -n; -c core.hooksPath=...;
+                 push, merge, rebase, am, pull; commit -n, am -n; -c core.hooksPath=...;
                  git config core.hooksPath set to an empty or absolute path).
-  force-push     Bash: git push with --force, -f or a +refspec
+  force-push     Bash: git push with --force, -f, --mirror or a +refspec
                  (--force-with-lease and --force-if-includes are fine).
   pipe-to-shell  Bash: curl/wget output piped into a shell or interpreter
                  that reads its program from stdin, or run through
@@ -30,7 +30,7 @@ example KIT_GUARD_OFF=force-push,linter-config, or to "all".
 Honest limit: this is a guard rail against habits, not a sandbox. NOT covered:
 aliases (shell or git), shell variables used as command or option, scripts
 and files that contain the command, eval of anything but a download, xargs,
-find -exec, ssh/docker wrappers, HUSKY=0 and similar env switches, hooksPath
+find -exec, env -S, ssh/docker wrappers, HUSKY=0 and similar env switches, hooksPath
 values that start with a variable, `bash <<EOF` bodies, heredoc bodies in
 general (they are skipped, also when they would expand $(...)), `case`
 patterns, rm, git rm -f, git reset --merge, git stash drop, git worktree remove
@@ -49,7 +49,7 @@ import sys
 MESSAGES = {
     "no-verify": "do not skip git hooks (--no-verify, commit -n, core.hooksPath). "
                  "Fix what the hook reports, then commit normally.",
-    "force-push": "do not force-push (--force, -f, +refspec). "
+    "force-push": "do not force-push (--force, -f, --mirror, +refspec). "
                   "Use --force-with-lease, or ask the user to run it.",
     "pipe-to-shell": "do not run a download directly in a shell or interpreter. "
                      "Download to a file, read it, then run it.",
@@ -66,10 +66,12 @@ SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
 KEYWORDS = {"if", "then", "elif", "else", "do", "while", "until", "!", "{"}
 # Wrapper programs: (options with a separate value, positional words to skip).
 WRAPPERS = {
-    "env": ({"-u", "-C", "-S"}, 0),
-    "sudo": ({"-u", "-g", "-h", "-p", "-C", "-D", "-R", "-T", "-U", "-r", "-t"}, 0),
+    "env": ({"-u", "-C", "-S", "--unset", "--chdir", "--split-string"}, 0),
+    "sudo": ({"-u", "-g", "-h", "-p", "-C", "-D", "-R", "-T", "-U", "-r", "-t", "--user", "--group", "--host",
+              "--prompt", "--close-from", "--chdir", "--chroot", "--command-timeout", "--other-user",
+              "--role", "--type"}, 0),
     "command": (set(), 0),
-    "time": ({"-f", "-o"}, 0),
+    "time": ({"-f", "-o", "--format", "--output"}, 0),
     "nohup": (set(), 0),
     "exec": ({"-a"}, 0),
     "nice": ({"-n", "--adjustment"}, 0),
@@ -87,15 +89,14 @@ READ_FLAGS = {"--get", "--get-all", "--get-regexp", "--get-urlmatch", "--unset",
               "--unset-all", "-l", "--list", "--show-origin", "--show-scope"}
 CONFIG_VALUE_OPTS = {"-f", "--file", "--blob", "--type", "--default"}
 
-# Interpreter table: (letters meaning "program given inline", letters meaning
-# "read program from stdin", long inline options, options with a value).
+# Interpreter table: (letters meaning "program given inline", long inline
+# options, options with a value). Shells: see shell_source.
 INTERPRETERS = {
-    "shell": ("c", "s", set(), {"-o", "+o", "-O", "+O", "--rcfile", "--init-file"}),
-    "python": ("cm", "", set(), {"-W", "-X"}),
-    "node": ("epc", "", {"--eval", "--print", "--check"},
+    "python": ("cm", set(), {"-W", "-X"}),
+    "node": ("epc", {"--eval", "--print", "--check"},
              {"-r", "--require", "--import", "--loader", "--experimental-loader"}),
-    "perl": ("eE", "", set(), set()),
-    "ruby": ("e", "", set(), set()),
+    "perl": ("eE", set(), set()),
+    "ruby": ("e", set(), set()),
 }
 
 LINTER_NAMES = {
@@ -385,6 +386,18 @@ def is_assignment(tok):
                 and name.replace("_", "").isalnum())
 
 
+def takes_next(option, valopts):
+    """Is the value of this option (or of the last letter in -xyz) the next word?"""
+    if option in valopts:
+        return True
+    if option.startswith("--"):
+        return False
+    for k, ch in enumerate(option[1:], 2):
+        if "-" + ch in valopts:
+            return k == len(option)  # otherwise the rest of the word is the value
+    return False
+
+
 def unwrap(cmd):
     """Strip shell keywords, VAR=value prefixes and wrapper programs."""
     i = 0
@@ -402,7 +415,7 @@ def unwrap(cmd):
             if cmd[i] == "--":
                 i += 1
                 break
-            i += 2 if cmd[i] in valopts else 1
+            i += 2 if takes_next(cmd[i], valopts) else 1
         i += npos
     out = Cmd(cmd[i:])
     out.stdin = cmd.stdin
@@ -417,18 +430,41 @@ def interpreter_kind(prog):
     return prog if prog in ("node", "perl", "ruby") else None
 
 
+def shell_source(args):
+    """program_source for shells: all options come first, each o or O in a
+    bundle takes one more word, then follows the program (-c) or the script."""
+    i, inline, stdin = 0, False, False
+    while i < len(args) and args[i][:1] in ("-", "+"):
+        a = args[i]
+        i += 1
+        if a in ("-", "--"):
+            break
+        if a.startswith("--"):
+            i += a in ("--rcfile", "--init-file")
+            continue
+        inline = inline or (a[0] == "-" and "c" in a)
+        stdin = stdin or (a[0] == "-" and "s" in a)
+        i += a.count("o") + a.count("O")
+    word = args[i] if i < len(args) else None
+    if inline:
+        return "inline", word
+    return ("stdin", None) if stdin or word is None else ("file", word)
+
+
 def program_source(prog, args):
     """How an interpreter gets its program: ("stdin", None), ("inline", Word or
     None), ("file", Word), or ("none", None) if prog is no known interpreter."""
     kind = interpreter_kind(prog)
     if kind is None:
         return "none", None
-    inline, stdin_l, inline_long, valopts = INTERPRETERS[kind]
+    if kind == "shell":
+        return shell_source(args)
+    inline, inline_long, valopts = INTERPRETERS[kind]
     i = 0
     while i < len(args):
         a = args[i]
         nxt = args[i + 1] if i + 1 < len(args) else None
-        if a == "--" or (a == "-" and kind == "shell"):
+        if a == "--":
             return ("file", nxt) if nxt is not None else ("stdin", None)
         if a == "-":
             return "stdin", None
@@ -437,13 +473,13 @@ def program_source(prog, args):
                 return "inline", None if "=" in a else nxt
             i += 2 if a in valopts else 1
             continue
-        if a[:1] == "-" or (kind == "shell" and a[:1] == "+"):
+        if a[:1] == "-":
             for ch in a[1:]:
-                if ch in stdin_l:
-                    return "stdin", None
                 if ch in inline:
                     return "inline", nxt
-            i += 2 if a in valopts else 1
+                if "-" + ch in valopts:
+                    break
+            i += 2 if takes_next(a, valopts) else 1
             continue
         return "file", a  # first positional is a script file
     return "stdin", None
@@ -619,14 +655,14 @@ def check_git(args, cwd=None):
         elif a.startswith("--"):
             if is_no_verify(a) and sub in NO_VERIFY_SUBS:
                 hits.add("no-verify")
-            elif sub == "push" and a == "--force":
+            elif sub == "push" and a in ("--force", "--mirror"):
                 hits.add("force-push")
             elif a in VALUE_LONG:
                 j += 1
         else:
             letters = a[1:]
             for k, ch in enumerate(letters):
-                if sub == "commit" and ch == "n":
+                if sub in ("commit", "am") and ch == "n":
                     hits.add("no-verify")
                 if sub == "push" and ch == "f":
                     hits.add("force-push")

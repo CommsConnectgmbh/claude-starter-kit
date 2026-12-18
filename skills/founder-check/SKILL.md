@@ -29,4 +29,4 @@ Find out whether real demand carries the idea and whether it deserves to go firs
 
 Without solid evidence of demand the recommendation is a test and never the full build.
 
-Sources: demand questions after `office-hours` in [gstack](https://github.com/garrytan/gstack) (MIT), pre-mortem after Gary Klein.
+Sources: demand questions after `office-hours` in [gstack](https://github.com/garrytan/gstack) (MIT), pre-mortem after Gary Klein. Written from scratch.

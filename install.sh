@@ -18,8 +18,8 @@
 #   ./install.sh --with-launcher # also drop a double-clickable Desktop launcher (Mac)
 #
 # Nothing in your ~/.claude/ is overwritten without a diff and a question (--yes
-# answers yes). Replaced files are saved in ~/.claude/backups/ first. Symlinked
-# skills, agents and hooks are never written to.
+# answers yes). Replaced files are saved in ~/.claude/backups/ first. A skill,
+# agent or hook that is itself a symlink is never written to.
 
 set -euo pipefail
 
@@ -176,15 +176,16 @@ elif [[ "$ASSUME_YES" == "1" ]] || ask "  Install fresh settings.json from templ
 fi
 # Report the guard as active only after a registered, working hook has blocked a test command.
 guard_input='{"tool_name":"Bash","tool_input":{"command":"git commit --no-verify -m x"}}'
-guard_rc=0
+guard_rc=0; guard_says=""
 if ! grep -q 'kit-guard.py' "$CLAUDE_DIR/settings.json" 2>/dev/null; then
   warn "kit-guard is copied but not active. Merge the \"hooks\" and \"deny\" blocks from settings.example.json to switch it on."
 elif [[ "$CLAUDE_DIR" != "$HOME/.claude" ]] && grep -q '\$HOME/.claude/hooks/kit-guard.py' "$CLAUDE_DIR/settings.json"; then
   warn "kit-guard is not active: settings.json looks for it in ~/.claude/hooks. Change the path to $CLAUDE_DIR/hooks/kit-guard.py."
 else
-  printf '%s' "$guard_input" | env -u KIT_GUARD_OFF python3 "$CLAUDE_DIR/hooks/kit-guard.py" >/dev/null 2>&1 || guard_rc=$?
-  if [[ "$guard_rc" == "2" ]]; then ok "kit-guard works and is registered."
-  else warn "kit-guard is registered but does not work (exit $guard_rc). Is python3 installed?"; fi
+  guard_says=$(printf '%s' "$guard_input" | env -u KIT_GUARD_OFF python3 "$CLAUDE_DIR/hooks/kit-guard.py" 2>&1 >/dev/null) || guard_rc=$?
+  # Exit 2 alone proves nothing: python3 also ends with 2 if the file is missing.
+  if [[ "$guard_rc" == "2" && "$guard_says" == *"kit-guard [no-verify]"* ]]; then ok "kit-guard works and is registered."
+  else warn "kit-guard is registered but does not work (exit $guard_rc). Is python3 installed, and is $CLAUDE_DIR/hooks/kit-guard.py the file from this kit?"; fi
 fi
 
 if [[ -n "$PACKS" ]]; then
