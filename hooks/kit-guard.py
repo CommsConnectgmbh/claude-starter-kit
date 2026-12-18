@@ -13,10 +13,9 @@ Rules and what they cover:
   force-push     Bash: git push with --force, -f, --mirror or a +refspec
                  (--force-with-lease and --force-if-includes are fine).
   pipe-to-shell  Bash: curl or wget piped into sh, bash, zsh, dash, ksh, python,
-                 node, perl or ruby that reads its program from stdin, also
-                 from or into ( ) or { }, where the download is the last and the
-                 shell the first command of the group; bash -c "$(curl ...)",
-                 bash <(curl ...), bash < <(curl ...), bash <<< "$(curl ...)", source <(curl ...),
+                 node, perl or ruby that reads its program from stdin;
+                 bash -c "$(curl ...)", bash <(curl ...), bash < <(curl ...),
+                 bash <<< "$(curl ...)", source <(curl ...),
                  eval "$(curl ...)", if the download starts the program text.
   discard-work   Bash: git reset --hard, checkout and restore of files,
                  checkout -f, switch -f, clean -f and stash clear, but only if
@@ -24,9 +23,10 @@ Rules and what they cover:
   linter-config  Edit/Write/MultiEdit: changing an EXISTING linter or
                  formatter config or ignore file. Creating one is allowed.
 
-Commands are found behind ; && || | and newlines, in ( ), { }, $( ), backticks,
-bash -c '...' (3 levels) and behind sudo, env, command, time, nohup, exec, nice
-and timeout with their common options.
+The guard also looks behind ; && || and newlines, into ( ), { }, $( ), backticks
+and bash -c '...', and behind sudo, env, command, time, nohup, exec, nice and
+timeout. The promise is exactly what the tests in hooks/tests cover, above all
+the matrix in EveryFormInTheHeader. Other spellings may pass.
 
 Everything else is allowed. This is a guard rail against habits, not a sandbox:
 there are always other ways to write a command. Examples that pass: aliases,
@@ -37,8 +37,9 @@ discard-work also: rm and other git commands, git status failing or taking
 longer than 3 seconds (very large repositories), conflicts resolved with --ours
 or --theirs, work created earlier in the same line, files or folders named
 through a variable, {a,b} or $( ) other than $(git rev-parse --show-toplevel),
---pathspec-from-file, --git-dir, --work-tree, env -C, pushd, clean.requireForce=false. It can stop too much after a git clone or
-git worktree add in the same line: use two commands.
+--pathspec-from-file, --git-dir, --work-tree, env -C, pushd,
+clean.requireForce=false. It can stop too much after a git clone or git worktree
+add in the same line: use two commands.
 
 Switch off: set KIT_GUARD_OFF to a comma separated list of rule ids, for
 example KIT_GUARD_OFF=force-push,linter-config, or to "all".
@@ -186,6 +187,10 @@ class Lexer:
         """kind: 'seq' (; && || & newline), 'pipe' (| |&), 'paren' (open a
         group) or 'close' (end of a group). cont: the next line continues."""
         self.end_word()
+        if len(self.cmd) == 1 and self.cmd[0].plain and self.cmd[0] == "{":
+            self.cmd = Cmd()  # only opens a group
+        if kind == "seq" and self.after_pipe and not self.cmd:
+            return  # `a | (` or `a | {` and a newline: the pipeline goes on
         self.drop = self.drop_in = False
         self.cont = cont or kind == "pipe"
         if self.cmd:
@@ -662,7 +667,7 @@ def discards_work(sub, rest, cwd):
         if staged and not names & {"W", "--worktree"}:
             return False  # only takes files out of the index
         target = next((value for name, value in opts if name in ("s", "--source")), None)
-        paths, index, force = words + (after or []), staged or target is not None, False
+        paths, index, force = words + (after or []), staged, False
     else:
         force = bool(names & {"f", "--force"})
         is_commit = bool(words) and (after is not None or hidden(words[0]) or bool(

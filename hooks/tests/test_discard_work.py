@@ -74,7 +74,8 @@ class DiscardWork(GuardCase):
         write(self.repo, "a.txt", "two\n")
         git(self.repo, "add", "a.txt")
         self.check(blocked=["git reset --hard", "git checkout HEAD -- a.txt", "git restore -SW a.txt"],
-                   allowed=["git checkout -- a.txt", "git restore a.txt", "git restore --staged a.txt"])
+                   allowed=["git checkout -- a.txt", "git restore a.txt", "git restore --staged a.txt",
+                            "git restore --source=HEAD a.txt"])
 
     def test_untracked_and_ignored_files(self):
         write(self.repo, "new.txt", "draft\n")
