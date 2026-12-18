@@ -12,7 +12,8 @@ keep Claude working.
 When Claude wants to finish, the command runs in the project folder. If it
 fails, Claude gets the last lines and continues once. If it is still red after
 that, you see a message and Claude stops. The same state of a git repository is
-checked only once. If it was red, you see the message again. Ignored files and changes
+checked only once when it was green, and reported to Claude only once when it
+was red. Ignored files and changes
 outside the folder's repository do not count as a new state.
 
 Option: --timeout SECONDS before the command (default 300). Keep the hook's own
@@ -122,9 +123,6 @@ def main(argv):
             last = ""
         if last == before + " green":
             return 0
-        if last == before + " red":
-            tell_user("stop-check: '%s' still fails, and nothing has changed since the last run." % command)
-            return 0
     code, tail = run_check(command, cwd, seconds)
     if code is None:
         tell_user("stop-check: '%s' took longer than %g seconds. This state is not verified." % (command, seconds))
@@ -137,7 +135,7 @@ def main(argv):
             pass
     if code == 0:
         return 0
-    if data.get("stop_hook_active"):
+    if data.get("stop_hook_active") or (before and last == before + " red"):
         tell_user("stop-check: '%s' still fails (exit %d)." % (command, code))
         return 0
     sys.stderr.write(

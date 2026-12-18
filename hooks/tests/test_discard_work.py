@@ -167,6 +167,7 @@ class DiscardWork(GuardCase):
         git(self.repo, "commit", "-qm", "lib")
         write(self.repo, "lib/x.txt", "two\n")
         self.check(allowed=["git reset --hard", "git checkout ."], blocked=["git -C lib checkout .", "cd lib && git restore ."])
+        self.check(blocked=["git reset --hard --recurse-submodules", "git checkout -f --recurse-submodules"])
         git(self.repo, "config", "submodule.recurse", "true")
         self.check(blocked=["git reset --hard"])
 
@@ -212,6 +213,33 @@ class DiscardWork(GuardCase):
         subprocess.run(["git", "-C", self.repo, "merge", "topic"], capture_output=True)
         self.check(blocked=["git reset --hard", "git checkout HEAD -- a.txt"],
                    allowed=["git checkout --ours a.txt", "git checkout --theirs -- a.txt", "git merge --abort"])
+
+    def test_branch_that_exists_only_on_the_remote(self):
+        clone = os.path.join(self.top, "clone")
+        git(self.top, "clone", "-q", self.repo, clone)
+        write(clone, "a.txt", "two\n")
+        self.check(cwd=clone, blocked=["git checkout -f topic", "git switch -f topic", "git checkout --forc topic",
+                                       "git switch --discard topic"], allowed=["git checkout topic"])
+
+    def test_previous_branch_and_file_in_the_way_of_a_folder(self):
+        git(self.repo, "checkout", "-q", "topic")
+        write(self.repo, "new/x.txt", "theirs\n")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-qm", "new")
+        git(self.repo, "checkout", "-q", "main")
+        write(self.repo, "new", "my draft\n")
+        self.check(blocked=["git reset --hard topic", "git switch -f -", "git checkout -f -"])
+        git(self.repo, "config", "diff.relative", "true")
+        self.check(cwd=os.path.join(self.repo, "src"), blocked=["git reset --hard topic"])
+
+    def test_rename_that_only_changes_case(self):
+        git(self.repo, "mv", "-f", "a.txt", "A.txt")
+        git(self.repo, "commit", "-qm", "case")
+        self.check(allowed=["git checkout -f topic", "git reset --hard topic"])
+
+    def test_unknown_folder_becomes_known_again(self):
+        write(self.repo, "a.txt", "two\n")
+        self.check(cwd=self.top, blocked=["cd $D; cd '%s' && git reset --hard" % self.repo], allowed=["cd $D; git reset --hard"])
 
     def test_nothing_is_touched_and_rule_can_be_switched_off(self):
         write(self.repo, "a.txt", "two\n")

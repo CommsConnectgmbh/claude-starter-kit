@@ -56,7 +56,7 @@ jobs:
           unset CLAUDE_DIR
           cd "$test_home"
           "$checkout/install.sh" --yes </dev/null | tee first.log
-          grep -F "kit-guard works and is registered" first.log
+          grep -F "kit-guard blocks a test command" first.log
           diff -r "$checkout/skills" "$HOME/.claude/skills"
           cmp "$checkout/settings.example.json" "$HOME/.claude/settings.json"
           for hook in "$checkout"/hooks/*.py; do
@@ -81,12 +81,14 @@ jobs:
           echo "my guard" > own-guard.py
           ln -sf "$PWD/own-guard.py" "$HOME/.claude/hooks/kit-guard.py"
           echo "my council" > own-council.md
+          echo "my own line" >> "$HOME/.claude/skills/scrape/SKILL.md"
           ln -sf "$PWD/own-council.md" "$HOME/.claude/skills/council/SKILL.md"
           "$checkout/install.sh" --yes </dev/null | tee second.log
           grep -F "kit-guard is copied but not active" second.log
           if python3 -B "$checkout/kit.py" doctor; then exit 1; fi
           test "$(cat "$HOME/.claude/settings.json")" = '{"theme":"light"}'
           grep -rqx "my reviewer" "$HOME/.claude/backups"
+          grep -rqx "my own line" "$HOME/.claude/backups"
           cmp "$checkout/agents/code-reviewer.md" "$HOME/.claude/agents/code-reviewer.md"
           test "$(cat own-guard.py)" = "my guard"
           test "$(cat own-council.md)" = "my council"
@@ -108,7 +110,7 @@ jobs:
           grep -F "kit-guard is not active" third.log
           python3 -c 'import sys; p=sys.argv[1]+"/settings.json"; s=open(p).read(); open(p,"w").write(s.replace("$HOME/.claude", sys.argv[1]))' "$PWD/custom"
           CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee fourth.log
-          grep -F "kit-guard works and is registered" fourth.log
+          grep -F "kit-guard blocks a test command" fourth.log
           # Skill packs: download, check, install, remove.
           CLAUDE_DIR="$PWD/packs" "$checkout/install.sh" --yes --packs "payments, gestures" </dev/null | tee packs.log
           grep -F "5 installed, 0 skipped, 0 failed" packs.log

@@ -6,43 +6,43 @@ prints one short reason, naming the rule id, on stderr. Malformed input,
 unknown tools, unexpected types and shell text that cannot be parsed always
 exit 0.
 
-Rules:
-  no-verify      Bash: git commands that skip hooks (--no-verify on commit,
-                 push, merge, rebase, am, pull; commit -n, am -n; -c core.hooksPath=...;
-                 git config core.hooksPath set to an empty or absolute path).
+Rules and what they cover:
+  no-verify      Bash: --no-verify on git commit, push, merge, rebase, am, pull;
+                 commit -n and am -n; git -c core.hooksPath=...; git config
+                 core.hooksPath set to an empty or absolute path.
   force-push     Bash: git push with --force, -f, --mirror or a +refspec
                  (--force-with-lease and --force-if-includes are fine).
-  pipe-to-shell  Bash: curl/wget output piped into a shell or interpreter
-                 that reads its program from stdin, or run through
-                 bash -c "$(curl ...)", bash <(curl ...), bash < <(curl ...),
-                 bash <<< "$(curl ...)", source <(curl ...), eval "$(curl ...)"
-                 (only when the download is the START of the program string).
-                 Also (curl ...) | bash and { curl ...; } | bash.
-  discard-work   Bash: git reset --hard, checkout/restore of files, checkout -f,
-                 switch --discard-changes, clean -f and stash clear, but only
-                 if uncommitted work, untracked files or stashes would be lost.
+  pipe-to-shell  Bash: curl or wget piped into sh, bash, zsh, dash, ksh, python,
+                 node, perl or ruby that reads its program from stdin, also
+                 from ( ) or { }; bash -c "$(curl ...)", bash <(curl ...),
+                 bash < <(curl ...), bash <<< "$(curl ...)", source <(curl ...),
+                 eval "$(curl ...)", if the download starts the program text.
+  discard-work   Bash: git reset --hard, checkout and restore of files,
+                 checkout -f, switch -f, clean -f and stash clear, but only if
+                 uncommitted work, untracked files or stashes would be lost.
   linter-config  Edit/Write/MultiEdit: changing an EXISTING linter or
                  formatter config or ignore file. Creating one is allowed.
+
+Commands are found behind ; && || | and newlines, in ( ), { }, $( ), backticks,
+bash -c '...' (3 levels) and behind sudo, env, command, time, nohup, exec, nice
+and timeout with their common options.
+
+Everything else is allowed. This is a guard rail against habits, not a sandbox:
+there are always other ways to write a command. Examples that pass: aliases,
+scripts and files, xargs, find -exec, ssh, docker, env -S, sudo -s, su, other
+interpreters, rare interpreter options with a separate value, heredoc bodies,
+environment switches such as HUSKY=0, text with unbalanced quotes. For
+discard-work also: rm and other git commands, conflicts resolved with --ours or
+--theirs, work created earlier in the same line, files or folders named through
+a variable or {a,b}, --pathspec-from-file, --git-dir, --work-tree, env -C,
+pushd, clean.requireForce=false. It can stop too much after a git clone or
+git worktree add in the same line: use two commands.
 
 Switch off: set KIT_GUARD_OFF to a comma separated list of rule ids, for
 example KIT_GUARD_OFF=force-push,linter-config, or to "all".
 
-Honest limit: this is a guard rail against habits, not a sandbox. NOT covered:
-aliases (shell or git), shell variables used as command or option, scripts
-and files that contain the command, eval of anything but a download, xargs,
-find -exec, env -S, ssh/docker wrappers, HUSKY=0 and similar env switches, hooksPath
-values that start with a variable, `bash <<EOF` bodies, heredoc bodies in
-general (they are skipped, also when they would expand $(...)), `case`
-patterns, a group whose download is not its last command
-(`(curl x; echo) | bash, curl x | (cd /tmp && bash)`), `bash -c` nested deeper than 3 levels, and any command line the
-parser cannot read (unbalanced quotes: allowed). For discard-work also: rm,
-git rm -f, git reset --merge, git stash drop, git worktree remove --force,
-checkout --ours or --theirs over a conflict you already edited, work created
-earlier in the same command line, files or folders named through a variable or
-{a,b}, --pathspec-from-file, --git-dir, --work-tree, pushd,
-clean.requireForce=false. Python 3.9+, standard
-library only, no network. The only program it starts is git, read-only, to see
-whether work would be lost.
+Python 3.9+, standard library only, no network. The only program it starts is
+git, read-only, to see whether work would be lost.
 """
 import json
 import os
@@ -65,6 +65,7 @@ MESSAGES = {
 
 VARIABLE = "\1"  # stands for the $ of a variable the shell would expand
 MAX_NEST = 30  # nesting of $( ) and backticks; deeper input is not inspected
+STDIN_PATHS = ("/dev/stdin", "/dev/fd/0", "/proc/self/fd/0")
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh"}
 # Words that only introduce a command (when unquoted).
 KEYWORDS = {"if", "then", "elif", "else", "do", "while", "until", "!", "{"}
@@ -464,6 +465,13 @@ def shell_source(args):
 
 
 def program_source(prog, args):
+    """How an interpreter gets its program, see read_program. A script named
+    /dev/stdin is the same as no script."""
+    state, word = read_program(prog, args)
+    return ("stdin", None) if state == "file" and word in STDIN_PATHS else (state, word)
+
+
+def read_program(prog, args):
     """How an interpreter gets its program: ("stdin", None), ("inline", Word or
     None), ("file", Word), or ("none", None) if prog is no known interpreter."""
     kind = interpreter_kind(prog)
@@ -535,15 +543,15 @@ def git(cwd, *args):
     return os.fsdecode(done.stdout) if done.returncode == 0 else ""
 
 
-def would_lose(cwd, paths=(), target=None, index=True):
+def would_lose(cwd, paths=(), target=None, index=True, recurse=False):
     """Would overwriting tracked files under these paths lose content?
     index=False: the files come from the index, so staged content survives.
     target: commit the files come from, None for the index or HEAD."""
     top = git(cwd, "rev-parse", "--show-toplevel").rstrip("\n")
     if not top:
         return False
-    # git leaves the files of submodules alone, unless submodule.recurse is set
-    recurse = git(cwd, "config", "--type=bool", "--get", "submodule.recurse").strip() == "true"
+    # git leaves the files of submodules alone, unless it is told to recurse
+    recurse = recurse or git(cwd, "config", "--type=bool", "--get", "submodule.recurse").strip() == "true"
     status = git(cwd, "status", "--porcelain", "-z", "--untracked-files=no",
                  "--ignore-submodules=" + ("none" if recurse else "all"), "--", *paths).split("\0")
     while status:
@@ -556,14 +564,31 @@ def would_lose(cwd, paths=(), target=None, index=True):
         if index and (x and x in "MTARCU" or x == "D" and os.path.lexists(os.path.join(top, name))):
             return True
     if target and not hidden(target):  # untracked files that the target would overwrite
-        new = git(cwd, "diff", "--cached", "--name-only", "--no-renames", "--diff-filter=D", "-z", target, "--", *paths)
-        return any(n and os.path.lexists(os.path.join(top, n)) for n in new.split("\0"))
+        new = git(cwd, "diff", "--cached", "--name-only", "--no-renames", "--no-relative", "--diff-filter=D", "-z", target, "--", *paths)
+        hits = [n for n in new.split("\0") if n and in_the_way(top, n)]
+        if hits and git(cwd, "config", "--type=bool", "--get", "core.ignorecase").strip() == "true":
+            tracked = {n.lower() for n in git(top, "ls-files", "-z").split("\0")}
+            hits = [n for n in hits if n.lower() not in tracked]  # a.txt renamed to A.txt
+        return bool(hits)
     return False
+
+
+def in_the_way(top, name):
+    """Is there a file at this path, or a file where it needs a folder?"""
+    if os.path.lexists(os.path.join(top, name)):
+        return True
+    parts = name.split("/")
+    return any(os.path.isfile(os.path.join(top, *parts[:n])) for n in range(1, len(parts)))
 
 
 def hidden(word):
     """Does the word contain a variable or a command substitution?"""
     return "\0" in word or VARIABLE in word
+
+
+LONG_OPTIONS = ("--hard", "--force", "--force-create", "--discard-changes", "--source", "--staged", "--worktree",
+                "--dry-run", "--exclude", "--interactive", "--patch", "--merge", "--ours", "--theirs",
+                "--orphan", "--conflict", "--detach", "--create", "--recurse-submodules")
 
 
 def read_options(rest, short_values="", long_values=()):
@@ -577,6 +602,8 @@ def read_options(rest, short_values="", long_values=()):
             return opts, words, list(rest[i:])
         if a.startswith("--"):
             name, eq, value = a.partition("=")
+            if name not in LONG_OPTIONS and len(name) > 4:  # git accepts --forc for --force
+                name = next((full for full in LONG_OPTIONS if full.startswith(name)), name)
             if not eq and name in long_values:
                 value, i = "".join(rest[i:i + 1]), i + 1
             opts.append((name, value))
@@ -602,13 +629,15 @@ def discards_work(sub, rest, cwd):
     values = {"switch": ("cC", ("--create", "--force-create", "--orphan")), "restore": ("s", ("--source",)),
               "checkout": ("bB", ("--orphan", "--conflict")), "clean": ("e", ("--exclude",))}
     opts, words, after = read_options(rest, *values.get(sub, ("", ())))
+    if sub in ("checkout", "switch"):
+        words = ["@{-1}" if w == "-" else w for w in words]  # the previous branch
     names = {name for name, _ in opts}
+    recurse = "--recurse-submodules" in names
     if sub == "reset":
-        return (any("--hard".startswith(n) and len(n) > 4 for n in names)
-                and would_lose(cwd, target=words[0] if words else None))
+        return "--hard" in names and would_lose(cwd, target=words[0] if words else None, recurse=recurse)
     if sub == "switch":
         return (bool(names & {"f", "--force", "--discard-changes"})
-                and would_lose(cwd, target=words[0] if words else None))
+                and would_lose(cwd, target=words[0] if words else None, recurse=recurse))
     if sub == "clean":
         force = sum(name in ("f", "--force") for name, _ in opts)
         if not force or names & {"n", "--dry-run", "i", "--interactive"}:
@@ -637,19 +666,23 @@ def discards_work(sub, rest, cwd):
         paths = after if after is not None else words[1:] if is_commit else words
         if names & {"b", "B", "--orphan", "--detach"}:
             paths = []
+        elif force and after is None and len(words) == 1 and not is_commit \
+                and not os.path.lexists(os.path.join(cwd, words[0])):
+            paths = []  # `checkout -f topic` where only origin/topic exists
         index = is_commit
     if paths:
         known = [p for p in paths if not hidden(p)]
-        return bool(known) and would_lose(cwd, known, target, index)
-    return force and would_lose(cwd, target=target)
+        return bool(known) and would_lose(cwd, known, target, index, recurse)
+    return force and would_lose(cwd, target=target, recurse=recurse)
 
 
 def enter(cwd, target):
     """Folder after `cd target`, None if it is not known."""
-    if cwd is None or hidden(target) or target == "-":
+    target = os.path.expanduser(target)
+    if hidden(target) or target == "-" or (cwd is None and not os.path.isabs(target)):
         return None
-    path = os.path.normpath(os.path.join(cwd, os.path.expanduser(target)))
-    if os.path.isabs(os.path.expanduser(target)) and not os.path.isdir(path):
+    path = os.path.normpath(os.path.join(cwd or "/", target))
+    if os.path.isabs(target) and not os.path.isdir(path):
         return cwd  # the cd fails
     return path
 
@@ -698,7 +731,7 @@ def check_git(args, cwd=None):
         elif a.startswith("--"):
             if is_no_verify(a) and sub in NO_VERIFY_SUBS:
                 hits.add("no-verify")
-            elif sub == "push" and a in ("--force", "--mirror"):
+            elif sub == "push" and (a == "--force" or a.startswith("--m") and "--mirror".startswith(a)):
                 hits.add("force-push")
             elif a in VALUE_LONG:
                 j += 1
@@ -712,7 +745,7 @@ def check_git(args, cwd=None):
                 if ch in short_val:  # the rest of the cluster (or next word) is its value
                     j += k == len(letters) - 1
                     break
-                if sub == "commit" and ch in "uS":  # optional value, attached
+                if sub in ("commit", "am") and ch in "uS":  # optional value, attached
                     break
     return hits
 

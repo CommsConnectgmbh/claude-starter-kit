@@ -785,7 +785,7 @@ class Doctor(KitCase):
         path = str(self.guard)
         for command, extra in (("no-such-python '%s'" % path, {}), ("python3 '%s' || true" % path, {}),
                                ("[ -f '%s' ] || python3 '%s'" % (path, path), {}),
-                               ("python3 '%s'" % path, {"async": True}), ("python3 '%s'" % path, {"if": "Bash(npm *)"}),
+                               ("python3 '%s'" % path, {"async": True}), ("python3 '%s'" % path, {"asyncRewake": True}), ("python3 '%s'" % path, {"if": "Bash(npm *)"}),
                                ("KIT_GUARD_OFF=all python3 '%s'" % path, {})):
             with self.subTest(command=command, **extra):
                 entry = dict({"type": "command", "command": command}, **extra)

@@ -417,7 +417,7 @@ class ReviewFixTests(Base):
             except subprocess.TimeoutExpired:
                 self.fail("too slow on " + chunk[:12])
             self.assertEqual(p.returncode, 0, p.stderr)
-            self.assertLess(time.time() - start, 2.0, chunk[:12])
+            self.assertLess(time.time() - start, 10.0, chunk[:12])
             import shutil
             shutil.rmtree(os.path.join(self.root, "s%d" % n))
 

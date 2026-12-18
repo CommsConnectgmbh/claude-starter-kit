@@ -41,11 +41,13 @@ python3 kit.py doctor
 
 It reads your global settings, sends `kit-guard` a command it must block, and reports a missing script, a broken settings file or a rule that is switched off. Run it after you change your settings. A guard that is gone makes no noise.
 
+**Go back.** The installer keeps replaced files in `~/.claude/backups/`. Copy them back and remove the `hooks` block from `settings.json`.
+
 The hook needs `python3`. Without it, nothing is blocked. The installer tests this and tells you. The kit is tested on macOS and Linux; the hook is untested on Windows.
 
 ## The project check
 
-Claude can believe a change works while the type check is red. `stop-check` runs one command of your choice when Claude wants to finish. If it fails, Claude gets the last lines and keeps working. If it is still red after that, you get a message. The same state of your code is checked only once.
+Claude can believe a change works while the type check is red. `stop-check` runs one command of your choice when Claude wants to finish. If it fails, Claude gets the last lines and keeps working. If it is still red after that, you get a message. A green state is not checked again until a file changes. If the command itself writes files that git sees, it runs every time.
 
 The installer copies the script. You switch it on per project, in `.claude/settings.local.json`, with a command that takes seconds and not minutes:
 

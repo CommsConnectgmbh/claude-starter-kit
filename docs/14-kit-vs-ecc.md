@@ -47,7 +47,7 @@ We let `code-reviewer`, `security-reviewer` and `database-reviewer` from both si
 | Clean changes passed without a false alarm | 5 of 6 | 4 of 6 | 4 of 6 |
 | Average length of the answer | 1,814 tokens | 1,351 tokens | 1,195 tokens |
 
-**No agent text clearly improved the review.** In the third column the model got only the sentence "Review the last change" and did almost as well. The kit raised the fewest false alarms, which can be chance in a test this small: nine cases, two runs each. The cases were too easy to show a difference, and Claude models wrote and scored them.
+**No agent text clearly improved the review.** In the third column the model got the same task without any agent text and did almost as well. Those runs came about an hour later, and the scorer knew which side they were. The kit raised the fewest false alarms, which can be chance in a test this small: nine cases, two runs each. The cases were too easy to show a difference, and Claude models wrote and scored them.
 
 What an agent gives you for certain is a context of its own: the reviewer does not know the arguments of the session that wrote the code, and the files it reads do not fill your window. Do not expect a longer agent file to find more.
 
@@ -60,7 +60,7 @@ What an agent gives you for certain is a context of its own: the reviewer does n
 
 - Protection for uncommitted work, a secret check at commit and a project check before "done", each rebuilt smaller:
   - ECC stops a destructive git command once and lets the repeated command through. [`kit-guard`](../hooks/kit-guard.py) looks whether something would be lost and stops only then.
-  - ECC checks for keys before the whole command runs, so `git add . && git commit` passes. Ours is a [git hook](../templates/git-hooks/pre-commit) and sees what is committed.
+  - ECC's Claude Code hook checks for keys before the whole command runs, so `git add . && git commit` passes. Ours is a [git hook](../templates/git-hooks/pre-commit) and sees what is committed. ECC has such a git hook too, for its Codex setup.
   - ECC's check at the end covers TypeScript and reports errors in edited files. [`stop-check`](../hooks/stop-check.py) runs the command you choose for the whole project.
 
 ## What we left out on purpose

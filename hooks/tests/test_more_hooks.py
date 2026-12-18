@@ -84,7 +84,13 @@ class StopCheck(Repo):
             done = self.stop(cmd, active=active)
             self.assertEqual(done.returncode, 0)
             self.assertIn("still fails", json.loads(done.stdout)["systemMessage"])
-        self.assertEqual(self.runs(), 1)
+
+    def test_red_that_was_fixed_outside_git_turns_green(self):
+        self.write(".gitignore", "installed\n")
+        self.assertEqual(self.stop("test -f installed").returncode, 2)
+        self.write("installed", "")
+        done = self.stop("test -f installed", active=True)
+        self.assertEqual((done.returncode, done.stdout), (0, ""))
 
     def test_state_that_changes_during_the_run_is_checked_again(self):
         cmd = self.COUNT + "echo x >> a.txt"

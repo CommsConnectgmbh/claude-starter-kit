@@ -184,7 +184,7 @@ elif [[ "$CLAUDE_DIR" != "$HOME/.claude" ]] && grep -q '\$HOME/.claude/hooks/kit
 else
   guard_says=$(printf '%s' "$guard_input" | env -u KIT_GUARD_OFF python3 "$CLAUDE_DIR/hooks/kit-guard.py" 2>&1 >/dev/null) || guard_rc=$?
   # Exit 2 alone proves nothing: python3 also ends with 2 if the file is missing.
-  if [[ "$guard_rc" == "2" && "$guard_says" == *"kit-guard [no-verify]"* ]]; then ok "kit-guard works and is registered."
+  if [[ "$guard_rc" == "2" && "$guard_says" == *"kit-guard [no-verify]"* ]]; then ok "kit-guard blocks a test command, and settings.json names it."
   else warn "kit-guard is registered but does not work (exit $guard_rc). Is python3 installed, and is $CLAUDE_DIR/hooks/kit-guard.py the file from this kit?"; fi
 fi
 

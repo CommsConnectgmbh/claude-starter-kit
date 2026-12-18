@@ -791,9 +791,9 @@ def cmd_doctor(args, cat):
         if event != "PreToolUse" or not paths:
             continue
         guards += paths
-        if entry.get("async") or entry.get("if"):
-            problems.append("kit-guard is registered with \"%s\", so it cannot protect every command"
-                            % ("async" if entry.get("async") else "if"))
+        weak = [key for key in ("async", "asyncRewake", "if") if entry.get(key)]
+        if weak:
+            problems.append("kit-guard is registered with \"%s\", so it cannot protect every command" % weak[0])
             continue
         code, words = run_guard(line)
         if code == 2 and "kit-guard [no-verify]" in words:
