@@ -9,14 +9,14 @@ Compared: ECC at commit [`c5e112a`](https://github.com/affaan-m/ecc/tree/c5e112a
 | | ECC, full repository | Kit, core | Kit, core and all packs |
 |---|---|---|---|
 | Skills | 329 | 21 | 218 |
-| Agents | 72 | 15 | 15 |
+| Agents | 72 | 16 | 16 |
 | Slash commands | 99 | 0 (skills are called directly) | 0 |
 | Registered hook commands | 30 | 1 | 1 |
 | Length of all skill descriptions | 101,436 characters | 8,316 characters | 76,636 characters |
 | Length of all `SKILL.md` files | 433,091 words | 12,379 words | 370,028 words |
 | Skill pairs with similar descriptions | 204 of 53,956 possible | 2 of 210 possible | 168 of 23,653 possible |
 
-The last three rows come from this kit's own [`skill_audit.py`](../skills/skill-audit/scripts/skill_audit.py) with default settings. Nobody should install everything, here or there. ECC has smaller profiles, this kit has packs. Measured by share, ECC has fewer similar pairs than our full set, because our packs go deep into single topics such as Expo or sales.
+The kit's 16th agent, `skill-finder`, was added on 19 December 2026. The last three rows come from this kit's own [`skill_audit.py`](../skills/skill-audit/scripts/skill_audit.py) with default settings. Nobody should install everything, here or there. ECC has smaller profiles, this kit has packs. Measured by share, ECC has fewer similar pairs than our full set, because our packs go deep into single topics such as Expo or sales.
 
 ## The difference in approach
 
@@ -67,7 +67,7 @@ What an agent gives you for certain is a context of its own: the reviewer does n
 - **Fixed numbers** such as 80 % test coverage or 800 lines per file. They are easy to satisfy without making the code better.
 - **The session observer.** ECC can learn from your work by storing tool inputs and outputs in local files. It redacts known secret patterns. Customer data and other confidential text do not follow a pattern. In ECC it belongs to the standard hook profile. You can install ECC without hooks, and the background analysis is off until you enable it.
 - **Questions before the first edit of a file.** ECC tested its own version openly and well: 25 of 48 tasks passed with it, 18 of 48 without, which its authors call not confirmed, at about 40 % more cost.
-- **Agents that must always run.** You decide when a change is worth a review.
+- **Agents that must always run.** You decide when a change is worth a review. The same goes for our [skill finder](16-skill-finder.md): it stays off until you switch it on.
 
 ## Which one should you take?
 

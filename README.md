@@ -88,6 +88,7 @@ This installs all core skills and agents listed below and the `kit-guard` hook. 
 | [`fact-checker`](agents/fact-checker.md) | Checks every claim in a text against real sources. |
 | [`docs-checker`](agents/docs-checker.md) | Compares README and docs with what the code does. |
 | [`release-checker`](agents/release-checker.md) | Decides with evidence whether the state is ready to ship. |
+| [`skill-finder`](agents/skill-finder.md) | Reads every installed skill description and names the ones that fit your plan. |
 | [`legal-de`](agents/legal-de.md), [`tax-de`](agents/tax-de.md) | German legal and tax research with sources (in German). |
 
 **Guardrails**
@@ -98,6 +99,7 @@ This installs all core skills and agents listed below and the `kit-guard` hook. 
 | [`stop-check`](hooks/stop-check.py) hook | Runs your type check or tests before Claude says "done". You switch it on per project. |
 | [`pre-commit`](templates/git-hooks/pre-commit) git hook | Stops a commit that contains a key or a `.env` file. You copy it into a project. |
 | [`statusline`](hooks/statusline.py) | Shows folder, branch, model and how full the context is. You switch it on. |
+| [`skill-finder`](hooks/skill-finder.py) hook | Asks Claude to plan first and then look for fitting skills, so you do not have to think of them. Worth it with many skills. [You switch it on](docs/16-skill-finder.md). |
 | `python3 kit.py doctor` | Checks that the guard is registered and really blocks. |
 | Deny rules in [`settings.example.json`](settings.example.json) | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools. |
 | [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Short working rules for all projects: search before building, delegate with evidence, verify before "done". |
@@ -133,7 +135,7 @@ python3 kit.py status                    # also: update, remove
 python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
-Every skill comes from its original project at a fixed commit and is installed only if its checksum matches. Take the packs you need: each installed skill adds its description to every session. How we chose, and the full list: [skill packs](docs/15-skill-packs.md).
+Every skill comes from its original project at a fixed commit and is installed only if its checksum matches. Take the packs you need: each installed skill adds its description to every session. If you install many, switch on the [skill finder](docs/16-skill-finder.md). How we chose, and the full list: [skill packs](docs/15-skill-packs.md).
 
 Try it: type `/council Should I ship my half-built feature to ten users now, or finish it first?` in Claude Code — this is what it looks like ([GIF above](#claude-starter-kit), [how it's made](assets/council-demo/)).
 
@@ -207,6 +209,7 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 | [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Guardrails, independent review, skill audit** — what the hook stops, how to switch rules off, how to brief the review agent |
 | [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **This kit next to ECC** — what each does better, what we took over and what we left out |
 | [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill packs**: how the skills were chosen, the full list with sources and licenses |
+| [`docs/16-skill-finder.md`](docs/16-skill-finder.md) | **Skill finder**: Claude plans, then a cheap agent finds the skills that fit. How to switch it on, what we measured, limits |
 | [`kit.py`](kit.py) | Installer for the skill packs |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Real German legal & tax research agents** as a worked example of how a domain agent is built (source discipline, disclaimer, workflow) |
 | [`templates/memory/`](templates/memory/) | Example of what memory entries should look like |

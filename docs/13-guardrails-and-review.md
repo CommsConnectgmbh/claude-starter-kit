@@ -111,6 +111,7 @@ The other agents work the same way: give them the task, the place to look and wh
 | Moment | Agent |
 |---|---|
 | Before you build something larger | `researcher` (does it exist already?), then `plan-critic` |
+| You have many skills and a plan | `skill-finder`, also [automatically](16-skill-finder.md) |
 | A bug resists two attempts | `bug-hunter` |
 | The build or CI is red | `build-fixer` |
 | The change works | `simplifier`, then `code-reviewer` |

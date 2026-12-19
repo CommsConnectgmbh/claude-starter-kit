@@ -6,7 +6,7 @@
 #           legal-de, tax-de   (German legal/tax research — opt-out)
 #   packs:  optional, reviewed third-party skills via kit.py (--packs)
 #   hooks:  kit-guard.py       (active only when settings.json registers it)
-#           stop-check.py, statusline.py (copied, you switch them on)
+#           stop-check.py, statusline.py, skill-finder.py (copied, you switch them on)
 #   settings.json template     (only if you don't have one yet)
 #
 # Run from inside a clone of this repo:
@@ -152,9 +152,10 @@ sec "Agents"
 say "  Review:  code-reviewer, security-reviewer, database-reviewer, test-reviewer, plan-critic"
 say "  Work:    bug-hunter, build-fixer, simplifier, researcher"
 say "  Check:   app-tester, fact-checker, docs-checker, release-checker"
+say "  Skills:  skill-finder (names the installed skills that fit a plan)"
 for a in code-reviewer security-reviewer database-reviewer test-reviewer plan-critic \
   bug-hunter build-fixer simplifier researcher \
-  app-tester fact-checker docs-checker release-checker; do
+  app-tester fact-checker docs-checker release-checker skill-finder; do
   install_agent "$a"
 done
 
@@ -162,9 +163,13 @@ sec "Hooks"
 say "  kit-guard  — stops skipped git hooks, force pushes, lost work, curl | bash, edits to linter configs"
 say "  stop-check — runs your project check before Claude says done (you switch it on per project)"
 say "  statusline — shows folder, branch, model and context use (you switch it on)"
-for h in kit-guard.py stop-check.py statusline.py; do
+say "  skill-finder — lets Claude look for fitting skills after planning (you switch it on, docs/16)"
+for h in kit-guard.py stop-check.py statusline.py skill-finder.py; do
   install_file "$h" "$SRC_DIR/hooks/$h" "$CLAUDE_DIR/hooks/$h"
 done
+if [[ "$CLAUDE_DIR" != "$HOME/.claude" ]]; then
+  warn "skill-finder works only from ~/.claude. In $CLAUDE_DIR its agent does not find its script, see docs/16-skill-finder.md."
+fi
 
 if [[ -z "$NO_AGENTS" ]]; then
   sec "German legal + tax research agents (--no-agents to skip)"
