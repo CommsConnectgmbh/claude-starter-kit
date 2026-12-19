@@ -57,7 +57,6 @@ What an agent gives you for certain is a context of its own: the reviewer does n
 - The idea of hooks and deny rules as a protection outside the model
 - "Search before you build" and delegation with evidence, as short rules in [`CLAUDE.global.example.md`](../templates/CLAUDE.global.example.md)
 - Independent critical voices in [`council`](../skills/council/SKILL.md) for decisions that are hard to undo
-
 - Protection for uncommitted work, a secret check at commit and a project check before "done", each rebuilt smaller:
   - ECC stops a destructive git command once and lets the repeated command through. [`kit-guard`](../hooks/kit-guard.py) looks whether something would be lost and stops only then.
   - ECC's Claude Code hook checks for keys before the whole command runs, so `git add . && git commit` passes. Ours is a [git hook](../templates/git-hooks/pre-commit) and sees what is committed. ECC has such a git hook too, for its Codex setup.

@@ -39,7 +39,7 @@ KIT_GUARD_OFF=linter-config claude        # comma-separated, or "all"
 python3 kit.py doctor
 ```
 
-It reads your global settings, sends `kit-guard` a command it must block, and reports a missing script, a broken settings file or a rule that is switched off. Run it after you change your settings. A guard that is gone makes no noise.
+It reads your global settings, sends `kit-guard` a command it must block, and reports a missing script, a broken settings file or a rule that is switched off. It runs the line your settings register for `kit-guard` as it stands, with anything you added to it. Run it after you change your settings. A guard that is gone makes no noise.
 
 **Go back.** The installer keeps replaced files in `~/.claude/backups/`. Copy them back and remove the `hooks` block from `settings.json`.
 

@@ -111,8 +111,8 @@ jobs:
           python3 -c 'import sys; p=sys.argv[1]+"/settings.json"; s=open(p).read(); open(p,"w").write(s.replace("$HOME/.claude", sys.argv[1]))' "$PWD/custom"
           CLAUDE_DIR="$PWD/custom" "$checkout/install.sh" --yes </dev/null | tee fourth.log
           grep -F "kit-guard blocks a test command" fourth.log
-          # An empty pack list stops the installer before it writes anything.
-          for empty in "--packs=," "--packs="; do
+          # An empty pack list or an option in it stops the installer before it writes anything.
+          for empty in "--packs=," "--packs=" "--packs=web, --replace"; do
             rc=0; CLAUDE_DIR="$PWD/empty" "$checkout/install.sh" --yes "$empty" </dev/null || rc=$?
             test "$rc" = 2
             test ! -e "$PWD/empty"
