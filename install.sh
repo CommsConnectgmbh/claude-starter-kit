@@ -167,6 +167,9 @@ say "  skill-finder — lets Claude look for fitting skills after planning (you 
 for h in kit-guard.py stop-check.py statusline.py skill-finder.py; do
   install_file "$h" "$SRC_DIR/hooks/$h" "$CLAUDE_DIR/hooks/$h"
 done
+if [[ "$CLAUDE_DIR" != "$HOME/.claude" ]]; then
+  warn "skill-finder works only from ~/.claude. In $CLAUDE_DIR its agent does not find its script, see docs/16-skill-finder.md."
+fi
 
 if [[ -z "$NO_AGENTS" ]]; then
   sec "German legal + tax research agents (--no-agents to skip)"

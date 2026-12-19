@@ -56,8 +56,10 @@ This is a small test. The same author wrote the plans, the expected answers and 
 
 - The hint is a request, not a lock. Claude can skip it.
 - Skills for the last step, such as the final check, are found but often not loaded.
-- The hint adds about 1,250 characters to every message you type, and each task costs one agent call.
-- **Install it for your user, not for one project.** Claude Code ignores the hook of a project's agent until you have accepted the trust dialog for that folder. Without the hook the agent is not locked. In `~/.claude` the lock always applies.
+- The hint adds about 1,250 characters to every message. Scripts that call `claude -p` get it too, unless they set `SKILL_FINDER=off`. Each task costs one agent call.
+- **Install it for your user, not for one project.** Claude Code ignores the hook of a project's agent until you have accepted the trust dialog for that folder. Without the hook the agent is not locked.
+- **The lock is a hook.** If you switch off all hooks (`disableAllHooks`), or if the hook runs into its 10-second timeout, do not count on it. What the agent may do then depends on your permission settings.
 - The paths are fixed to `~/.claude`. An installation in another folder needs them changed in the agent file and in `COMMAND` in the script.
 - The script needs the skill `skill-audit` from this kit, because it uses its header parser.
+- For plugins it reads the standard folder `skills`. Skills a plugin keeps elsewhere are missing.
 - Tested on macOS and Linux, not on Windows.

@@ -154,7 +154,7 @@ def index(page):
 
 
 def hint():
-    """Only messages typed by a person get the hint, and an error never holds one up."""
+    """No hint for commands and background notifications. An error never holds up a message."""
     try:
         prompt = json.load(sys.stdin.buffer)["prompt"].strip()
     except Exception:
