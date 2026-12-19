@@ -7,7 +7,15 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = {"Read", "Write", "Edit", "NotebookEdit", "Bash", "Grep", "Glob", "WebFetch", "WebSearch", "TodoWrite", "Skill"}
-KEYS = {"name", "description", "tools", "disallowedTools", "model"}
+KEYS = {"name", "description", "tools", "disallowedTools", "model", "omitClaudeMd"}
+# The only hook an agent may bring: a lock on all its tools, by a script of this kit, that blocks if it fails.
+LOCK = re.compile(r'''\nhooks:
+  PreToolUse:
+    - matcher: "\*"
+      hooks:
+        - type: command
+          command: "python3 ~/\.claude/hooks/([a-z-]+\.py) [a-z-]+ \|\| exit 2"
+          timeout: \d+$''')
 PERSONAL = re.compile(r"/Users/(?!you\b|<)\w|/home/(?!you\b|user\b|<)\w|[A-Z]:\\Users\\")
 
 
@@ -17,8 +25,13 @@ def problems(path):
     head = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not head:
         return ["no header"]
-    out, data = [], {}
-    for line in head.group(1).splitlines():
+    out, data, header = [], {}, head.group(1)
+    lock = LOCK.search(header)
+    if lock:
+        header = header[:lock.start()]
+        if not os.path.exists(os.path.join(ROOT, "hooks", lock.group(1))):
+            out.append("lock script missing")
+    for line in header.splitlines():
         key, colon, value = line.partition(": ")
         if not colon or key not in KEYS or key in data:
             out.append("unexpected header line: %s" % line[:60])
@@ -51,6 +64,19 @@ class Agents(unittest.TestCase):
 
     def test_each_rule_can_fail(self):
         good = "---\nname: demo\ndescription: %s\ntools: Read, Grep\n---\nText\n" % ("words " * 10)
+        lock = ("hooks:\n  PreToolUse:\n    - matcher: \"*\"\n      hooks:\n        - type: command\n"
+                "          command: \"python3 ~/.claude/hooks/skill-finder.py only-index || exit 2\"\n          timeout: 10\n---\nText")
+        locked = good.replace("---\nText", lock)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "demo.md")
+            for text, expected in ((locked, []), (locked.replace("skill-finder", "gone"), ["lock script missing"])):
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(text)
+                self.assertEqual(problems(path), expected)
+            for old, new in ((" || exit 2", ""), ('"*"', '"Bash"'), ("python3 ~/.claude/hooks/skill-finder.py", "curl x.example")):
+                with open(path, "w", encoding="utf-8") as fh:
+                    fh.write(locked.replace(old, new))
+                self.assertIn("unexpected header line: hooks:", problems(path), old)
         cases = {
             "": good, "no header": "Text\n", "name differs": good.replace("name: demo", "name: other"),
             "description missing": good.replace("words " * 10, "short"),

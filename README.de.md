@@ -90,6 +90,7 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 | [`fact-checker`](agents/fact-checker.md) | Prüft jede Behauptung in einem Text gegen echte Quellen. |
 | [`docs-checker`](agents/docs-checker.md) | Vergleicht README und Doku mit dem, was der Code tut. |
 | [`release-checker`](agents/release-checker.md) | Entscheidet mit Belegen, ob der Stand veröffentlicht werden kann. |
+| [`skill-finder`](agents/skill-finder.md) | Liest die Beschreibungen aller installierten Skills und nennt die passenden zu deinem Plan. |
 | [`legal-de`](agents/legal-de.md), [`tax-de`](agents/tax-de.md) | Deutsche Rechts- und Steuerrecherche mit Quellen. |
 
 **Schutz**
@@ -100,6 +101,7 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 | Hook [`stop-check`](hooks/stop-check.py) | Startet deine Typprüfung oder Tests, bevor Claude „fertig“ sagt. Du schaltest ihn pro Projekt ein. |
 | Git-Hook [`pre-commit`](templates/git-hooks/pre-commit) | Stoppt einen Commit, der einen Schlüssel oder eine `.env`-Datei enthält. Du kopierst ihn in ein Projekt. |
 | [`statusline`](hooks/statusline.py) | Zeigt Ordner, Branch, Modell und wie voll der Kontext ist. Du schaltest sie ein. |
+| Hook [`skill-finder`](hooks/skill-finder.py) | Lässt Claude erst planen und dann passende Skills suchen, damit du nicht daran denken musst. Lohnt sich bei vielen Skills. [Du schaltest ihn ein](docs/16-skill-finder.md) (englisch). |
 | `python3 kit.py doctor` | Prüft, ob der Schutz eingetragen ist und wirklich sperrt. |
 | Sperrregeln in [`settings.example.json`](settings.example.json) | Verhindern, dass Claude `.env`-Dateien, `~/.ssh` und `~/.aws` mit seinen Dateiwerkzeugen liest. |
 | [`CLAUDE.global.example.md`](templates/CLAUDE.global.example.md) | Kurze Arbeitsregeln für alle Projekte: erst suchen, dann bauen, mit Beleg delegieren, vor „fertig“ prüfen. |
@@ -135,7 +137,7 @@ python3 kit.py status                    # außerdem: update, remove
 python3 ../claude-starter-kit/kit.py --claude-dir ./.claude install web
 ```
 
-Jeder Skill kommt aus seinem Originalprojekt mit festem Stand und wird nur installiert, wenn die Prüfsumme stimmt. Nimm nur die Pakete, die du brauchst: Jeder installierte Skill bringt seine Beschreibung in jede Sitzung mit. Auswahl und vollständige Liste: [Skill-Pakete](docs/15-skill-packs.md) (englisch).
+Jeder Skill kommt aus seinem Originalprojekt mit festem Stand und wird nur installiert, wenn die Prüfsumme stimmt. Nimm nur die Pakete, die du brauchst: Jeder installierte Skill bringt seine Beschreibung in jede Sitzung mit. Bei vielen Skills hilft der [Skill-Finder](docs/16-skill-finder.md) (englisch). Auswahl und vollständige Liste: [Skill-Pakete](docs/15-skill-packs.md) (englisch).
 
 Probier's: tippe in Claude Code `/council Soll ich heute Sport machen?` — so sieht das aus ([GIF oben](#claude-starter-kit), [wie es entsteht](assets/council-demo/)).
 
@@ -205,6 +207,7 @@ Hat dir das einen Nachmittag Doku-Wühlen gespart? Ein ⭐ hilft anderen im DACH
 | [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Schutz, unabhängige Prüfung, Skill-Audit** (englisch): was der Hook stoppt, wie du Regeln abschaltest, wie du den Prüf-Agent beauftragst |
 | [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **Dieses Kit neben ECC** (englisch): was wer besser macht, was wir übernommen und was wir weggelassen haben |
 | [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill-Pakete** (englisch): wie ausgewählt wurde, vollständige Liste mit Herkunft und Lizenz |
+| [`docs/16-skill-finder.md`](docs/16-skill-finder.md) | **Skill-Finder** (englisch): Claude plant, danach sucht ein günstiger Agent die passenden Skills. Einschalten, Messwerte, Grenzen |
 | [`kit.py`](kit.py) | Installer für die Skill-Pakete |
 | [Erweitertes Setup](docs/11-advanced-setup.de.md) | Optionale Modellrollen mit Claude, Codex, Gemini und Ollama, Preise und Datengrenzen, Gemini-Programmierung im abgesicherten Worktree und ein Einstieg mit Claude Pro allein. |
 | [Agententeams](docs/12-agent-teams.de.md) | **Wann mehr Agenten helfen und wann sie nur mehr kosten**: Teamgröße, kurzlebige Agenten, Auftragsvorlage und gebündelte Prüfung, gestützt auf Messwerte von Anthropic und eigene |
