@@ -20,6 +20,7 @@ class SkillFinder(unittest.TestCase):
         self.claude = os.path.join(self.home, ".claude")
         self.project = os.path.join(self.home, "project", "src")
         os.makedirs(self.project)
+        os.makedirs(os.path.join(self.home, "project", ".git"))
         os.makedirs(os.path.join(self.claude, "hooks"))
         shutil.copy(os.path.join(KIT, "hooks", "skill-finder.py"), os.path.join(self.claude, "hooks"))
         shutil.copytree(os.path.join(KIT, "skills", "skill-audit"), os.path.join(self.claude, "skills", "skill-audit"),
@@ -28,7 +29,7 @@ class SkillFinder(unittest.TestCase):
     def run_it(self, *args, stdin="", **env):
         base = {k: v for k, v in os.environ.items() if k != "SKILL_FINDER"}
         return subprocess.run([sys.executable, os.path.join(self.claude, "hooks", "skill-finder.py")] + list(args),
-                              input=stdin, capture_output=True, text=True, cwd=self.project,
+                              input=stdin, capture_output=True, text=True, cwd=self.project, timeout=20,
                               env=dict(base, HOME=self.home, PYTHONIOENCODING="utf-8", **env))
 
     def skill(self, root, name, description, extra="", body=""):
@@ -94,17 +95,39 @@ class SkillFinder(unittest.TestCase):
                                    "off@m": [{"installPath": os.path.join(self.home, "off")}]}}, fh)
         self.assertEqual(self.index()[0], {"same": "personal", "only-here": "x", "p:seo": "y"})
 
+    def test_project_search_ends_at_the_repository_root(self):
+        self.skill("project/src/.claude/skills", "inner", "x")
+        self.skill("project/.claude/skills", "root", "x")
+        with tempfile.TemporaryDirectory() as shared:
+            self.skill(os.path.join(shared, ".claude/skills"), "stranger", "x")
+            os.rename(os.path.join(self.home, "project"), os.path.join(shared, "project"))
+            self.project = os.path.join(shared, "project", "src")
+            self.assertEqual(sorted(self.index()[0]), ["inner", "root"])
+            os.rmdir(os.path.join(shared, "project", ".git"))  # without a repository only the folder itself counts
+            self.assertEqual(sorted(self.index()[0]), ["inner"])
+
+    def test_deleted_working_folder(self):
+        self.skill(".claude/skills", "good", "x")
+        script = os.path.join(self.claude, "hooks", "skill-finder.py")
+        done = subprocess.run(["sh", "-c", 'rmdir "$PWD" && exec "$0" "$1" index 1', sys.executable, script],
+                              cwd=self.project, capture_output=True, text=True, timeout=20)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertIn("good: x", done.stdout)
+
     def test_broken_files_are_named_and_stop_nothing(self):
         self.skill(".claude/skills", "good", "x")
         with open(self.skill(".claude/skills", "binary", "x"), "wb") as fh:
             fh.write(b"\xff\xfe\x00")
+        os.makedirs(os.path.join(self.claude, "skills", "pipe"))
+        os.mkfifo(os.path.join(self.claude, "skills", "pipe", "SKILL.md"))  # opening it would wait forever
         os.symlink(os.path.join(self.home, "nowhere"), os.path.join(self.claude, "skills", "dead"))
         for name in ("settings.json", "plugins"):
             with open(os.path.join(self.claude, name), "w") as fh:
                 fh.write("[not json")
         skills, notes = self.index()
         self.assertEqual(list(skills), ["good"])
-        self.assertEqual(len(notes), 2)
+        self.assertEqual(len(notes), 3)
+        self.assertIn("pipe", "".join(notes))
         self.assertIn("binary", "".join(notes))
         self.assertIn("dead", "".join(notes))
 

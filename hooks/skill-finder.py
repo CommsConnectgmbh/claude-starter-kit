@@ -69,13 +69,13 @@ def section(data, key):
 
 def skill_roots(cwd):
     """(prefix, folder) of every place with skills. Later ones win: plugins, project, personal."""
-    project, folder = [], cwd
-    while True:
-        if os.path.join(folder, ".claude") != CLAUDE_DIR:
-            project.insert(0, os.path.join(folder, ".claude"))
-        if folder == os.path.dirname(folder):
-            break
-        folder = os.path.dirname(folder)
+    # Like Claude Code: the working folder and its parents up to the repository root, never beyond.
+    chain = [cwd]
+    while not os.path.exists(os.path.join(chain[-1], ".git")) and os.path.dirname(chain[-1]) != chain[-1]:
+        chain.append(os.path.dirname(chain[-1]))
+    if not os.path.exists(os.path.join(chain[-1], ".git")):
+        chain = [cwd]
+    project = [os.path.join(f, ".claude") for f in reversed(chain) if os.path.join(f, ".claude") != CLAUDE_DIR]
     enabled = {}
     for base in [CLAUDE_DIR] + project:
         for name in ("settings.json", "settings.local.json"):
@@ -105,11 +105,14 @@ def collect(cwd, parse):
             path, name = os.path.join(root, folder), prefix + folder
             if folder.startswith(".") or not (os.path.isdir(path) or os.path.islink(path)):
                 continue
+            file = os.path.join(path, "SKILL.md")
             try:
-                with open(os.path.join(path, "SKILL.md"), encoding="utf-8-sig") as fh:
+                if not os.path.isfile(file):  # a pipe would wait forever
+                    raise OSError("not a regular file")
+                with open(file, encoding="utf-8-sig") as fh:
                     head = parse(fh.read())[0] or {}
             except (OSError, ValueError):
-                if os.path.islink(path) or os.path.lexists(os.path.join(path, "SKILL.md")):
+                if os.path.islink(path) or os.path.lexists(file):
                     notes.append("%s: SKILL.md is not readable" % name)
                 continue
             skills.pop(name, None)
@@ -137,7 +140,11 @@ def index(page):
         print("skill-finder needs the skill skill-audit in %s. Run install.sh again."
               % os.path.join(CLAUDE_DIR, "skills"), file=sys.stderr)
         return 2
-    found = pages(*collect(os.getcwd(), parse))
+    try:
+        cwd = os.getcwd()
+    except OSError:  # the folder was deleted meanwhile
+        cwd = os.path.dirname(CLAUDE_DIR)
+    found = pages(*collect(cwd, parse))
     if page not in [str(n + 1) for n in range(len(found))]:
         print("No page %s, there are %d." % (page, len(found)), file=sys.stderr)
         return 2

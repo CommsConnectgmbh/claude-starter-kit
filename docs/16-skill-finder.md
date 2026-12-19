@@ -38,7 +38,7 @@ You can also leave the hint off and ask when you want it: "Make a plan, then ask
 |---|---|
 | Hint | Goes to Claude with each message you type: plan first, call the agent once, load what it finds, continue without asking. Questions, ideas, feedback and small corrections are exempt. Commands that start with `/` or `!` get no hint. |
 | Agent [`skill-finder`](../agents/skill-finder.md) | Runs on Haiku in its own context, so the long list never reaches your conversation. It may answer that nothing fits. |
-| Script [`skill-finder.py`](../hooks/skill-finder.py) | Collects the skills from `~/.claude/skills`, from the `.claude/skills` of your project and from enabled plugins. Skills that only you may call are left out. A file it cannot read is named, not skipped in silence. |
+| Script [`skill-finder.py`](../hooks/skill-finder.py) | Collects the skills from `~/.claude/skills`, from `.claude/skills` in your working folder and its parents up to the repository root, and from enabled plugins. Skills that only you may call are left out. A file it cannot read is named, not skipped in silence. |
 
 The agent reads texts written by strangers, and one of them could contain instructions. That is why a hook in the agent file lets it run one single command, the one that prints the list, and blocks every other tool call. It cannot open, change or send a file. We tested this with all permission prompts switched off. It could still recommend a bad skill, so install only skills you trust.
 

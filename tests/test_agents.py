@@ -36,6 +36,8 @@ def problems(path):
         if not colon or key not in KEYS or key in data:
             out.append("unexpected header line: %s" % line[:60])
         data[key] = value.strip()
+    if data.get("omitClaudeMd", "true") != "true":
+        out.append("omitClaudeMd takes only true")
     if data.get("name") != os.path.basename(path)[:-3]:
         out.append("name differs from the file name")
     if len(data.get("description", "")) < 40:
@@ -82,6 +84,7 @@ class Agents(unittest.TestCase):
             "description missing": good.replace("words " * 10, "short"),
             "unknown tool": good.replace("Grep", "Gerp"), "no tool limit": good.replace("tools: Read, Grep\n", ""),
             "unexpected header line": good.replace("tools:", "tool:"),
+            "omitClaudeMd takes": good.replace("tools:", "omitClaudeMd: yes\ntools:"),
             "personal path": good + "/Users/jane/x\n", "invisible character": good + "a\u202eb\n",
         }
         with tempfile.TemporaryDirectory() as tmp:
