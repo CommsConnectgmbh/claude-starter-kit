@@ -761,8 +761,8 @@ def script_paths(command):
 
 
 def cmd_doctor(args, cat):
-    """Does the protection really work? Starts nothing but the kit-guard hook,
-    with the command line that settings.json registers."""
+    """Does the protection really work? Runs each command line that
+    settings.json registers for kit-guard, unchanged and complete."""
     problems, notes, commands = [], [], []
     off = os.environ.get("KIT_GUARD_OFF", "")
     try:

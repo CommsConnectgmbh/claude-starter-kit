@@ -44,6 +44,10 @@ done
 if [[ -n "$PACKS_GIVEN" && -z "${PACKS//[, ]/}" ]]; then
   echo "--packs needs a list, e.g. --packs design,web" >&2; exit 2
 fi
+# kit.py would read an entry such as --replace as one of its own options.
+if [[ ",${PACKS// /}" == *,-* ]]; then
+  echo "--packs takes pack or skill names, not options: $PACKS" >&2; exit 2
+fi
 
 if [[ -t 1 ]]; then
   GREEN=$'\033[0;32m'; CYAN=$'\033[0;36m'; YELLOW=$'\033[0;33m'; BOLD=$'\033[1m'; RESET=$'\033[0m'

@@ -48,6 +48,19 @@ class Docs(unittest.TestCase):
         core = set(os.listdir(os.path.join(ROOT, "skills")))
         self.assertEqual(core & {s["name"] for s in self.cat["skills"]}, set())
 
+    def test_links_to_a_heading_find_it(self):
+        pages = ["README.md", "README.de.md"] + [
+            "docs/" + f for f in os.listdir(os.path.join(ROOT, "docs")) if f.endswith(".md")]
+        checked = 0
+        for page in pages:
+            for target, anchor in re.findall(r"\]\(([^)#\s:]*\.md)?#([^)\s]+)\)", read(page)):
+                path = os.path.normpath(os.path.join(os.path.dirname(page), target)) if target else page
+                titles = re.findall(r"^#+ (.+)$", read(path), re.M)
+                slugs = [re.sub(r"[^\w\- ]", "", t.lower()).replace(" ", "-") for t in titles]
+                self.assertIn(anchor, slugs, "%s links to %s" % (page, path))
+                checked += 1
+        self.assertGreater(checked, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

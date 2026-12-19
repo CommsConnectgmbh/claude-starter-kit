@@ -555,7 +555,6 @@ class Review(KitCase):
         r = self.kit("remove", "alpha", "--yes")
         self.assertEqual(r.returncode, 0, r.all)
         self.assertFalse(self.skill("alpha").exists())
-        self.install_all_orphan = None
         self.assertEqual(self.kit("install", "alpha", "--yes").returncode, 2)
 
     def test_3_remove_all_includes_orphans(self):
