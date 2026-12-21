@@ -70,6 +70,7 @@ This installs all core skills and agents listed below and the `kit-guard` hook. 
 | [ship](skills/ship/SKILL.md) | Take a finished change to a reviewed pull request with evidence. Merges only when you say so. |
 | [founder-check](skills/founder-check/SKILL.md) | Before building: test demand, focus and likely reasons for failure. |
 | [handoff](skills/handoff/SKILL.md) | Write down the state so a fresh session can continue. |
+| [code-mode](skills/code-mode/SKILL.md) | Chain read-only tool calls in code and measure what it saves. |
 
 **Agents** work in their own context, so logs and drafts stay out of your conversation.
 
@@ -207,6 +208,7 @@ Did this save you an afternoon of digging through docs? A ⭐ helps others find 
 | [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Guardrails, independent review, skill audit** — what the hook stops, how to switch rules off, how to brief the review agent |
 | [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **This kit next to ECC** — what each does better, what we took over and what we left out |
 | [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill packs**: how the skills were chosen, the full list with sources and licenses |
+| [`docs/16-code-mode.md`](docs/16-code-mode.md) | **Code Mode** for read-only tool workflows, with a measured comparison you can repeat |
 | [`kit.py`](kit.py) | Installer for the skill packs |
 | [`agents/legal-de.md`](agents/legal-de.md) + [`agents/tax-de.md`](agents/tax-de.md) | **Real German legal & tax research agents** as a worked example of how a domain agent is built (source discipline, disclaimer, workflow) |
 | [`templates/memory/`](templates/memory/) | Example of what memory entries should look like |

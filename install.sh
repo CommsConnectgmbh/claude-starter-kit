@@ -141,10 +141,11 @@ say "  setup-check — check permissions, hooks, MCP servers and CLAUDE.md for r
 say "  ship — take a finished change to a reviewed pull request"
 say "  founder-check — test demand, focus and likely failure before building"
 say "  handoff — write down the state so a fresh session can continue"
+say "  code-mode — chain tool calls in one script and measure what it saves"
 for s in council scrape skillify canary hygiene app-security-check \
   verifizieren debuggen tdd review-feedback unlazy grill web-design-guidelines \
   property-based-testing design-regeln ki-floskeln-de skill-audit \
-  setup-check ship founder-check handoff; do
+  setup-check ship founder-check handoff code-mode; do
   install_skill "$s"
 done
 
