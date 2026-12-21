@@ -72,6 +72,7 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 | [ship](skills/ship/SKILL.md) | Eine fertige Änderung mit Belegen bis zum geprüften Pull Request bringen. Gemergt wird nur auf deine Ansage. |
 | [founder-check](skills/founder-check/SKILL.md) | Vor dem Bauen Nachfrage, Fokus und wahrscheinliche Gründe fürs Scheitern prüfen. |
 | [handoff](skills/handoff/SKILL.md) | Den Stand so aufschreiben, dass eine frische Sitzung weitermachen kann. |
+| [code-mode](skills/code-mode/SKILL.md) | Lesende Werkzeugaufrufe in einem Skript bündeln und die Einsparung messen. |
 
 **Agents** arbeiten in einem eigenen Kontext. Protokolle und Zwischenstände bleiben so aus deinem Gespräch.
 
@@ -205,6 +206,7 @@ Hat dir das einen Nachmittag Doku-Wühlen gespart? Ein ⭐ hilft anderen im DACH
 | [`docs/13-guardrails-and-review.md`](docs/13-guardrails-and-review.md) | **Schutz, unabhängige Prüfung, Skill-Audit** (englisch): was der Hook stoppt, wie du Regeln abschaltest, wie du den Prüf-Agent beauftragst |
 | [`docs/14-kit-vs-ecc.md`](docs/14-kit-vs-ecc.md) | **Dieses Kit neben ECC** (englisch): was wer besser macht, was wir übernommen und was wir weggelassen haben |
 | [`docs/15-skill-packs.md`](docs/15-skill-packs.md) | **Skill-Pakete** (englisch): wie ausgewählt wurde, vollständige Liste mit Herkunft und Lizenz |
+| [`docs/16-code-mode.md`](docs/16-code-mode.md) | **Code Mode** (englisch) für rein lesende Tool-Abläufe mit einem wiederholbaren Messvergleich |
 | [`kit.py`](kit.py) | Installer für die Skill-Pakete |
 | [Erweitertes Setup](docs/11-advanced-setup.de.md) | Optionale Modellrollen mit Claude, Codex, Gemini und Ollama, Preise und Datengrenzen, Gemini-Programmierung im abgesicherten Worktree und ein Einstieg mit Claude Pro allein. |
 | [Agententeams](docs/12-agent-teams.de.md) | **Wann mehr Agenten helfen und wann sie nur mehr kosten**: Teamgröße, kurzlebige Agenten, Auftragsvorlage und gebündelte Prüfung, gestützt auf Messwerte von Anthropic und eigene |

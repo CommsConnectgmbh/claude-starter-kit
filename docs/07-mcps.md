@@ -74,6 +74,7 @@ remove and re-add to re-trigger OAuth.
 
 ## Reading further
 
+- [Code Mode](16-code-mode.md) covers when to combine read-only MCP calls and process their results in code.
 - [Anthropic MCP docs](https://modelcontextprotocol.io)
 - [Claude Code MCP guide](https://docs.claude.com/en/docs/claude-code/mcp)
 - [Linear issues — docs/06](06-linear-issues.md)

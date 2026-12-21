@@ -29,6 +29,9 @@ Don't trust a blog benchmark. Run the tool once against your own code and look a
 4. **Try a relationship query.** These tools sell "understands how your code connects." Ask for the path between two real concepts. If the answer is "they both import React," it's noise, not signal.
 5. **Factor in staleness.** The index is a snapshot. If you deploy several times a day, it's wrong several times a day unless a watcher keeps rebuilding it. A stale index is worse than none, because it points you confidently at the wrong place.
 
+For tasks with several dependent tool calls, the [Code Mode guide](16-code-mode.md)
+shows how to compare answer correctness, token use, cost, and turns on your own task.
+
 ## A real case study
 
 We ran exactly this on two of our own repos. Local build, no API key needed (the AST extraction is genuinely free and fast) — so far so good. Then:

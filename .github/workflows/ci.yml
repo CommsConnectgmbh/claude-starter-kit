@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 -B -m unittest discover -s hooks/tests
           python3 -B -m unittest discover -s skills/skill-audit/tests
+          python3 -B -m unittest discover -s skills/code-mode/tests
       - name: Pack installer tests and catalogue
         run: |
           python3 -B -m unittest discover -s tests
