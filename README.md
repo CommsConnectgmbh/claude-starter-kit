@@ -34,6 +34,17 @@ cp ../claude-starter-kit/templates/CLAUDE.example.md CLAUDE.md
 
 Then open `CLAUDE.md` and fill in the blanks (5 minutes). Saves you from repeating it in every conversation.
 
+Or let Claude write the first version:
+
+```
+Look at this project and plan a short CLAUDE.md based on ../claude-starter-kit/templates/CLAUDE.example.md.
+Show me the plan first and change nothing until I agree.
+Then run the install, type check, lint and test commands and write down what works and what does not.
+Read a script before you run it. Skip everything that deploys, publishes or sends something, and list it as a warning.
+```
+
+When Claude makes a mistake that could happen again, add it to the file as a rule.
+
 ---
 
 ## 2. Install the core skills (one command)
@@ -97,6 +108,7 @@ This installs all core skills and agents listed below and the `kit-guard` hook. 
 |---|---|
 | [`kit-guard`](hooks/kit-guard.py) hook | Stops skipped git hooks, plain force pushes, git commands that would delete uncommitted work, `curl … \| bash` and edits to an existing linter config. |
 | [`stop-check`](hooks/stop-check.py) hook | Runs your type check or tests before Claude says "done". You switch it on per project. |
+| [`format-on-edit`](hooks/format-on-edit.py) hook | Formats each file Claude edits with your own formatter. You [switch it on per project](docs/13-guardrails-and-review.md#format-after-every-edit). |
 | [`pre-commit`](templates/git-hooks/pre-commit) git hook | Stops a commit that contains a key or a `.env` file. You copy it into a project. |
 | [`statusline`](hooks/statusline.py) | Shows folder, branch, model and how full the context is. You switch it on. |
 | `python3 kit.py doctor` | Checks that the guard is registered and really blocks. |

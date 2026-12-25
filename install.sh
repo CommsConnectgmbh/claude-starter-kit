@@ -6,7 +6,7 @@
 #           legal-de, tax-de   (German legal/tax research — opt-out)
 #   packs:  optional, reviewed third-party skills via kit.py (--packs)
 #   hooks:  kit-guard.py       (active only when settings.json registers it)
-#           stop-check.py, statusline.py (copied, you switch them on)
+#           stop-check.py, format-on-edit.py, statusline.py (copied, you switch them on)
 #   settings.json template     (only if you don't have one yet)
 #
 # Run from inside a clone of this repo:
@@ -162,8 +162,9 @@ done
 sec "Hooks"
 say "  kit-guard  — stops skipped git hooks, force pushes, lost work, curl | bash, edits to linter configs"
 say "  stop-check — runs your project check before Claude says done (you switch it on per project)"
+say "  format-on-edit — formats each file Claude edits with your formatter (you switch it on per project)"
 say "  statusline — shows folder, branch, model and context use (you switch it on)"
-for h in kit-guard.py stop-check.py statusline.py; do
+for h in kit-guard.py stop-check.py format-on-edit.py statusline.py; do
   install_file "$h" "$SRC_DIR/hooks/$h" "$CLAUDE_DIR/hooks/$h"
 done
 
