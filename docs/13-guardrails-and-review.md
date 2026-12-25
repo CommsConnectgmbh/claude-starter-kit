@@ -7,6 +7,7 @@ Instructions in `CLAUDE.md` are requests. Claude usually follows them, and somet
 | Deny rules | Stop Claude from reading `.env` files, `~/.ssh` and `~/.aws` with its file tools | [`settings.example.json`](../settings.example.json) |
 | Guard hook | Checks a command or edit before it runs | [`hooks/kit-guard.py`](../hooks/kit-guard.py) |
 | Project check | Runs your type check or tests before Claude says "done" | [`hooks/stop-check.py`](../hooks/stop-check.py) |
+| Formatter | Formats each file Claude edits with your formatter | [`hooks/format-on-edit.py`](../hooks/format-on-edit.py) |
 | Secret check | Stops a commit that contains a key or a `.env` file | [`templates/git-hooks/pre-commit`](../templates/git-hooks/pre-commit) |
 | Agents | Review, test and research in a context of their own | [`agents/`](../agents/) |
 | Skill audit | Shows what your skills cost and where they overlap | [`skills/skill-audit`](../skills/skill-audit/SKILL.md) |
@@ -70,6 +71,43 @@ The installer copies the script. You switch it on per project, in `.claude/setti
   }
 }
 ```
+
+## Format after every edit
+
+`format-on-edit` runs your formatter on the one file Claude just edited. If the formatter changed the file, Claude is told. If it fails, for example on a syntax error, Claude sees the message. If the formatter is missing or takes too long, you get a message and the session goes on.
+
+**Measure first.** If the project is not formatted yet, the first edit to a file rewrites the whole file and buries the real change. Check it with your formatter, for example:
+
+```bash
+node_modules/.bin/prettier --check .      # or: ruff format --check .
+```
+
+If it lists many files, format the project once in a commit of its own, or leave the hook off. If it reports errors, fix the formatter first.
+
+The installer copies the script. You switch it on per project, in `.claude/settings.local.json`:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 40,
+            "command": "[ ! -f \"$HOME/.claude/hooks/format-on-edit.py\" ] || python3 \"$HOME/.claude/hooks/format-on-edit.py\" 'node_modules/.bin/prettier --write --ignore-unknown'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+For a formatter that handles one language, limit the files: put `--only '*.py'` before the command `'ruff format --force-exclude'`. Without `--force-exclude`, Ruff also formats files your project excludes, because the hook names the file directly. `--only` can be repeated. `--timeout SECONDS` changes the limit of 30 seconds; keep the hook's own `timeout` a little higher.
+
+The hook leaves files outside the project folder and in `.git` or `node_modules` alone. It does not see notebooks or files that Claude changes through a shell command. If Claude switches to a git worktree during a session, files there may stay unformatted; start Claude in the worktree instead. A formatter that is stopped while it writes can leave an incomplete file.
 
 ## The secret check
 

@@ -36,6 +36,17 @@ cp ../claude-starter-kit/templates/CLAUDE.example.md CLAUDE.md
 
 Dann öffne `CLAUDE.md` und fülle die Lücken (5 Minuten). So musst du es nicht in jedem Gespräch wiederholen.
 
+Oder lass Claude die erste Fassung schreiben:
+
+```
+Sieh dir dieses Projekt an und plane eine kurze CLAUDE.md nach ../claude-starter-kit/templates/CLAUDE.example.md.
+Zeig mir zuerst den Plan und ändere nichts, bis ich zustimme.
+Führe danach Installation, Typprüfung, Lint und Tests aus und notiere, was funktioniert und was nicht.
+Lies jedes Skript, bevor du es startest. Lass alles weg, was deployt, veröffentlicht oder etwas verschickt, und führe es als Warnung auf.
+```
+
+Macht Claude einen Fehler, der sich wiederholen könnte, kommt er als Regel in die Datei.
+
 ---
 
 ## 2. Die Core-Skills installieren (ein Befehl)
@@ -99,6 +110,7 @@ Der Installer richtet alle unten aufgeführten Core-Skills und Agents und den Ho
 |---|---|
 | Hook [`kit-guard`](hooks/kit-guard.py) | Stoppt übersprungene Git-Hooks, einfache Force-Pushes, Git-Befehle, die noch nicht committete Arbeit löschen würden, `curl … \| bash` und Änderungen an einer vorhandenen Linter-Konfiguration. |
 | Hook [`stop-check`](hooks/stop-check.py) | Startet deine Typprüfung oder Tests, bevor Claude „fertig“ sagt. Du schaltest ihn pro Projekt ein. |
+| Hook [`format-on-edit`](hooks/format-on-edit.py) | Formatiert jede Datei, die Claude ändert, mit deinem eigenen Formatierer. Du [schaltest ihn pro Projekt ein](docs/13-guardrails-and-review.md#format-after-every-edit). |
 | Git-Hook [`pre-commit`](templates/git-hooks/pre-commit) | Stoppt einen Commit, der einen Schlüssel oder eine `.env`-Datei enthält. Du kopierst ihn in ein Projekt. |
 | [`statusline`](hooks/statusline.py) | Zeigt Ordner, Branch, Modell und wie voll der Kontext ist. Du schaltest sie ein. |
 | `python3 kit.py doctor` | Prüft, ob der Schutz eingetragen ist und wirklich sperrt. |

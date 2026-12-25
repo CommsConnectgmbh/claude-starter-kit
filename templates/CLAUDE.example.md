@@ -49,6 +49,14 @@ Examples:
 | Background jobs | `workers/` |
 | Secrets template | `.env.example` |
 
+## Learned mistakes
+
+When a mistake could happen again, add it here as a rule: what to do, and what went wrong without it.
+
+Examples:
+- "Run the build before the tests. Without `dist/` some tests fail and others are skipped."
+- "Install with pnpm. `npm ci` fails because there is no `package-lock.json`."
+
 ## Open questions / known gotchas
 
 - {{Anything weird about this codebase that a new contributor would trip over}}
